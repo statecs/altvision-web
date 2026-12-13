@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Search, X } from 'lucide-react';
 import Footer from './Footer';
 import { useNoindex } from './NotFound';
 import guides from '../content/guides.json';
@@ -17,7 +18,13 @@ type Block =
 
 export type Figure = { src: string; width: number; height: number; alt: string; caption: string };
 
-export type GuideCategory = { id: string; title: string; description: string };
+export type GuideCategory = {
+  id: string;
+  title: string;
+  description: string;
+  intro: string;
+  image: { src: string; width: number; height: number };
+};
 
 export type Guide = {
   slug: string;
@@ -34,13 +41,8 @@ export type Guide = {
 export const GUIDES = guides as Guide[];
 export const CATEGORIES = categories as GuideCategory[];
 
-// Guides grouped by category, in the order the categories are listed
-export const GUIDES_BY_CATEGORY = CATEGORIES.map((category) => ({
-  category,
-  guides: GUIDES.filter((g) => g.category === category.id),
-}));
-
 const categoryOf = (guide: Guide) => CATEGORIES.find((c) => c.id === guide.category);
+export const categoryUrl = (category: GuideCategory) => `/en/guides/${category.id}/`;
 
 // The first illustration in a guide, used as its thumbnail
 const firstFigure = (guide: Guide) => {
@@ -71,6 +73,41 @@ export const readingMinutes = (guide: Guide) => {
     ...guide.faq.map((f) => `${f.q} ${f.a}`),
   ].join(' ');
   return Math.max(1, Math.round(text.split(/\s+/).length / 220));
+};
+
+const plain = (text: string) =>
+  text.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').toLowerCase();
+
+// Searchable text per guide, weighted: a match in the title counts most
+const SEARCH_INDEX = GUIDES.map((guide) => ({
+  guide,
+  fields: [
+    { text: plain(guide.title), weight: 4 },
+    { text: plain(`${guide.description} ${categoryOf(guide)?.title ?? ''}`), weight: 2 },
+    { text: plain(guide.sections.map((s) => s.heading).join(' ')), weight: 1.5 },
+    {
+      text: plain([guide.summary, ...guide.sections.flatMap((s) => s.blocks.map(blockText)), ...guide.faq.map((f) => `${f.q} ${f.a}`)].join(' ')),
+      weight: 1,
+    },
+  ],
+}));
+
+// Guides containing every word of the query, best matches first
+export const searchGuides = (query: string) => {
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  return SEARCH_INDEX.map(({ guide, fields }) => {
+    let score = 0;
+    for (const term of terms) {
+      const termScore = fields.reduce((sum, f) => sum + (f.text.includes(term) ? f.weight : 0), 0);
+      if (!termScore) return { guide, score: 0 };
+      score += termScore;
+    }
+    return { guide, score };
+  })
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map((r) => r.guide);
 };
 
 const formatDate = (iso: string) =>
@@ -173,40 +210,154 @@ const GuideCard = ({ guide, level = 2 }: { guide: Guide; level?: 2 | 3 }) => {
   );
 };
 
+const CategoryCard = ({ category }: { category: GuideCategory }) => {
+  const count = GUIDES.filter((g) => g.category === category.id).length;
+  return (
+    <li>
+      <Link to={categoryUrl(category)} className="group flex flex-col h-full rounded-xl border border-ink/15 bg-white/60 hover:border-ink/40 hover:shadow-[4px_4px_0_rgba(19,28,43,0.12)] transition-[border-color,box-shadow] duration-200 overflow-hidden">
+        <img
+          src={category.image.src}
+          width={category.image.width}
+          height={category.image.height}
+          alt=""
+          className="w-full h-auto border-b border-ink/10 transition-transform duration-300 ease-out-strong group-hover:scale-[1.02]"
+        />
+        <div className="flex flex-col flex-1 p-6">
+          <h2 className="font-display text-2xl font-medium tracking-tight group-hover:text-azure transition-colors">{category.title}</h2>
+          <p className="text-ink/70 mt-2 leading-relaxed flex-1">{category.description}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.15em] text-azure mt-5">
+            {count} {count === 1 ? 'guide' : 'guides'} <span aria-hidden="true">→</span>
+          </p>
+        </div>
+      </Link>
+    </li>
+  );
+};
+
+const GuideSearch = ({ query, onChange }: { query: string; onChange: (q: string) => void }) => (
+  <form role="search" onSubmit={(e) => e.preventDefault()} className="relative max-w-xl">
+    <label htmlFor="guide-search" className="sr-only">Search the guides</label>
+    <Search size={18} aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/40 pointer-events-none" />
+    <input
+      id="guide-search"
+      type="search"
+      value={query}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder="Search guides — try “WordPress”, “chart” or “WCAG”"
+      autoComplete="off"
+      className="w-full rounded-full border border-ink/25 bg-white pl-11 pr-11 py-3 text-[16px] text-ink placeholder:text-ink/40 focus:outline-none focus:border-ink focus:ring-2 focus:ring-azure-bright/40 transition-[border-color,box-shadow] [&::-webkit-search-cancel-button]:appearance-none"
+    />
+    {query && (
+      <button
+        type="button"
+        onClick={() => onChange('')}
+        aria-label="Clear search"
+        className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-ink/50 hover:text-ink hover:bg-ink/5"
+      >
+        <X size={16} aria-hidden="true" />
+      </button>
+    )}
+  </form>
+);
+
 export const GuidesIndex = () => {
   usePageTitle('Alt text guides – AltVision');
+  const [params, setParams] = useSearchParams();
+  const query = params.get('q') ?? '';
+  const setQuery = (q: string) => setParams(q ? { q } : {}, { replace: true });
+  const results = searchGuides(query);
+  const searching = query.trim().length > 0;
+
   return (
     <div className="container mx-auto px-6">
-      <main className="max-w-3xl mx-auto pt-16 md:pt-24" lang="en">
-        <span className="font-mono text-xs uppercase tracking-[0.2em] text-azure block mb-3">Guides</span>
-        <h1 className="font-display text-4xl md:text-5xl font-medium tracking-tight mb-6">Alt text guides</h1>
-        <p className="text-lg text-ink/75 leading-relaxed mb-8">
-          Practical guides to writing, checking and generating alt text — for WordPress sites, WCAG compliance and everyday web work.
+      <main className="max-w-6xl mx-auto pt-16 md:pt-24" lang="en">
+        <div className="max-w-3xl">
+          <span className="font-mono text-xs uppercase tracking-[0.2em] text-azure block mb-3">Guides</span>
+          <h1 className="font-display text-4xl md:text-5xl font-medium tracking-tight mb-6">Alt text guides</h1>
+          <p className="text-lg text-ink/75 leading-relaxed mb-8">
+            Practical guides to writing, checking and generating alt text — for WordPress sites, WCAG compliance and everyday web work.
+          </p>
+        </div>
+        <GuideSearch query={query} onChange={setQuery} />
+        <p aria-live="polite" className="font-mono text-xs text-ink/50 mt-3 min-h-[1rem]">
+          {searching && (results.length ? `${results.length} ${results.length === 1 ? 'guide matches' : 'guides match'} “${query.trim()}”` : '')}
         </p>
-        <nav aria-label="Guide topics" className="flex flex-wrap gap-2 mb-14">
-          {CATEGORIES.map((c) => (
-            <a
-              key={c.id}
-              href={`#${c.id}`}
-              className="font-mono text-xs uppercase tracking-[0.12em] px-3 py-1.5 rounded-full border border-ink/20 text-ink-soft hover:border-ink hover:text-ink transition-colors"
-            >
-              {c.title}
-            </a>
-          ))}
-        </nav>
-        {GUIDES_BY_CATEGORY.map(({ category, guides: list }) => (
-          <section key={category.id} id={category.id} className="mb-16 scroll-mt-24" aria-labelledby={`${category.id}-heading`}>
-            <h2 id={`${category.id}-heading`} className="font-display text-3xl font-medium tracking-tight">{category.title}</h2>
-            <p className="text-ink/60 mt-2 mb-4">{category.description}</p>
-            <ul className="border-t border-ink">
-              {list.map((g) => <GuideCard key={g.slug} guide={g} level={3} />)}
-            </ul>
-          </section>
-        ))}
+
+        {searching ? (
+          <div className="max-w-3xl mt-6 enter-rise">
+            {results.length ? (
+              <ul className="border-t border-ink">
+                {results.map((g) => <GuideCard key={g.slug} guide={g} />)}
+              </ul>
+            ) : (
+              <p className="text-ink/70 py-8 border-t border-ink">
+                No guides match “{query.trim()}”. Try a broader word, or{' '}
+                <button type="button" onClick={() => setQuery('')} className="text-azure underline underline-offset-4">browse the topics</button>.
+              </p>
+            )}
+          </div>
+        ) : (
+          <ul className="grid gap-6 md:grid-cols-3 mt-10">
+            {CATEGORIES.map((c) => <CategoryCard key={c.id} category={c} />)}
+          </ul>
+        )}
       </main>
       <Footer />
     </div>
   );
+};
+
+export const CategoryPage = ({ category }: { category: GuideCategory }) => {
+  usePageTitle(`${category.title} – Alt text guides – AltVision`);
+  const list = GUIDES.filter((g) => g.category === category.id);
+  const otherCategories = CATEGORIES.filter((c) => c.id !== category.id);
+  return (
+    <div className="container mx-auto px-6">
+      <main className="max-w-3xl mx-auto pt-12 md:pt-20" lang="en">
+        <nav aria-label="Breadcrumb" className="font-mono text-xs uppercase tracking-[0.15em] text-ink/50 mb-8">
+          <Link to="/en/" className="hover:text-azure transition-colors">AltVision</Link>
+          <span className="mx-2" aria-hidden="true">/</span>
+          <Link to="/en/guides/" className="hover:text-azure transition-colors">Guides</Link>
+        </nav>
+        <h1 className="font-display text-4xl md:text-5xl font-medium tracking-tight mb-5">{category.title}</h1>
+        <p className="text-lg text-ink/75 leading-relaxed mb-10">{category.intro}</p>
+        <img
+          src={category.image.src}
+          width={category.image.width}
+          height={category.image.height}
+          alt=""
+          className="w-full h-auto rounded-xl mb-12"
+        />
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-azure mb-2">
+          {list.length} {list.length === 1 ? 'guide' : 'guides'}
+        </p>
+        <ul className="border-t border-ink">
+          {list.map((g) => <GuideCard key={g.slug} guide={g} />)}
+        </ul>
+        <aside className="mt-16 pt-8 border-t border-ink">
+          <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-azure mb-4">Other topics</h2>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {otherCategories.map((c) => (
+              <li key={c.id}>
+                <Link to={categoryUrl(c)} className="group block rounded-lg border border-ink/15 p-5 hover:border-ink/40 transition-colors">
+                  <h3 className="font-display text-xl font-medium tracking-tight group-hover:text-azure transition-colors">{c.title}</h3>
+                  <p className="text-sm text-ink/65 mt-1">{c.description}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+// /en/guides/:slug is either a topic page or a guide
+export const GuideRoute = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const category = CATEGORIES.find((c) => c.id === slug);
+  return category ? <CategoryPage category={category} /> : <GuidePage />;
 };
 
 export const GuidePage = () => {
@@ -245,7 +396,7 @@ export const GuidePage = () => {
           {category && (
             <>
               <span className="mx-2" aria-hidden="true">/</span>
-              <Link to={`/en/guides/#${category.id}`} className="hover:text-azure transition-colors">{category.title}</Link>
+              <Link to={categoryUrl(category)} className="hover:text-azure transition-colors">{category.title}</Link>
             </>
           )}
         </nav>

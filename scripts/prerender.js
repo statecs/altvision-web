@@ -24,6 +24,11 @@ const GITHUB_URL = 'https://github.com/statecs/AltVision-plugin';
 const GUIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/guides.json'), 'utf8'));
 const CATEGORIES = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/guide-categories.json'), 'utf8'));
 const categoryOf = (g) => CATEGORIES.find((c) => c.id === g.category);
+const categoryUrl = (c) => `${SITE}/${DEFAULT_LOCALE}/guides/${c.id}/`;
+// Topic pages share /en/guides/:slug with the guides
+for (const c of CATEGORIES) {
+  if (GUIDES.some((g) => g.slug === c.id)) throw new Error(`prerender: guide slug "${c.id}" clashes with a category`);
+}
 const figuresOf = (g) => g.sections.flatMap((s) => s.blocks.filter((b) => b.figure).map((b) => b.figure));
 // Same as sectionId and readingMinutes in Guides.tsx
 const sectionId = (heading) => heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -344,7 +349,7 @@ const guideBody = (g) => {
   const contents = [...g.sections.map((s) => [sectionId(s.heading), s.heading]), ...(g.faq.length ? [['questions', 'Questions']] : [])];
   return `<div class="prerender">
 ${siteHeader(DEFAULT_LOCALE, EN)}
-<nav aria-label="Breadcrumb"><a href="/en/">AltVision</a> / <a href="/en/guides/">Guides</a> / <a href="/en/guides/#${cat.id}">${esc(cat.title)}</a></nav>
+<nav aria-label="Breadcrumb"><a href="/en/">AltVision</a> / <a href="/en/guides/">Guides</a> / <a href="/en/guides/${cat.id}/">${esc(cat.title)}</a></nav>
 <article>
 <h1>${esc(g.title)}</h1>
 <p>Updated <time datetime="${g.updated}">${g.updated}</time> · ${readingMinutes(g)} min read</p>
@@ -361,8 +366,8 @@ ${g.faq.length ? `<section id="questions"><h2>Questions</h2>${g.faq.map((f) => `
 const guideIndexBody = () => `<div class="prerender">
 ${siteHeader(DEFAULT_LOCALE, EN)}
 <main><h1>Alt text guides</h1><p>Practical guides to writing, checking and generating alt text — for WordPress sites, WCAG compliance and everyday web work.</p>
-${CATEGORIES.map((c) => `<section id="${c.id}"><h2>${esc(c.title)}</h2><p>${esc(c.description)}</p><ul>${GUIDES.filter((g) => g.category === c.id)
-  .map((g) => `<li><h3><a href="/en/guides/${g.slug}/">${esc(g.title)}</a></h3><p>${esc(g.description)}</p></li>`).join('')}</ul></section>`).join('')}</main>
+<ul>${CATEGORIES.map((c) => `<li><a href="/en/guides/${c.id}/"><img src="${c.image.src}" width="${c.image.width}" height="${c.image.height}" alt=""/><h2>${esc(c.title)}</h2></a><p>${esc(c.description)}</p><ul>${GUIDES.filter((g) => g.category === c.id)
+  .map((g) => `<li><a href="/en/guides/${g.slug}/">${esc(g.title)}</a></li>`).join('')}</ul></li>`).join('')}</ul></main>
 </div>`;
 
 const breadcrumbs = (id, items) => ({
@@ -414,9 +419,9 @@ const guideData = (g) => {
         wordCount: guideMarkdown(g).split(/\s+/).length,
         author: { '@id': AUTHOR_ID },
         publisher: { '@id': ORG_ID },
-        isPartOf: { '@type': 'CollectionPage', '@id': `${GUIDES_URL}#webpage`, url: GUIDES_URL, name: 'Alt text guides' },
+        isPartOf: { '@type': 'CollectionPage', '@id': `${categoryUrl(categoryOf(g))}#webpage`, url: categoryUrl(categoryOf(g)), name: categoryOf(g).title },
       },
-      breadcrumbs(url, [['AltVision', homeUrl(DEFAULT_LOCALE)], ['Guides', GUIDES_URL], [g.title, url]]),
+      breadcrumbs(url, [['AltVision', homeUrl(DEFAULT_LOCALE)], ['Guides', GUIDES_URL], [categoryOf(g).title, categoryUrl(categoryOf(g))], [g.title, url]]),
       ...(g.faq.length
         ? [{
             '@type': 'FAQPage',
@@ -578,10 +583,10 @@ write(
           isPartOf: { '@id': `${SITE}/#website` },
           publisher: { '@id': ORG_ID },
           breadcrumb: { '@id': `${GUIDES_URL}#breadcrumb` },
-          hasPart: GUIDES.map((g) => ({ '@type': 'Article', '@id': `${guideUrl(g.slug)}#article`, url: guideUrl(g.slug), headline: g.title })),
+          hasPart: CATEGORIES.map((c) => ({ '@type': 'CollectionPage', '@id': `${categoryUrl(c)}#webpage`, url: categoryUrl(c), name: c.title })),
           mainEntity: {
             '@type': 'ItemList',
-            itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: guideUrl(g.slug), name: g.title })),
+            itemListElement: CATEGORIES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: categoryUrl(c), name: c.title })),
           },
         },
         breadcrumbs(GUIDES_URL, [['AltVision', homeUrl(DEFAULT_LOCALE)], ['Guides', GUIDES_URL]]),
@@ -589,6 +594,50 @@ write(
     }),
   }).replace('<div id="root"></div>', `<div id="root">${guideIndexBody()}</div>`)
 );
+// Topic pages, one per category
+for (const c of CATEGORIES) {
+  const url = categoryUrl(c);
+  const list = GUIDES.filter((g) => g.category === c.id);
+  const body = `<div class="prerender">
+${siteHeader(DEFAULT_LOCALE, EN)}
+<nav aria-label="Breadcrumb"><a href="/en/">AltVision</a> / <a href="/en/guides/">Guides</a></nav>
+<main><h1>${esc(c.title)}</h1><p>${esc(c.intro)}</p><img src="${c.image.src}" width="${c.image.width}" height="${c.image.height}" alt=""/>
+<ul>${list.map((g) => `<li><h2><a href="/en/guides/${g.slug}/">${esc(g.title)}</a></h2><p>${esc(g.description)}</p></li>`).join('')}</ul>
+<aside><h2>Other topics</h2><ul>${CATEGORIES.filter((o) => o.id !== c.id).map((o) => `<li><a href="/en/guides/${o.id}/">${esc(o.title)}</a></li>`).join('')}</ul></aside></main>
+</div>`;
+  const html = renderHead(template, {
+    locale: DEFAULT_LOCALE,
+    title: `${c.title} – Alt text guides – AltVision`,
+    description: `${c.description} ${list.length} practical guides from AltVision.`,
+    canonical: url,
+    extraHead: PRERENDER_STYLE + ldScript({
+      '@context': 'https://schema.org',
+      '@graph': [
+        ...siteGraph(EN_SITE),
+        {
+          '@type': 'CollectionPage',
+          '@id': `${url}#webpage`,
+          url,
+          name: c.title,
+          description: c.intro,
+          inLanguage: 'en',
+          isPartOf: { '@id': `${GUIDES_URL}#webpage` },
+          publisher: { '@id': ORG_ID },
+          breadcrumb: { '@id': `${url}#breadcrumb` },
+          primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${c.image.src}`, width: c.image.width, height: c.image.height },
+          hasPart: list.map((g) => ({ '@type': 'Article', '@id': `${guideUrl(g.slug)}#article`, url: guideUrl(g.slug), headline: g.title })),
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: list.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: guideUrl(g.slug), name: g.title })),
+          },
+        },
+        breadcrumbs(url, [['AltVision', homeUrl(DEFAULT_LOCALE)], ['Guides', GUIDES_URL], [c.title, url]]),
+      ],
+    }),
+  });
+  write(`${DEFAULT_LOCALE}/guides/${c.id}`, html.replace('<div id="root"></div>', `<div id="root">${body}</div>`));
+}
+
 for (const g of GUIDES) {
   let html = renderHead(template, {
     locale: DEFAULT_LOCALE,
@@ -629,6 +678,11 @@ const urls = [
     (l) => `  <url>\n    <loc>${homeUrl(l)}</loc>\n    <lastmod>${lastmod(`public/locales/${l}`, 'src')}</lastmod>${alternates}${homeImages}\n  </url>`
   ),
   `  <url>\n    <loc>${GUIDES_URL}</loc>\n    <lastmod>${GUIDES.map((g) => g.updated).sort().pop()}</lastmod>\n  </url>`,
+  ...CATEGORIES.map(
+    (c) =>
+      `  <url>\n    <loc>${categoryUrl(c)}</loc>\n    <lastmod>${GUIDES.filter((g) => g.category === c.id).map((g) => g.updated).sort().pop()}</lastmod>` +
+      `\n    <image:image><image:loc>${SITE}${c.image.src}</image:loc></image:image>\n  </url>`
+  ),
   ...GUIDES.map(
     (g) =>
       `  <url>\n    <loc>${guideUrl(g.slug)}</loc>\n    <lastmod>${g.updated}</lastmod>` +
@@ -694,6 +748,7 @@ ${GUIDES.map((g) => `- [${g.title}](${guideUrl(g.slug)}): ${inlineText(g.summary
 
 - [Home (English)](${homeUrl('en')})
 - [Alt text guides](${GUIDES_URL})
+${CATEGORIES.map((c) => `- [${c.title}](${categoryUrl(c)}): ${c.description}`).join('\n')}
 - [Terms of use](${SITE}/en/terms/)
 - [Privacy policy](${SITE}/en/privacy/)
 

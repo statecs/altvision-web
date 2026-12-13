@@ -11,7 +11,7 @@ import ImageUploadDemo from './components/ImageUploadDemo';
 import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
 import NotFound from './components/NotFound';
-import { GuidesIndex, GuidePage } from './components/Guides';
+import { GuidesIndex, GuideRoute } from './components/Guides';
 import { trackEvent } from './analytics';
 import { BROWSER_STORES, WORDPRESS_PLUGIN_URL, storeLink } from './lib/stores';
 import wordpressShot from './images/wordpress-alt-text-manager.webp';
@@ -302,7 +302,7 @@ const App = () => {
           <Route path="/:locale/terms" element={<LocaleRouter><TermsPage /></LocaleRouter>} />
           <Route path="/:locale/privacy" element={<LocaleRouter><PrivacyPage /></LocaleRouter>} />
           <Route path="/:locale/guides" element={<LocaleRouter><GuidesIndex /></LocaleRouter>} />
-          <Route path="/:locale/guides/:slug" element={<LocaleRouter><GuidePage /></LocaleRouter>} />
+          <Route path="/:locale/guides/:slug" element={<LocaleRouter><GuideRoute /></LocaleRouter>} />
           {/* Backward compat / redirects */}
           <Route path="/" element={<LocaleRouter><HomePage /></LocaleRouter>} />
           <Route path="/terms" element={<TermsPage />} />
