@@ -84,21 +84,24 @@ const sharedSource = () => ({
 
 // ---- checks -----------------------------------------------------------------
 
+// A reply that doesn't match the source: worth one more try
+class BadReply extends Error {}
+
 // Same keys, same array lengths and the same kind of value everywhere
 const sameShape = (a, b, at = '$') => {
   if (Array.isArray(a)) {
-    if (!Array.isArray(b) || a.length !== b.length) throw new Error(`${at}: expected ${a.length} items`);
+    if (!Array.isArray(b) || a.length !== b.length) throw new BadReply(`${at}: expected ${a.length} items`);
     a.forEach((x, i) => sameShape(x, b[i], `${at}[${i}]`));
   } else if (a && typeof a === 'object') {
-    if (!b || typeof b !== 'object' || Array.isArray(b)) throw new Error(`${at}: expected an object`);
+    if (!b || typeof b !== 'object' || Array.isArray(b)) throw new BadReply(`${at}: expected an object`);
     const ka = Object.keys(a).sort().join();
     const kb = Object.keys(b).sort().join();
-    if (ka !== kb) throw new Error(`${at}: expected keys ${ka}, got ${kb}`);
+    if (ka !== kb) throw new BadReply(`${at}: expected keys ${ka}, got ${kb}`);
     for (const k of Object.keys(a)) sameShape(a[k], b[k], `${at}.${k}`);
   } else if (typeof a !== typeof b) {
-    throw new Error(`${at}: expected a ${typeof a}`);
+    throw new BadReply(`${at}: expected a ${typeof a}`);
   } else if (typeof a === 'string' && a.trim() && !b.trim()) {
-    throw new Error(`${at}: empty translation`);
+    throw new BadReply(`${at}: empty translation`);
   }
 };
 
@@ -121,7 +124,7 @@ const check = (source, result) => {
   const b = markers(result);
   for (const key of Object.keys(a)) {
     if (JSON.stringify(a[key]) !== JSON.stringify(b[key])) {
-      throw new Error(`${key} changed: ${JSON.stringify(a[key])} → ${JSON.stringify(b[key])}`);
+      throw new BadReply(`${key} changed: ${JSON.stringify(a[key])} → ${JSON.stringify(b[key])}`);
     }
   }
 };
@@ -167,11 +170,15 @@ const translate = async (source, language) => {
     ],
   });
   const message = await stream.finalMessage();
-  if (message.stop_reason === 'refusal') throw new Error(`declined (${message.stop_details?.category ?? 'no category'})`);
+  if (message.stop_reason === 'refusal') throw new BadReply(`declined (${message.stop_details?.category ?? 'no category'})`);
   if (message.stop_reason === 'max_tokens') throw new Error('reply cut off at max_tokens');
   const text = message.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
   const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
-  return { result: JSON.parse(json), usage: message.usage };
+  try {
+    return { result: JSON.parse(json), usage: message.usage };
+  } catch {
+    throw new BadReply('reply is not valid JSON');
+  }
 };
 
 // Translate and check, trying again once when the reply doesn't match the source
@@ -182,7 +189,7 @@ const translateChecked = async (source, language, label) => {
       check(source, result);
       return { result, usage };
     } catch (error) {
-      if (error instanceof Anthropic.APIError || attempt >= 2) throw error;
+      if (!(error instanceof BadReply) || attempt >= 2) throw error;
       console.warn(`  ${label}: ${error.message}; trying again`);
     }
   }
@@ -259,7 +266,9 @@ const saveUi = (locale, t) => {
 const totals = { input: 0, cacheRead: 0, cacheWrite: 0, output: 0 };
 const failures = [];
 let finished = 0;
+let stopping = false;
 
+const queue = [...jobs];
 const run = async (job) => {
   const language = LANGUAGES[job.locale];
   const label = `${job.locale} ${job.key}`;
@@ -282,10 +291,20 @@ const run = async (job) => {
   } catch (error) {
     failures.push(label);
     console.error(`  [${++finished}/${jobs.length}] ${label} failed: ${error.message}`);
+    // Missing credentials, a bad key or no credit fail every request the same
+    // way: stop instead of repeating the error for each guide
+    const setupError =
+      error instanceof Anthropic.AuthenticationError ||
+      error instanceof Anthropic.PermissionDeniedError ||
+      (!(error instanceof BadReply) && !(error instanceof Anthropic.APIError));
+    if (setupError && !stopping) {
+      stopping = true;
+      queue.length = 0;
+      console.error('Stopping: fix the error above and run again. Translations already saved are kept.');
+    }
   }
 };
 
-const queue = [...jobs];
 await Promise.all(
   Array.from({ length: Math.min(CONCURRENCY, queue.length) }, async () => {
     while (queue.length) await run(queue.shift());
