@@ -158,5 +158,46 @@
     "error": "ত্রুটি",
     "retry": "পুনরায় চেষ্টা করুন",
     "readMore": "আরও পড়ুন"
+  },
+  "guides": {
+    "label": "গাইড",
+    "title": "Alt text গাইড",
+    "intro": "Alt text লেখা, যাচাই করা ও তৈরি করার ব্যবহারিক গাইড — WordPress সাইট, WCAG মেনে চলা এবং প্রতিদিনের ওয়েব কাজের জন্য।",
+    "metaDescription": "WordPress, WCAG মেনে চলা এবং প্রতিদিনের ওয়েব কাজের জন্য alt text লেখা, যাচাই করা ও তৈরি করার ব্যবহারিক গাইড।",
+    "searchLabel": "গাইডে খুঁজুন",
+    "searchPlaceholder": "গাইডে খুঁজুন — যেমন “WordPress”, “চার্ট” বা “WCAG”",
+    "clearSearch": "খোঁজা মুছুন",
+    "resultCount": "“{{query}}”-এর ফলাফল: {{count}}",
+    "noResults": "“{{query}}”-এর সঙ্গে মেলে এমন কোনো গাইড নেই। আরও সাধারণ কোনো শব্দ দিয়ে চেষ্টা করুন, অথবা",
+    "browseTopics": "বিষয়গুলো দেখুন",
+    "guideCount": "গাইড: {{count}}",
+    "otherTopics": "অন্যান্য বিষয়",
+    "updated": "হালনাগাদ",
+    "minRead": "পড়তে সময় লাগবে: {{count}} মিনিট",
+    "onThisPage": "এই পাতায়",
+    "questions": "প্রশ্ন",
+    "moreIn": "{{category}} বিষয়ে আরও",
+    "otherGuides": "অন্যান্য গাইড",
+    "notFound": "গাইডটি পাওয়া যায়নি",
+    "seeAll": "সব গাইড দেখুন",
+    "weak": "দুর্বল",
+    "better": "ভালো",
+    "categoryMetaDescription": "{{description}} AltVision-এর ব্যবহারিক গাইড।",
+    "translatedNotice": "এই গাইডটি AI-এর সাহায্যে ইংরেজি থেকে অনুবাদ করা হয়েছে।",
+    "readOriginal": "মূল লেখাটি পড়ুন",
+    "topics": {
+      "writing": {
+        "title": "Alt text লেখা",
+        "description": "ছবি, সাজসজ্জার ছবি, চার্ট ও ক্যাপশনের জন্য কী লিখবেন।"
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, অনলাইন স্টোর ও SEO",
+        "description": "WordPress-এ alt text যোগ করা, পণ্যের ছবির বর্ণনা লেখা এবং ইমেজ সার্চ।"
+      },
+      "standards-testing": {
+        "title": "মানদণ্ড ও যাচাই",
+        "description": "WCAG ও European Accessibility Act কী চায়, এবং একটি সাইট কীভাবে যাচাই করবেন।"
+      }
+    }
   }
 }
