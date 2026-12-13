@@ -160,5 +160,32 @@
     "error": "Error",
     "retry": "Retry",
     "readMore": "read more"
+  },
+  "guides": {
+    "label": "Guides",
+    "title": "Alt text guides",
+    "intro": "Practical guides to writing, checking and generating alt text — for WordPress sites, WCAG compliance and everyday web work.",
+    "metaDescription": "Practical guides to writing, checking and generating alt text for WordPress, WCAG compliance and everyday web work.",
+    "searchLabel": "Search the guides",
+    "searchPlaceholder": "Search guides — try “WordPress”, “chart” or “WCAG”",
+    "clearSearch": "Clear search",
+    "resultCount": "Results for “{{query}}”: {{count}}",
+    "noResults": "No guides match “{{query}}”. Try a broader word, or",
+    "browseTopics": "browse the topics",
+    "guideCount": "Guides: {{count}}",
+    "otherTopics": "Other topics",
+    "updated": "Updated",
+    "minRead": "{{count}} min read",
+    "onThisPage": "On this page",
+    "questions": "Questions",
+    "moreIn": "More in {{category}}",
+    "otherGuides": "Other guides",
+    "notFound": "Guide not found",
+    "seeAll": "See all guides",
+    "weak": "Weak",
+    "better": "Better",
+    "categoryMetaDescription": "{{description}} Practical guides from AltVision.",
+    "translatedNotice": "This guide was translated from English with the help of AI.",
+    "readOriginal": "Read the original"
   }
 }

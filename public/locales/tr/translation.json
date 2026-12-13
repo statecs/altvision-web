@@ -158,5 +158,46 @@
     "error": "Hata",
     "retry": "Yeniden Dene",
     "readMore": "daha fazla oku"
+  },
+  "guides": {
+    "label": "Rehberler",
+    "title": "Alt metin rehberleri",
+    "intro": "Alt metin yazmak, denetlemek ve oluşturmak için pratik rehberler: WordPress siteleri, WCAG uyumluluğu ve günlük web işleri için.",
+    "metaDescription": "WordPress, WCAG uyumluluğu ve günlük web işleri için alt metin yazma, denetleme ve oluşturma üzerine pratik rehberler.",
+    "searchLabel": "Rehberlerde ara",
+    "searchPlaceholder": "Rehberlerde arayın: “WordPress”, “grafik” veya “WCAG” deneyin",
+    "clearSearch": "Aramayı temizle",
+    "resultCount": "“{{query}}” için sonuç sayısı: {{count}}",
+    "noResults": "“{{query}}” ile eşleşen rehber yok. Daha genel bir kelime deneyin ya da",
+    "browseTopics": "konulara göz atın",
+    "guideCount": "Rehber sayısı: {{count}}",
+    "otherTopics": "Diğer konular",
+    "updated": "Güncellendi",
+    "minRead": "Okuma süresi: {{count}} dk",
+    "onThisPage": "Bu sayfada",
+    "questions": "Sorular",
+    "moreIn": "Bu konuda daha fazlası: {{category}}",
+    "otherGuides": "Diğer rehberler",
+    "notFound": "Rehber bulunamadı",
+    "seeAll": "Tüm rehberleri gör",
+    "weak": "Zayıf",
+    "better": "Daha iyi",
+    "categoryMetaDescription": "{{description}} AltVision’dan pratik rehberler.",
+    "translatedNotice": "Bu rehber, yapay zekâ yardımıyla İngilizceden çevrilmiştir.",
+    "readOriginal": "Orijinalini okuyun",
+    "topics": {
+      "writing": {
+        "title": "Alt metin yazmak",
+        "description": "Fotoğraflar, dekoratif görseller, grafikler ve görsel alt yazıları için ne yazmalı?"
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, mağazalar ve SEO",
+        "description": "WordPress’te alt metin eklemek, ürün fotoğraflarını tanımlamak ve görsel arama."
+      },
+      "standards-testing": {
+        "title": "Standartlar ve test",
+        "description": "WCAG ve Avrupa Erişilebilirlik Yasası neler gerektiriyor ve bir site nasıl denetlenir?"
+      }
+    }
   }
 }

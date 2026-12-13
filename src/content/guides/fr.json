@@ -1,0 +1,988 @@
+{
+  "source": {
+    "shared": "be39e0720ea4d2e7",
+    "how-to-add-alt-text-in-wordpress": "cb2eff85ea0dfa42",
+    "wcag-alt-text-requirements": "a977e6fdd405143a",
+    "how-to-write-good-alt-text": "7b858294ff7af31d",
+    "find-missing-alt-text": "ee28bd32016edc37",
+    "decorative-images-empty-alt-text": "fcda37a53017ba09",
+    "alt-text-for-seo": "af4c31a9fdae6fe7",
+    "alt-text-for-product-images": "3475f1ccc24c7a41",
+    "alt-text-for-charts-and-graphs": "736d8dd9b51acdc9",
+    "alt-text-vs-caption-vs-title": "cdf48546274121fd",
+    "european-accessibility-act-images": "375fa0a81b4f595e"
+  },
+  "categories": [
+    {
+      "id": "writing",
+      "title": "Rédiger le texte alternatif",
+      "description": "Ce qu'il faut écrire pour les photos, les images décoratives, les graphiques et les légendes.",
+      "image": {
+        "src": "/illustrations/category-writing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Un bon texte alternatif dit ce que l'image signifie sur sa page. Ces guides couvrent les cas courants : les photos, les images décoratives à ignorer, les graphiques et les infographies, et ce qui distingue le texte alternatif des légendes et des titres."
+    },
+    {
+      "id": "wordpress-stores-seo",
+      "title": "WordPress, boutiques en ligne et SEO",
+      "description": "Ajouter du texte alternatif dans WordPress, décrire des photos de produits et apparaître dans la recherche d'images.",
+      "image": {
+        "src": "/illustrations/category-wordpress-stores-seo.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "La plupart des images se trouvent dans un CMS ou une boutique en ligne. Ces guides montrent où saisir le texte alternatif dans WordPress, comment décrire les photos de produits de tout un catalogue et comment le texte alternatif aide les images à apparaître dans les résultats de recherche."
+    },
+    {
+      "id": "standards-testing",
+      "title": "Normes et vérification",
+      "description": "Ce qu'exigent les WCAG et l'European Accessibility Act, et comment vérifier un site.",
+      "image": {
+        "src": "/illustrations/category-standards-testing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Ce que demandent les règles, et comment vérifier que vous les respectez : le critère de succès 1.1.1 des WCAG, l'European Accessibility Act et des méthodes rapides pour repérer les images sans texte alternatif."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "how-to-add-alt-text-in-wordpress",
+      "title": "Comment ajouter du texte alternatif aux images dans WordPress",
+      "description": "Ajoutez du texte alternatif à la main dans la médiathèque et l'éditeur de blocs de WordPress, ou générez-le automatiquement pour les images nouvelles et existantes avec l'extension AltVision.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Dans WordPress, le texte alternatif se saisit dans le champ Texte alternatif d'une image — dans la médiathèque ou dans la barre latérale du bloc Image. L'extension gratuite AltVision ajoute un bouton Generate Alt Text aux deux endroits, rédige des descriptions à partir de l'image et du texte qui l'entoure, et rassemble au même endroit toutes les images sans texte alternatif.",
+      "sections": [
+        {
+          "heading": "Ajouter du texte alternatif à la main",
+          "blocks": [
+            {
+              "p": "WordPress enregistre le texte alternatif sur chaque image. Il existe deux endroits pour le définir :"
+            },
+            {
+              "ol": [
+                "**Médiathèque :** allez dans Médias → Médiathèque, cliquez sur une image et remplissez le champ Texte alternatif dans les détails du fichier joint. Ce texte devient la valeur par défaut chaque fois que l'image est insérée.",
+                "**Éditeur de blocs :** sélectionnez un bloc Image, ouvrez la barre latérale des réglages du bloc et modifiez le champ Texte alternatif. Cela ne s'applique qu'à cet emplacement précis de l'image."
+              ]
+            },
+            {
+              "p": "Les deux sont indépendants : un bloc Image conserve le texte alternatif qu'il avait au moment où l'image a été insérée. Si vous modifiez plus tard une image dans la médiathèque, vérifiez les articles qui l'utilisent déjà."
+            },
+            {
+              "p": "Ne laissez le champ vide que pour les images purement décoratives — WordPress génère alors `alt=\"\"` et les lecteurs d'écran ignorent l'image. Consultez [les exigences des WCAG pour le texte alternatif](/en/guides/wcag-alt-text-requirements/) pour savoir quand c'est approprié."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/wordpress-alt-text-fields.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Deux écrans de WordPress. À gauche : les détails du fichier joint bridge.jpg dans la médiathèque, avec le champ Texte alternatif rempli : « Coureurs traversant un pont ». À droite : un bloc Image dans l'éditeur, avec le même texte alternatif dans la barre latérale du bloc.",
+                "caption": "La médiathèque définit le texte alternatif par défaut ; le bloc Image le définit pour un seul emplacement."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Générer du texte alternatif avec l'extension AltVision",
+          "blocks": [
+            {
+              "p": "[AltVision – AI Alt Text Generator](https://wordpress.org/plugins/altvision-ai-alt-text-generator/) est une extension gratuite du répertoire WordPress.org. Elle analyse l'image ainsi que les titres, paragraphes et légendes qui l'entourent sur la page, pour que la description corresponde au rôle de l'image dans le contenu."
+            },
+            {
+              "ol": [
+                "Dans votre tableau de bord, allez dans Extensions → Ajouter une extension, recherchez **AltVision**, puis installez-la et activez-la. Aucune clé API n'est nécessaire pour la version gratuite.",
+                "Ouvrez **Réglages → AltVision** pour choisir la langue par défaut du texte alternatif généré (31 langues sont prises en charge) et indiquer si le texte environnant de la page sert de contexte.",
+                "Dans la médiathèque, ouvrez une image et cliquez sur **Generate Alt Text**. Dans l'éditeur de blocs, sélectionnez un bloc Image et utilisez **Generate alternative text** dans le panneau Alt Text Generator de la barre latérale.",
+                "Lisez la proposition et modifiez-la si besoin — elle est enregistrée dans le champ Texte alternatif de l'image comme n'importe quel texte alternatif que vous saisissez vous-même."
+              ]
+            },
+            {
+              "p": "L'extension fonctionne aussi dans l'éditeur Elementor et avec les images servies par un CDN, à condition que l'URL de l'image soit publiquement accessible. Elle prend en charge les formats JPG, PNG, WebP, GIF et AVIF."
+            }
+          ]
+        },
+        {
+          "heading": "Corriger le texte alternatif dans toute la médiathèque",
+          "blocks": [
+            {
+              "p": "AltVision ajoute une entrée **Alt Text Manager** au menu d'administration. Elle liste chaque image avec son texte alternatif actuel et une proposition, avec le nombre total de fichiers, celui des fichiers qui ont un texte alternatif et celui des fichiers qui n'en ont pas."
+            },
+            {
+              "ul": [
+                "Cliquez sur **No Alt Text** pour voir précisément quelles images sont à traiter.",
+                "Sélectionnez des images, générez des propositions de texte alternatif, relisez-les dans le tableau et appliquez celles que vous acceptez.",
+                "Les offres premium traitent de nombreuses images à la fois, y compris toute la médiathèque, et peuvent générer automatiquement le texte alternatif lors de l'import d'une image."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Limites des versions gratuite et premium",
+          "blocks": [
+            {
+              "p": "L'extension gratuite génère du texte alternatif pour 10 images par jour, une à la fois. La version premium porte cette limite à 500 images par jour et ajoute le traitement par lots, la génération à l'import et un style de rédaction personnalisé. Vous pouvez aussi acheter des crédits sans abonnement."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Où se trouve le champ du texte alternatif dans WordPress ?",
+          "a": "Dans la médiathèque, ouvrez une image et utilisez le champ Texte alternatif dans les détails du fichier joint. Dans l'éditeur de blocs, sélectionnez le bloc Image et trouvez Texte alternatif dans la barre latérale des réglages du bloc."
+        },
+        {
+          "q": "Modifier le texte alternatif dans la médiathèque met-il à jour les articles existants ?",
+          "a": "Non. Un bloc Image conserve le texte alternatif qu'il avait au moment où l'image a été insérée. Mettez à jour le bloc dans chaque article, ou réinsérez l'image."
+        },
+        {
+          "q": "WordPress peut-il générer le texte alternatif automatiquement ?",
+          "a": "Pas tout seul. Une extension comme AltVision génère le texte alternatif à partir de l'image et du contenu qui l'entoure, image par image ou, avec les offres premium, automatiquement à l'import et par lots."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "wcag-alt-text-requirements",
+      "title": "Les exigences des WCAG pour le texte alternatif, expliquées",
+      "description": "Ce qu'exige le critère de succès 1.1.1 des WCAG pour le texte alternatif des images : images informatives, décoratives, fonctionnelles, images de texte et images complexes, avec des exemples et les erreurs courantes.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Le critère de succès 1.1.1 Contenu non textuel (niveau A) des WCAG exige que toute image porteuse d'information ait une alternative textuelle qui remplit la même fonction. Les images décoratives doivent être masquées aux technologies d'assistance par un attribut alt vide (alt=\"\"). La règle est la même dans les WCAG 2.1 et 2.2.",
+      "sections": [
+        {
+          "heading": "Ce que dit le critère de succès 1.1.1",
+          "blocks": [
+            {
+              "p": "1.1.1 Contenu non textuel est un critère de niveau A, le niveau de conformité WCAG le plus élémentaire. Tout contenu non textuel présenté à l'utilisateur doit avoir une alternative textuelle qui remplit une fonction équivalente, à quelques exceptions près, comme la décoration, les CAPTCHA et les tests. Pour les images sur le web, l'alternative textuelle est presque toujours l'attribut `alt`."
+            },
+            {
+              "p": "Les lois et normes d'accessibilité qui renvoient aux WCAG 2.1 ou 2.2 niveau AA — comme l'EN 301 549 dans le cadre de l'European Accessibility Act, ou la règle du ministère de la Justice des États-Unis relative au titre II de l'ADA — incluent le critère 1.1.1, puisque le niveau AA comprend tous les critères de niveau A."
+            }
+          ]
+        },
+        {
+          "heading": "Que rédiger pour chaque type d'image",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/wcag-image-types.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Cinq types d'image et ce que le critère WCAG 1.1.1 demande pour chacun. Informative : décrire ce qu'elle montre. Décorative : alt vide. Fonctionnelle, comme un bouton de recherche : dire ce qu'elle fait. Texte dans une image, comme une bannière de soldes : reprendre le texte. Complexe, comme un graphique : un alt court, plus les données dans la page.",
+                "caption": "Que rédiger pour chaque type d'image selon le critère WCAG 1.1.1."
+              }
+            },
+            {
+              "ul": [
+                "**Images informatives** (photos, illustrations qui apportent du sens) : décrivez ce que l'image communique dans son contexte. `alt=\"Des bénévoles plantent des arbres le long de la berge\"`",
+                "**Images décoratives** (séparateurs, ornements d'arrière-plan, images dont le contenu figure déjà dans le texte voisin) : utilisez un alt vide, `alt=\"\"`. N'omettez pas l'attribut.",
+                "**Images fonctionnelles** (une image qui est un lien ou un bouton) : décrivez l'action ou la destination, pas l'image. Un bouton en forme de loupe reçoit `alt=\"Rechercher\"` ; un logo qui renvoie à l'accueil reçoit `alt=\"Accueil AltVision\"`.",
+                "**Images de texte** : le texte alternatif reprend les mêmes mots. Préférez du vrai texte lorsque c'est possible — c'est ce que demande le critère 1.4.5 Texte sous forme d'image (AA).",
+                "**Images complexes** (graphiques, schémas, cartes) : donnez un alt court qui dit ce qu'est l'image et quelle en est l'idée principale, et placez l'ensemble des données ou des explications dans un texte ou un tableau à proximité."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Erreurs courantes",
+          "blocks": [
+            {
+              "ul": [
+                "**Attribut alt absent.** Les lecteurs d'écran se rabattent souvent sur la lecture du nom de fichier, par exemple « IMG souligné 4021 point JPEG ».",
+                "**Texte alternatif sans rapport avec la fonction,** comme décrire les couleurs d'un logo au lieu de nommer l'entreprise vers laquelle il renvoie.",
+                "**Noms de fichiers ou mots-clés en guise de texte alternatif**, comme `alt=\"hero-banner-final-v2\"` ou une liste de termes SEO.",
+                "**Formulations redondantes** comme « image de » ou « photo de » — les lecteurs d'écran annoncent déjà qu'il s'agit d'une image.",
+                "**Répétition de la légende** mot pour mot dans l'alt, si bien que les utilisateurs de lecteurs d'écran l'entendent deux fois."
+              ]
+            },
+            {
+              "p": "Les WCAG ne fixent pas de longueur maximale. Allez à l'essentiel — en général une phrase — et déplacez les explications plus longues dans la page."
+            }
+          ]
+        },
+        {
+          "heading": "Comment vérifier une page au regard du critère 1.1.1",
+          "blocks": [
+            {
+              "p": "Les outils de test automatisés peuvent repérer les images sans attribut alt, mais seule une personne peut juger si le texte alternatif remplit la même fonction que l'image. Une méthode efficace consiste à trouver automatiquement les alt manquants, puis à examiner chaque image dans son contexte. [Comment trouver les textes alternatifs manquants sur un site web](/en/guides/find-missing-alt-text/) détaille ces deux étapes."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Les WCAG exigent-elles un texte alternatif ?",
+          "a": "Oui. Le critère de succès 1.1.1 Contenu non textuel (niveau A) exige une alternative textuelle pour toute image porteuse d'information, et un alt vide (alt=\"\") pour les images décoratives."
+        },
+        {
+          "q": "Les images décoratives doivent-elles avoir un texte alternatif ?",
+          "a": "Elles doivent avoir un attribut alt vide, alt=\"\", pour que les lecteurs d'écran les ignorent. Omettre complètement l'attribut est une non-conformité, car de nombreux lecteurs d'écran lisent alors le nom du fichier."
+        },
+        {
+          "q": "Quelle longueur doit avoir le texte alternatif selon les WCAG ?",
+          "a": "Les WCAG ne fixent aucune limite de caractères. Rédigez le texte le plus court qui remplit la même fonction que l'image, en général une phrase, et placez les descriptions plus longues des images complexes dans la page elle-même."
+        },
+        {
+          "q": "Les WCAG 2.2 ont-elles modifié les règles sur le texte alternatif ?",
+          "a": "Non. Le critère de succès 1.1.1 est identique dans les WCAG 2.0, 2.1 et 2.2."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "how-to-write-good-alt-text",
+      "title": "Comment rédiger un bon texte alternatif, avec des exemples",
+      "description": "Des règles pratiques pour rédiger un texte alternatif utile aux utilisateurs de lecteurs d'écran et à la recherche d'images : commencer par l'essentiel, s'appuyer sur le contexte, éviter « image de », avec des exemples avant/après.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Un bon texte alternatif dit ce que l'image signifie sur cette page, pas tout ce qu'elle contient. Commencez par le détail important, tenez-vous-en à une phrase environ, servez-vous du contenu environnant pour décider de ce qui compte, et supprimez « image de ». Une même photo peut demander un texte alternatif différent selon la page.",
+      "sections": [
+        {
+          "heading": "Six règles qui couvrent la plupart des images",
+          "blocks": [
+            {
+              "ol": [
+                "**Décrivez la fonction, pas les pixels.** Demandez-vous : si l'image disparaissait, que manquerait-il au lecteur ?",
+                "**Servez-vous du contexte.** La photo d'un canapé rouge n'appelle pas le même texte alternatif sur la fiche produit d'un magasin de meubles que dans un article sur l'éclairage intérieur.",
+                "**Commencez par l'essentiel.** Les utilisateurs de lecteurs d'écran ne peuvent pas survoler le texte : placez le sujet principal en premier.",
+                "**Soyez bref.** En général, une phrase. Placez les explications longues dans la page.",
+                "**Supprimez « image de » et « photo de ».** N'écrivez « Capture d'écran », « Illustration » ou « Graphique » que si le format lui-même a de l'importance.",
+                "**Reprenez le texte présent dans l'image.** Si l'image contient des mots dont les gens ont besoin, mettez-les dans l'alt."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/same-image-different-alt.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Une même photo d'un canapé rouge avec deux textes alternatifs différents. Sur la fiche produit d'un magasin de meubles : « Canapé trois places en velours rouge aux accoudoirs arrondis ». Dans un article sur l'éclairage : « Le soleil de l'après-midi entre par une haute fenêtre et baigne le canapé ».",
+                "caption": "C'est la page autour d'une image qui détermine ce que doit dire son texte alternatif."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Avant et après",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Fiche produit d'une veste de pluie",
+                  "bad": "IMG_4021.jpg",
+                  "good": "Veste de pluie bleu marine, capuche relevée, vue de profil pour montrer la fermeture éclair étanche"
+                },
+                {
+                  "context": "Article d'actualité sur le marathon d'une ville",
+                  "bad": "Image de personnes qui courent",
+                  "good": "Des coureurs traversent le pont Västerbron pendant le marathon de Stockholm"
+                },
+                {
+                  "context": "Logo dans l'en-tête, avec un lien vers la page d'accueil",
+                  "bad": "Logo rond bleu",
+                  "good": "Accueil AltVision"
+                },
+                {
+                  "context": "Graphique en barres dans un rapport trimestriel",
+                  "bad": "Graphique",
+                  "good": "Graphique en barres : les inscriptions ont augmenté chaque mois au T3, de 1 200 en juillet à 2 050 en septembre"
+                },
+                {
+                  "context": "Séparateur décoratif en forme de vague entre deux sections",
+                  "bad": "Graphisme de vague bleue",
+                  "good": "(vide) alt=\"\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Texte alternatif et SEO",
+          "blocks": [
+            {
+              "p": "Les moteurs de recherche utilisent le texte alternatif pour comprendre les images : un texte alternatif exact aide donc aussi dans la recherche d'images. Décrivez l'image naturellement et intégrez un terme pertinent lorsqu'il s'y prête vraiment — les listes de mots-clés pénalisent les utilisateurs de lecteurs d'écran et n'améliorent pas le positionnement."
+            },
+            {
+              "p": "AltVision vous permet d'ajouter des mots-clés SEO personnalisés avant la génération, et ne les intègre à la description que là où ils se lisent naturellement."
+            }
+          ]
+        },
+        {
+          "heading": "Rédiger du texte alternatif à grande échelle",
+          "blocks": [
+            {
+              "p": "Sur un vrai site, la difficulté, c'est le volume. AltVision lit chaque image avec les titres, paragraphes et légendes qui l'entourent — exactement le contexte que ces règles vous demandent d'utiliser — et rédige un premier jet dans l'une des 31 langues prises en charge. Relisez les propositions : l'objectif est d'obtenir un bon premier jet en quelques secondes, en laissant une personne décider de ce qui est publié."
+            },
+            {
+              "p": "Consultez [comment ajouter du texte alternatif dans WordPress](/en/guides/how-to-add-alt-text-in-wordpress/), ou essayez le générateur sur la [page d'accueil d'AltVision](/en/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Qu'est-ce qui fait un bon texte alternatif ?",
+          "a": "Il transmet ce que l'image signifie sur cette page, commence par le détail le plus important, fait environ une phrase et ne commence pas par « image de »."
+        },
+        {
+          "q": "Le texte alternatif doit-il contenir des mots-clés pour le SEO ?",
+          "a": "Seulement lorsqu'un mot-clé décrit naturellement l'image. Le texte alternatif s'adresse d'abord aux personnes ; le bourrage de mots-clés le dégrade pour les utilisateurs de lecteurs d'écran et n'aide pas le référencement."
+        },
+        {
+          "q": "L'IA peut-elle rédiger le texte alternatif ?",
+          "a": "Oui. Des outils comme AltVision analysent l'image et le texte qui l'entoure pour proposer un texte alternatif adapté au contexte. Une personne doit tout de même le relire, surtout pour les images dont la fonction n'est pas évidente."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "find-missing-alt-text",
+      "title": "Comment trouver les textes alternatifs manquants sur un site web",
+      "description": "Repérez les images sans texte alternatif sur n'importe quelle page web grâce à une extension de navigateur gratuite ou à une vérification d'une ligne dans la console, puis générez et relisez des textes de remplacement.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Pour trouver les images sans texte alternatif, lancez une vérification rapide dans la console du navigateur, ou installez l'extension gratuite AltVision pour Chrome ou Firefox. Elle affiche le texte alternatif de chaque image de la page et signale celles qui n'en ont pas. Un clic sur une image signalée génère une proposition de description.",
+      "sections": [
+        {
+          "heading": "Vérification rapide dans la console du navigateur",
+          "blocks": [
+            {
+              "p": "Ouvrez la page, appuyez sur F12 (ou Cmd+Option+I sur Mac) pour ouvrir les outils de développement, puis exécutez ceci dans la Console :"
+            },
+            {
+              "code": "document.querySelectorAll('img:not([alt])')"
+            },
+            {
+              "p": "La commande liste chaque `<img>` dépourvue d'attribut alt. Les images avec `alt=\"\"` ne sont pas listées, car un alt vide est correct pour les images décoratives — vérifiez-les à l'œil."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/find-missing-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Une page de blog avec trois images. Deux sont conformes : l'une a un texte alternatif descriptif et l'autre un alt vide parce qu'elle est décorative. L'image du milieu n'a pas d'attribut alt et porte la mention « Alt manquant ». En dessous, la console du navigateur exécute la vérification et trouve 1 image sans alt.",
+                "caption": "La vérification dans la console liste les images sans attribut alt, mais pas les images décoratives dotées d'un alt vide."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Vérifier n'importe quelle page avec l'extension AltVision",
+          "blocks": [
+            {
+              "ol": [
+                "Installez AltVision depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/altvision-ai-alt-text-acc/iogpbgncdhijknmmhkllijfaioecfcoa) ou les [modules complémentaires Firefox](https://addons.mozilla.org/firefox/addon/alt-vision/).",
+                "Ouvrez la page à vérifier et cliquez sur le bouton AltVision dans la barre d'outils.",
+                "Activez **Enable alt text tooltips** (infobulles de texte alternatif). Chaque image affiche son texte alternatif ; celles qui n'en ont pas affichent **No alt text – click to generate** (pas de texte alternatif, cliquez pour en générer un).",
+                "Cliquez sur une image signalée pour générer une proposition à partir de l'image et du texte qui l'entoure, puis copiez-la dans votre CMS. La génération nécessite une licence premium, des crédits ou votre propre clé API OpenAI ou Claude ; les vérifications elles-mêmes sont gratuites."
+              ]
+            },
+            {
+              "p": "L'extension modifie uniquement ce que vous voyez dans votre propre navigateur ; le site lui-même n'est pas touché. Rien n'est envoyé nulle part tant que vous ne cliquez pas pour générer le texte alternatif d'une image."
+            },
+            {
+              "p": "Le **Batch Alt Text Manager** (gestionnaire de texte alternatif par lots) liste les images de la page pour que vous puissiez les sélectionner, générer leur texte alternatif en une fois et comparer les résultats côte à côte. La version gratuite affiche les cinq premières images ; la version premium les affiche toutes."
+            }
+          ]
+        },
+        {
+          "heading": "Vérifiez le reste au passage",
+          "blocks": [
+            {
+              "p": "Un texte alternatif manquant vient rarement seul. La même extension propose des outils pour les autres vérifications courantes :"
+            },
+            {
+              "ul": [
+                "**Show ARIA attributes**, pour voir les libellés que les lecteurs d'écran annoncent pour les boutons et les liens.",
+                "**Highlight Headers**, pour vérifier que la structure des titres est cohérente.",
+                "**Focus Finder** et **Tab order**, pour suivre la navigation au clavier dans la page.",
+                "**Vision Simulator**, pour prévisualiser la page avec une protanopie, une deutéranopie, une tritanopie, une achromatopsie, une vision floue ou une basse vision.",
+                "**Contrast Ratio Checker**, avec une pipette, qui évalue le contraste selon les niveaux AA et AAA des WCAG pour le texte normal et le grand texte."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Corriger à la source",
+          "blocks": [
+            {
+              "p": "Si le site tourne sous WordPress, corrigez le texte alternatif là où il est enregistré plutôt que page par page — consultez [comment ajouter du texte alternatif dans WordPress](/en/guides/how-to-add-alt-text-in-wordpress/). Pour savoir ce que chaque image doit dire, consultez [comment rédiger un bon texte alternatif](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Comment trouver les images sans texte alternatif ?",
+          "a": "Exécutez document.querySelectorAll('img:not([alt])') dans la console du navigateur, ou installez l'extension AltVision et activez les infobulles de texte alternatif, qui signalent chaque image qui n'en a pas."
+        },
+        {
+          "q": "Un attribut alt vide équivaut-il à un texte alternatif manquant ?",
+          "a": "Non. alt=\"\" indique délibérément qu'une image est décorative, pour que les lecteurs d'écran l'ignorent. Un attribut alt absent est une erreur, et les lecteurs d'écran risquent alors de lire le nom du fichier à la place."
+        },
+        {
+          "q": "L'extension AltVision est-elle gratuite ?",
+          "a": "Oui, les outils de vérification — infobulles de texte alternatif, attributs ARIA, titres, focus et ordre de tabulation, simulateur de vision et vérificateur de contraste — sont gratuits. La génération de texte alternatif nécessite une licence premium, des crédits prépayés ou votre propre clé API OpenAI ou Claude."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "decorative-images-empty-alt-text",
+      "title": "Images décoratives : quand utiliser un texte alternatif vide",
+      "description": "Quand une image doit avoir alt=\"\" plutôt qu'une description, comment distinguer les images décoratives des images informatives, et comment les baliser en HTML et dans WordPress.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Une image est décorative si on peut la retirer sans perdre aucune information. Donnez-lui un attribut alt vide (`alt=\"\"`) pour que les lecteurs d'écran l'ignorent. N'omettez jamais l'attribut : en l'absence totale d'alt, de nombreux lecteurs d'écran lisent le nom du fichier à la place.",
+      "sections": [
+        {
+          "heading": "Décorative ou informative ?",
+          "blocks": [
+            {
+              "p": "Posez-vous une seule question : **si cette image disparaissait, le lecteur perdrait-il quelque chose ?** Si ce n'est pas le cas, elle est décorative. Si elle apporte une information, introduit le texte ou déclenche une action au clic, elle a besoin d'une description."
+            },
+            {
+              "ul": [
+                "**Décoratives :** textures d'arrière-plan, séparateurs et ornements, photos d'illustration qui ne font que créer une ambiance, icônes placées à côté d'un libellé qui dit déjà la même chose.",
+                "**Informatives :** photos de produits, graphiques, captures d'écran qui montrent une étape, photos qui sont le sujet de l'article, toute image contenant du texte dont les gens ont besoin.",
+                "**Fonctionnelles :** une image qui constitue le seul contenu d'un lien ou d'un bouton. Son texte alternatif indique la destination du lien ou l'action du bouton. Si le lien ou le bouton comporte aussi un texte visible qui dit la même chose, l'image n'apporte rien et peut recevoir `alt=\"\"`."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/decorative-decision-tree.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Arbre de décision. L'image est-elle le seul contenu d'un lien ou d'un bouton ? Si oui, décrivez sa destination ou son action. Si non : le lecteur perdrait-il quelque chose si elle disparaissait ? Si oui, décrivez ce qu'elle montre. Si non, elle est décorative : utilisez alt=\"\".",
+                "caption": "Deux questions suffisent pour savoir si une image a besoin d'une description ou d'un alt vide."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Alt vide ou alt absent",
+          "blocks": [
+            {
+              "p": "Ils se ressemblent, mais se comportent très différemment :"
+            },
+            {
+              "code": "<!-- Décorative : les lecteurs d'écran l'ignorent -->\n<img src=\"wave.svg\" alt=\"\">\n\n<!-- Absent : de nombreux lecteurs d'écran lisent « wave point s v g » -->\n<img src=\"wave.svg\">"
+            },
+            {
+              "p": "Un alt vide est un choix délibéré. Un alt absent est une erreur que les outils de test automatisés signalent au titre du critère de succès 1.1.1 des WCAG."
+            },
+            {
+              "p": "Les arrière-plans purement CSS sont déjà ignorés par les technologies d'assistance : ils n'ont besoin d'aucun alt. Pour les SVG intégrés utilisés à titre décoratif, ajoutez `aria-hidden=\"true\"`."
+            }
+          ]
+        },
+        {
+          "heading": "Les cas délicats",
+          "blocks": [
+            {
+              "ul": [
+                "**Icône accompagnée d'un libellé** (une icône de téléphone à côté de « Appelez-nous ») : décorative, `alt=\"\"`. La décrire ferait répéter la même chose aux lecteurs d'écran.",
+                "**Bouton composé uniquement d'une icône** (une loupe qui lance la recherche) : fonctionnelle. Utilisez `alt=\"Rechercher\"`, et non « loupe ».",
+                "**Photo d'en-tête d'un article de blog :** souvent décorative. Si elle montre quelque chose dont parle l'article, décrivez-le.",
+                "**Image accompagnée d'une légende qui la décrit déjà :** si la légende dit tout ce que montre l'image, `alt=\"\"` évite de lire deux fois la même chose. Si l'image montre plus que ce que dit la légende, rédigez un texte alternatif pour ce que la légende laisse de côté."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Marquer des images comme décoratives dans WordPress",
+          "blocks": [
+            {
+              "p": "Dans WordPress, laisser vide le champ **Texte alternatif** dans la médiathèque ou dans le bloc Image produit `alt=\"\"`, ce qui est correct pour les images décoratives. Le risque, c'est qu'un champ vide a le même aspect, que quelqu'un ait décidé que l'image était décorative ou qu'il ait simplement oublié."
+            },
+            {
+              "p": "L'[extension WordPress AltVision](/en/guides/how-to-add-alt-text-in-wordpress/) liste toutes les images sans texte alternatif : vous pouvez ainsi les passer en revue une fois, décrire les images informatives et laisser volontairement vides les images décoratives."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quel texte alternatif donner à une image décorative ?",
+          "a": "Un attribut alt vide : alt=\"\". Il indique aux lecteurs d'écran d'ignorer l'image. Ne supprimez pas l'attribut, et n'y écrivez pas « décoratif » ou « espaceur »."
+        },
+        {
+          "q": "Un texte alternatif vide nuit-il au SEO ?",
+          "a": "Non. Les images décoratives ne portent aucun sens : les moteurs de recherche n'ont rien à gagner à ce qu'on les décrive. Consacrez vos efforts de description aux images qui comptent."
+        },
+        {
+          "q": "Une image placée dans un lien peut-elle être décorative ?",
+          "a": "Seulement si le lien contient aussi un texte qui indique sa destination. Si l'image est le seul contenu du lien, son texte alternatif doit décrire la destination du lien."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-for-seo",
+      "title": "Texte alternatif et SEO : ce qui aide vraiment dans la recherche d'images",
+      "description": "Comment les moteurs de recherche utilisent le texte alternatif, comment y placer des mots-clés sans suroptimisation, et pourquoi un texte alternatif écrit pour les gens est aussi celui qui se positionne dans la recherche d'images.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Google utilise le texte alternatif, avec la page qui entoure l'image, pour comprendre ce qu'une image montre. Un texte alternatif précis et exact aide les images à se positionner dans la recherche d'images et peut profiter à la page. Les listes de mots-clés n'aident pas, et elles dégradent la page pour les utilisateurs de lecteurs d'écran.",
+      "sections": [
+        {
+          "heading": "Comment les moteurs de recherche utilisent le texte alternatif",
+          "blocks": [
+            {
+              "p": "Selon les consignes de Google sur les images, le moteur utilise le texte alternatif, avec la vision par ordinateur et le contenu de la page, pour comprendre une image. Le texte alternatif est l'un des signaux textuels les plus forts rattachés à une image précise. Cela compte surtout lorsque l'image est justement ce que les gens recherchent : produits, recettes, lieux, schémas."
+            },
+            {
+              "p": "Le texte alternatif n'est pas un raccourci pour faire remonter la page dans son ensemble. Il aide lorsqu'il rend la page plus claire, et il fonctionne le mieux sur une page dont le texte traite déjà du même sujet."
+            }
+          ]
+        },
+        {
+          "heading": "Des mots-clés sans suroptimisation",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/seo-keywords-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Deux textes alternatifs pour une photo de gâteau au chocolat. Marqué comme incorrect : une liste de mots-clés, « gâteau vegan, gâteau au chocolat, meilleure recette gâteau au chocolat vegan, gâteau facile ». Marqué comme correct : « Part de gâteau au chocolat vegan nappée de ganache noire et garnie de framboises fraîches », avec l'expression « gâteau au chocolat vegan » surlignée.",
+                "caption": "Le mot-clé s'intègre naturellement parce qu'il décrit ce que montre la photo."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Page de recette d'un gâteau au chocolat vegan",
+                  "bad": "gâteau vegan, gâteau au chocolat, meilleure recette gâteau au chocolat vegan, gâteau facile",
+                  "good": "Part de gâteau au chocolat vegan nappée de ganache noire et garnie de framboises fraîches"
+                },
+                {
+                  "context": "Fiche produit de chaussures de trail",
+                  "bad": "chaussures",
+                  "good": "Chaussure de trail orange à crampons en caoutchouc profonds, vue de profil"
+                },
+                {
+                  "context": "Article de blog sur la vieille ville de Stockholm",
+                  "bad": "voyage Stockholm hôtels Stockholm Gamla Stan",
+                  "good": "Ruelle pavée de Gamla Stan, à Stockholm, bordée de façades ocre"
+                }
+              ]
+            },
+            {
+              "p": "Les meilleures versions emploient les mots qu'un internaute taperait (« gâteau au chocolat vegan », « chaussure de trail », « Gamla Stan ») parce qu'ils décrivent réellement l'image. C'est là le critère : **un mot-clé n'a sa place dans le texte alternatif que s'il est vrai pour l'image.**"
+            }
+          ]
+        },
+        {
+          "heading": "Le reste du SEO des images",
+          "blocks": [
+            {
+              "ul": [
+                "**Des noms de fichiers descriptifs :** `orange-trail-running-shoe.webp`, et non `IMG_4021.webp`.",
+                "**Placez les images près d'un texte pertinent :** les titres et légendes voisins d'une image servent aussi à la comprendre.",
+                "**Utilisez de vrais éléments `<img>`** pour les images de contenu. Les images d'arrière-plan CSS ne sont pas indexées comme des images.",
+                "**Servez des formats modernes à des tailles raisonnables** (WebP ou AVIF), et indiquez la largeur et la hauteur pour que la page ne se décale pas pendant le chargement.",
+                "**Listez les images importantes dans votre sitemap**, ou assurez-vous qu'elles sont accessibles depuis des pages explorables."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Ajouter des mots-clés avec AltVision",
+          "blocks": [
+            {
+              "p": "AltVision vous permet d'ajouter vos propres mots-clés SEO avant de générer le texte alternatif. Il ne les intègre à la description que là où ils correspondent à l'image : vous obtenez un texte alternatif naturel pour les utilisateurs de lecteurs d'écran, qui reprend malgré tout les termes qui comptent pour vous. Consultez [comment rédiger un bon texte alternatif](/en/guides/how-to-write-good-alt-text/) pour connaître les règles qu'il applique."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Le texte alternatif aide-t-il le SEO ?",
+          "a": "Oui, surtout pour la recherche d'images. Google utilise le texte alternatif avec le contenu de la page qui l'entoure pour comprendre les images. Il est le plus utile sur les pages où les images sont justement ce que les gens recherchent, comme les produits et les recettes."
+        },
+        {
+          "q": "Quelle longueur doit avoir le texte alternatif pour le SEO ?",
+          "a": "La longueur nécessaire pour décrire l'image avec exactitude, soit généralement une phrase d'environ 125 caractères ou moins. Un texte plus long n'est pas récompensé, et il est fatigant à écouter."
+        },
+        {
+          "q": "Le bourrage de mots-clés dans le texte alternatif est-il pénalisé ?",
+          "a": "Les règles de Google sur le spam citent le bourrage de mots-clés, et ses consignes sur les images déconseillent de remplir les attributs alt de mots-clés. Au mieux, c'est ignoré ; au pire, cela nuit à l'évaluation de la page, et cela pénalise toujours les utilisateurs de lecteurs d'écran."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-product-images",
+      "title": "Texte alternatif pour les images de produits en boutique en ligne",
+      "description": "Comment rédiger le texte alternatif des photos de produits en e-commerce et sur WooCommerce : quoi inclure, comment gérer les galeries et les variantes, et comment traiter tout un catalogue.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Le texte alternatif d'une image de produit doit apprendre à un client qui ne voit pas la photo ce qu'il en retirerait : de quel produit il s'agit et les détails visibles sur la photo, comme la couleur, la matière, l'angle de vue ou le produit en situation. Chaque photo d'une galerie doit dire ce que ce cliché a de différent.",
+      "sections": [
+        {
+          "heading": "Ce qu'il faut inclure",
+          "blocks": [
+            {
+              "ol": [
+                "**Le type et le nom du produit,** brièvement : « Chemise en lin », et non le titre complet du catalogue avec la référence (SKU).",
+                "**Ce que montre cette photo** et que les autres ne montrent pas : vue de dos, gros plan sur les coutures, porté par un mannequin, posé à côté d'un ordinateur portable pour donner l'échelle.",
+                "**Les caractéristiques visibles qui comptent pour l'acheteur :** couleur, motif, matière, finition.",
+                "**Tout texte présent sur le produit** qui a de l'importance, comme un slogan imprimé ou une étiquette."
+              ]
+            },
+            {
+              "p": "Laissez de côté le prix, « acheter maintenant » et tout ce qui n'apparaît pas sur la photo. Cela a sa place dans le texte de la page."
+            }
+          ]
+        },
+        {
+          "heading": "Galeries et variantes",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/product-gallery-alt-text.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Quatre photos de galerie d'une table à manger en chêne, chacune avec son propre texte alternatif : vue de face, « Table à manger en chêne massif, vue de face, six places » ; gros plan, « Plateau en chêne huilé laissant voir le veinage naturel » ; échelle, « Table avec un ordinateur portable posé dessus, pour l'échelle » ; en situation, « Table dressée pour le dîner, quatre personnes assises ».",
+                "caption": "Chaque photo de la galerie décrit ce que ce cliché apporte."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Photo 1 sur 4 de la galerie, vue de face",
+                  "bad": "Table à manger en chêne",
+                  "good": "Table à manger en chêne massif aux pieds fuselés, vue de face, six places"
+                },
+                {
+                  "context": "Photo 2 sur 4 de la galerie, gros plan",
+                  "bad": "Table à manger en chêne",
+                  "good": "Gros plan sur le plateau en chêne huilé laissant voir le veinage naturel"
+                },
+                {
+                  "context": "Pastille de variante de couleur",
+                  "bad": "Pastille",
+                  "good": "Vert sauge"
+                },
+                {
+                  "context": "Photo d'ambiance",
+                  "bad": "Famille heureuse",
+                  "good": "Table à manger en chêne dressée pour le dîner dans une cuisine lumineuse, quatre personnes assises"
+                }
+              ]
+            },
+            {
+              "p": "Un texte alternatif identique sur toutes les images d'une galerie est l'un des problèmes les plus fréquents sur les fiches produits. L'utilisateur d'un lecteur d'écran entend quatre fois la même phrase et n'apprend rien de nouveau."
+            }
+          ]
+        },
+        {
+          "heading": "Traiter tout un catalogue",
+          "blocks": [
+            {
+              "p": "Les boutiques comptent souvent des milliers d'images, dont beaucoup sont fournies par les fournisseurs sans aucun texte alternatif. Procédez dans cet ordre :"
+            },
+            {
+              "ol": [
+                "Les images principales de vos produits les plus vendus.",
+                "Le reste des images principales de produits.",
+                "Les images de galerie, en commençant par les angles qui montrent des détails absents de la description.",
+                "Les bannières de catégories et les visuels marketing."
+              ]
+            },
+            {
+              "p": "Dans WooCommerce, les photos de produits sont des images ordinaires de la médiathèque WordPress : l'[extension WordPress AltVision](/en/guides/how-to-add-alt-text-in-wordpress/) peut donc repérer celles qui n'ont pas de texte alternatif et rédiger des descriptions pour elles. Elle tient compte du contexte de chaque image, si bien qu'une photo de produit reçoit un texte alternatif adapté au produit. La version Premium ajoute le traitement par lots pour les grandes médiathèques. Relisez les propositions avant de les publier."
+            }
+          ]
+        },
+        {
+          "heading": "Pourquoi c'est important pour une boutique",
+          "blocks": [
+            {
+              "p": "Des fiches produits accessibles sont désormais une obligation légale pour de nombreuses boutiques en ligne dans l'UE, en vertu de l'[European Accessibility Act](/en/guides/european-accessibility-act-images/) (acte européen sur l'accessibilité). Un texte alternatif descriptif aide aussi ces photos à apparaître dans la recherche d'images, là où beaucoup d'acheteurs commencent."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Le texte alternatif d'un produit doit-il inclure la marque et le modèle ?",
+          "a": "Incluez-les s'ils aident à identifier ce que montre la photo, mais restez concis. Le titre complet du produit figure déjà sur la page : le texte alternatif n'a pas besoin de le reprendre en entier."
+        },
+        {
+          "q": "Les miniatures ont-elles besoin d'un texte alternatif ?",
+          "a": "Si une miniature est un lien ou un bouton qui ouvre une image plus grande, son texte alternatif doit indiquer quelle photo elle ouvre, par exemple « Vue de dos ». Si la même image apparaît à côté avec un texte alternatif, la miniature peut se contenter de décrire la différence."
+        },
+        {
+          "q": "Puis-je utiliser le titre du produit comme texte alternatif pour toutes les images ?",
+          "a": "C'est mieux que rien, mais toutes les images de la galerie se ressemblent alors. Ajoutez ce que chaque photo montre de différent."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-charts-and-graphs",
+      "title": "Texte alternatif pour les graphiques, diagrammes et infographies",
+      "description": "Comment décrire les graphiques, diagrammes et infographies pour les utilisateurs de lecteurs d'écran : un texte alternatif court pour l'idée principale, complété par une description longue ou un tableau de données.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Le texte alternatif d'un graphique doit en donner l'idée principale, pas énumérer chaque chiffre. Indiquez le type de graphique, ce qu'il mesure et ce qu'il montre. Mettez ensuite l'ensemble des données à un endroit accessible à tous, par exemple dans un tableau ou un paragraphe à côté du graphique.",
+      "sections": [
+        {
+          "heading": "Deux niveaux : un alt court et une description longue",
+          "blocks": [
+            {
+              "p": "Les images complexes ont besoin de deux choses :"
+            },
+            {
+              "ol": [
+                "**Un texte alternatif court** qui donne l'idée principale en une ou deux phrases.",
+                "**Le détail complet** dans la page elle-même, sous forme de tableau de données, de liste ou de paragraphe. Cela aide aussi les lecteurs voyants qui veulent les chiffres exacts."
+              ]
+            },
+            {
+              "p": "Reliez les deux s'ils sont éloignés l'un de l'autre. `aria-describedby` permet d'associer l'image à la description longue, mais un texte visible sur la page fonctionne pour tout le monde : privilégiez-le."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/chart-alt-text-layers.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Un graphique en barres des inscriptions au troisième trimestre, à côté de ses deux niveaux de texte. Texte alternatif court : « Graphique en barres : les inscriptions ont augmenté chaque mois au T3, de 1 200 en juillet à 2 050 en septembre ». Les données dans la page, sous forme de tableau : juillet 1 200, août 1 600, septembre 2 050.",
+                "caption": "Le texte alternatif court donne l'idée principale ; un tableau dans la page donne les chiffres."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Exemples par type de graphique",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Graphique linéaire dans un rapport annuel",
+                  "bad": "Graphique linéaire du chiffre d'affaires",
+                  "good": "Graphique linéaire : le chiffre d'affaires a augmenté chaque année de 2021 à 2025, passant de 1,2 M€ à 3,4 M€, avec la plus forte hausse en 2024"
+                },
+                {
+                  "context": "Diagramme circulaire des réponses à une enquête",
+                  "bad": "Diagramme circulaire montrant les résultats",
+                  "good": "Diagramme circulaire : 62 % des répondants utilisent un lecteur d'écran tous les jours, 23 % chaque semaine et 15 % rarement"
+                },
+                {
+                  "context": "Schéma de processus",
+                  "bad": "Schéma",
+                  "good": "Schéma du processus de publication : brouillon, relecture, contrôle d'accessibilité, puis publication. Les étapes sont détaillées ci-dessous."
+                },
+                {
+                  "context": "Infographie contenant de nombreuses statistiques",
+                  "bad": "Infographie sur l'accessibilité",
+                  "good": "Infographie : chiffres clés sur l'accessibilité numérique. La version texte suit l'image."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Liste de contrôle pour tout graphique",
+          "blocks": [
+            {
+              "ul": [
+                "Indiquez le type de graphique lorsqu'il est utile : courbe, barres, secteurs, carte.",
+                "Précisez ce qui est mesuré et sur quelle période.",
+                "Énoncez la conclusion que le graphique est censé appuyer.",
+                "Mentionnez les valeurs atypiques ou les points de bascule auxquels le texte fait référence.",
+                "Ne vous fiez pas uniquement à la couleur, ni dans le graphique ni dans la description. « La courbe rouge » ne veut rien dire pour quelqu'un qui ne la voit pas."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Graphiques en image ou en vrai HTML",
+          "blocks": [
+            {
+              "p": "Un graphique conçu en HTML ou en SVG, dont le texte figure dans le code, peut être lu directement par les lecteurs d'écran. Une capture d'écran de graphique ne le peut pas : son texte alternatif et la description qui l'accompagne doivent alors tout porter. Les graphiques exportés depuis un tableur ou une présentation sont presque toujours des captures d'écran."
+            },
+            {
+              "p": "AltVision lit l'image avec le texte qui l'entoure ; il peut donc proposer une courte description du graphique qui correspond au propos de l'article. Vérifiez les chiffres qu'il cite par rapport aux données sources. Pour les règles générales, consultez [comment rédiger un bon texte alternatif](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quelle longueur peut avoir le texte alternatif d'un graphique ?",
+          "a": "Limitez l'alt lui-même à une phrase ou deux qui donnent l'idée principale. Placez les détails dans la page, sous forme de tableau ou de paragraphe, plutôt que dans un attribut alt très long qu'on ne peut ni parcourir rapidement ni copier."
+        },
+        {
+          "q": "Et l'attribut longdesc ?",
+          "a": "L'attribut longdesc est obsolète en HTML et mal pris en charge. Utilisez plutôt un texte visible sur la page, un lien vers une version texte, ou aria-describedby."
+        },
+        {
+          "q": "Les graphiques sont-ils concernés par le critère WCAG 1.1.1 ?",
+          "a": "Oui. Un graphique est un contenu non textuel : il lui faut donc une alternative textuelle qui remplit la même fonction. Pour un graphique, il s'agit généralement d'un court résumé accompagné des données."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-vs-caption-vs-title",
+      "title": "Texte alternatif, légende ou attribut title : quelles différences ?",
+      "description": "La différence entre le texte alternatif, la légende d'une image et l'attribut title, qui voit chacun d'eux, et lequel utiliser pour l'accessibilité et le SEO.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Le texte alternatif remplace l'image pour les personnes qui ne la voient pas. Une légende est un texte visible qui complète l'image pour tout le monde. L'attribut title est une infobulle au survol que la plupart des gens ne voient jamais. Utilisez un texte alternatif pour chaque image porteuse de sens, ajoutez une légende lorsque tout le monde a besoin du contexte, et ne comptez pas sur title.",
+      "sections": [
+        {
+          "heading": "Côte à côte",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/alt-caption-title.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Une photo avec une légende en dessous et une infobulle au survol. Des étiquettes expliquent chaque élément : l'alt est lu par les lecteurs d'écran et remplace l'image ; la légende est visible par tous ; l'infobulle title n'apparaît qu'au survol de la souris, ni sur écran tactile ni au clavier.",
+                "caption": "Le texte alternatif, la légende et l'attribut title ne s'adressent pas aux mêmes personnes."
+              }
+            },
+            {
+              "ul": [
+                "**Texte alternatif (`alt`)** — lu par les lecteurs d'écran, affiché quand l'image ne se charge pas, utilisé par les moteurs de recherche. Rôle : ce que l'image montre ou ce qu'elle fait.",
+                "**Légende (`<figcaption>`)** — visible par tous et lue par les lecteurs d'écran. Rôle : contexte supplémentaire, crédit ou commentaire sur l'image.",
+                "**Attribut title (`title`)** — une infobulle au survol de la souris. Invisible sur écran tactile et pour les utilisateurs du clavier, et lue de façon inégale par les lecteurs d'écran. Rôle : c'est rarement le bon outil."
+              ]
+            },
+            {
+              "code": "<figure>\n  <img src=\"bridge.jpg\"\n       alt=\"Coureurs traversant le pont Västerbron lors du marathon de Stockholm\">\n  <figcaption>About 20,000 runners took part this year. Photo: A. Larsson</figcaption>\n</figure>"
+            }
+          ]
+        },
+        {
+          "heading": "Ne répétez pas deux fois le même texte",
+          "blocks": [
+            {
+              "p": "Quand le texte alternatif et la légende disent la même chose, les utilisateurs de lecteurs d'écran l'entendent deux fois. Laissez chacun faire son travail : l'alt décrit l'image, et la légende ajoute ce que l'image ne peut pas montrer, comme un nom, une date, une source ou la raison pour laquelle elle compte."
+            },
+            {
+              "p": "Si la légende décrit entièrement l'image, vous pouvez utiliser `alt=\"\"` pour que les utilisateurs de lecteurs d'écran n'entendent pas deux fois la même description : la légende leur donne déjà l'information. Si l'image montre quelque chose que la légende ne dit pas, comme l'apparence d'une personne ou ce que montre un graphique, décrivez-le dans le texte alternatif."
+            }
+          ]
+        },
+        {
+          "heading": "Dans WordPress",
+          "blocks": [
+            {
+              "p": "La médiathèque comporte des champs distincts pour le **Texte alternatif**, la **Légende**, le **Titre** et la **Description**. Seul le Texte alternatif devient l'attribut `alt`. Le champ Titre sert surtout dans l'interface d'administration et ne remplace pas le texte alternatif. La Légende s'affiche sous l'image lorsque le thème ou le bloc l'affiche."
+            },
+            {
+              "p": "Renseignez le Texte alternatif pour chaque image porteuse de sens : c'est le champ dans lequel écrit AltVision. Consultez [comment ajouter du texte alternatif dans WordPress](/en/guides/how-to-add-alt-text-in-wordpress/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Le titre de l'image est-il la même chose que le texte alternatif ?",
+          "a": "Non. L'attribut title est une infobulle, et le champ Titre de WordPress est une étiquette interne. Aucun des deux ne remplace le texte alternatif, et les lecteurs d'écran comme les moteurs de recherche s'appuient sur l'alt."
+        },
+        {
+          "q": "Une légende remplace-t-elle le texte alternatif ?",
+          "a": "Seulement si la légende décrit entièrement l'image. Un alt vide évite alors de la répéter. Si l'image montre plus que ce que dit la légende, elle a quand même besoin d'un texte alternatif pour ce surplus, qui ne doit pas reprendre la légende."
+        },
+        {
+          "q": "Qu'est-ce qui compte pour le SEO : l'alt, la légende ou le title ?",
+          "a": "Le texte alternatif est le principal signal pour une image, et une légende proche de l'image aide aussi les moteurs de recherche à la comprendre. L'attribut title n'a que peu ou pas d'effet."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "european-accessibility-act-images",
+      "title": "L'European Accessibility Act et le texte alternatif des images",
+      "description": "Ce que l'European Accessibility Act (EAA, acte européen sur l'accessibilité) implique pour les images des sites web et des boutiques en ligne : à qui il s'applique, la norme WCAG sur laquelle il repose et comment mettre de l'ordre dans vos textes alternatifs.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "L'European Accessibility Act s'applique depuis le 28 juin 2025. Il couvre de nombreux services destinés aux consommateurs vendus dans l'UE, dont le commerce électronique. Les sites web conformes à la norme harmonisée EN 301 549 sont présumés satisfaire aux exigences de l'acte relatives au web. Cette norme repose sur le niveau AA des WCAG : les images doivent donc avoir de véritables alternatives textuelles. Les microentreprises qui fournissent des services en sont exemptées.",
+      "sections": [
+        {
+          "heading": "À qui s'applique l'EAA",
+          "blocks": [
+            {
+              "p": "L'EAA (directive (UE) 2019/882) fixe des exigences d'accessibilité pour les produits et services vendus aux consommateurs dans l'UE. Parmi les services couverts :"
+            },
+            {
+              "ul": [
+                "le commerce électronique : boutiques en ligne, ainsi que les sites web et applications servant à vendre aux consommateurs",
+                "les services bancaires aux consommateurs",
+                "les livres numériques et les logiciels qui permettent de les lire",
+                "les communications électroniques, et certains éléments des services de transport de voyageurs, comme les sites web, les applications et la billetterie"
+              ]
+            },
+            {
+              "p": "Il s'applique aussi aux entreprises situées hors de l'UE si elles vendent ces services à des consommateurs de l'UE. Les microentreprises qui fournissent des services, c'est-à-dire celles qui comptent moins de 10 salariés et dont le chiffre d'affaires annuel ou le total du bilan ne dépasse pas 2 millions d'euros, sont exemptées des exigences applicables aux services. Chaque pays de l'UE a transposé la directive dans son propre droit et fixe ses propres modalités de contrôle et de sanction."
+            }
+          ]
+        },
+        {
+          "heading": "Ce que cela implique pour les images",
+          "blocks": [
+            {
+              "p": "L'EAA lui-même est rédigé en termes généraux : l'information doit être perceptible, et les contenus non textuels doivent avoir une alternative textuelle. En vertu de l'article 15, les produits et services conformes à une norme harmonisée dont la référence est publiée au Journal officiel de l'Union européenne sont présumés conformes, pour les exigences couvertes par cette norme. Pour les sites web, cette norme est l'EN 301 549. L'édition référencée, la V3.2.1, s'appuie sur les WCAG 2.1 niveau AA. Une nouvelle édition, la V4.1.1, a été publiée en septembre 2026 et passe aux WCAG 2.2 niveau AA. Elle remplacera la V3.2.1 dès que sa référence sera publiée au Journal officiel : les WCAG 2.2 AA sont donc la cible la plus sûre pour tout nouveau projet. La norme est le moyen habituel de démontrer la conformité, mais pas le seul. Pour les images, l'exigence clé dans les deux versions est le [critère de succès 1.1.1 des WCAG](/en/guides/wcag-alt-text-requirements/) :"
+            },
+            {
+              "ul": [
+                "Les images informatives, y compris les photos de produits, ont besoin d'un texte alternatif qui transmet la même information.",
+                "Les images placées dans des liens et des boutons ont besoin d'un texte alternatif qui décrit l'action.",
+                "Les [images décoratives](/en/guides/decorative-images-empty-alt-text/) ont besoin d'un alt vide pour être ignorées.",
+                "Les [graphiques et infographies](/en/guides/alt-text-for-charts-and-graphs/) ont besoin d'une alternative courte, complétée par les données sous forme de texte."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Un plan d'action concret",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/eaa-plan.svg",
+                "width": 800,
+                "height": 410,
+                "alt": "Cinq étapes, dans l'ordre, pour préparer les images à l'European Accessibility Act, applicable depuis le 28 juin 2025 : repérer les lacunes sur les pages clés ; corriger les gabarits, comme les logos, les icônes et les boutons ; corriger les contenus, comme les produits et les articles ; éviter de nouvelles lacunes grâce au texte alternatif dès l'import ; publier une déclaration d'accessibilité qui explique comment signaler un problème.",
+                "caption": "Un ordre de travail concret pour mettre les images en conformité avec l'EAA."
+              }
+            },
+            {
+              "ol": [
+                "**Repérez les lacunes.** Lancez une vérification sur vos pages clés : accueil, pages de catégories, fiches produits, tunnel de commande. L'[extension de navigateur AltVision](/en/guides/find-missing-alt-text/) met en évidence les images sans texte alternatif sur n'importe quelle page.",
+                "**Corrigez les gabarits.** Les logos, icônes et boutons de votre thème apparaissent sur toutes les pages : en les corrigeant une fois, vous les corrigez partout.",
+                "**Corrigez les contenus.** Passez en revue les images de produits et d'articles, en commençant par les plus consultées. Consultez [le texte alternatif pour les images de produits](/en/guides/alt-text-for-product-images/).",
+                "**Empêchez de nouvelles lacunes.** Intégrez le texte alternatif au processus de publication, pour qu'aucune nouvelle image ne soit mise en ligne sans.",
+                "**Publiez une déclaration d'accessibilité** qui explique comment votre service satisfait aux exigences et comment signaler un problème."
+              ]
+            },
+            {
+              "p": "Le texte alternatif n'est qu'un aspect de l'accessibilité. Le contraste des couleurs, l'accès au clavier, les formulaires et les sous-titres des vidéos comptent aussi. L'extension AltVision vérifie également le contraste des couleurs par rapport aux WCAG et simule le daltonisme et la basse vision."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quand l'European Accessibility Act est-il entré en vigueur ?",
+          "a": "Ses exigences s'appliquent depuis le 28 juin 2025. Certains services déjà sur le marché bénéficient de périodes de transition, mais les nouveaux sites web et applications doivent être conformes dès maintenant."
+        },
+        {
+          "q": "L'EAA s'applique-t-il à mon site web ?",
+          "a": "Il s'applique si vous vendez des services couverts, comme le commerce électronique, à des consommateurs de l'UE et que vous n'êtes pas une microentreprise (moins de 10 salariés, et un chiffre d'affaires annuel ou un total du bilan annuel ne dépassant pas 2 millions d'euros). Vérifiez la loi de transposition de votre pays, et consultez un juriste en cas de doute."
+        },
+        {
+          "q": "Quel niveau WCAG l'EAA exige-t-il ?",
+          "a": "L'EAA ne cite lui-même aucune version des WCAG. Le respect de la norme harmonisée EN 301 549 crée une présomption de conformité. L'édition référencée jusqu'ici, la V3.2.1, s'appuie sur les WCAG 2.1 niveau AA. La nouvelle édition, la V4.1.1 (septembre 2026), s'appuie sur les WCAG 2.2 niveau AA et s'appliquera dès que sa référence sera publiée au Journal officiel de l'Union européenne. Visez les WCAG 2.2 AA."
+        }
+      ],
+      "category": "standards-testing"
+    }
+  ]
+}

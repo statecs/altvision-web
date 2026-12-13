@@ -1,4 +1,8 @@
-import { searchGuides, CATEGORIES, GUIDES } from './Guides';
+import { EN_CONTENT, searchGuides as search, localizeHref, sectionIds } from '../lib/guideContent';
+
+const searchGuides = (q: string) => search(EN_CONTENT, q);
+const CATEGORIES = EN_CONTENT.categories;
+const GUIDES = EN_CONTENT.guides;
 
 describe('searchGuides', () => {
   it('returns nothing for an empty query', () => {
@@ -30,5 +34,23 @@ describe('guide categories', () => {
   it('puts every guide in a known category', () => {
     const ids = CATEGORIES.map((c) => c.id);
     expect(GUIDES.every((g) => ids.includes(g.category))).toBe(true);
+  });
+});
+
+describe('localized links', () => {
+  it('points /en links at the reader language', () => {
+    expect(localizeHref('/en/guides/x/', 'sv')).toBe('/sv/guides/x/');
+    expect(localizeHref('/en', 'de')).toBe('/de');
+    expect(localizeHref('/english/', 'de')).toBe('/english/');
+    expect(localizeHref('/en/guides/x/', 'en')).toBe('/en/guides/x/');
+  });
+
+  it('gives every section a stable, non-empty anchor', () => {
+    for (const g of GUIDES) {
+      const ids = sectionIds(g.slug);
+      expect(ids).toHaveLength(g.sections.length);
+      expect(ids.every(Boolean)).toBe(true);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
   });
 });

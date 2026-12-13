@@ -158,5 +158,46 @@
     "error": "Błąd",
     "retry": "Spróbuj ponownie",
     "readMore": "czytaj więcej"
+  },
+  "guides": {
+    "label": "Przewodniki",
+    "title": "Przewodniki po tekstach alternatywnych",
+    "intro": "Praktyczne przewodniki o pisaniu, sprawdzaniu i generowaniu tekstów alternatywnych (alt text) — dla stron na WordPressie, zgodności z WCAG i codziennej pracy przy stronach internetowych.",
+    "metaDescription": "Praktyczne przewodniki o pisaniu, sprawdzaniu i generowaniu tekstów alternatywnych dla WordPressa, zgodności z WCAG i codziennej pracy przy stronach internetowych.",
+    "searchLabel": "Przeszukaj przewodniki",
+    "searchPlaceholder": "Szukaj w przewodnikach — np. „WordPress”, „wykres” albo „WCAG”",
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "resultCount": "Wyniki dla „{{query}}”: {{count}}",
+    "noResults": "Żaden przewodnik nie pasuje do „{{query}}”. Spróbuj ogólniejszego słowa albo",
+    "browseTopics": "przejrzyj tematy",
+    "guideCount": "Przewodniki: {{count}}",
+    "otherTopics": "Inne tematy",
+    "updated": "Zaktualizowano",
+    "minRead": "Czas czytania: {{count}} min",
+    "onThisPage": "Na tej stronie",
+    "questions": "Pytania",
+    "moreIn": "Więcej w kategorii {{category}}",
+    "otherGuides": "Inne przewodniki",
+    "notFound": "Nie znaleziono przewodnika",
+    "seeAll": "Zobacz wszystkie przewodniki",
+    "weak": "Słabo",
+    "better": "Lepiej",
+    "categoryMetaDescription": "{{description}} Praktyczne przewodniki od AltVision.",
+    "translatedNotice": "Ten przewodnik został przetłumaczony z angielskiego przy pomocy AI.",
+    "readOriginal": "Przeczytaj oryginał",
+    "topics": {
+      "writing": {
+        "title": "Pisanie tekstów alternatywnych",
+        "description": "Co napisać przy zdjęciach, obrazach dekoracyjnych, wykresach i podpisach."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, sklepy i SEO",
+        "description": "Dodawanie tekstów alternatywnych w WordPressie, opisywanie zdjęć produktów i wyszukiwanie grafik."
+      },
+      "standards-testing": {
+        "title": "Standardy i testowanie",
+        "description": "Czego wymagają WCAG i Europejski akt w sprawie dostępności oraz jak sprawdzić stronę."
+      }
+    }
   }
 }

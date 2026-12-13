@@ -158,5 +158,46 @@
     "error": "Fehler",
     "retry": "Wiederholen",
     "readMore": "mehr lesen"
+  },
+  "guides": {
+    "label": "Ratgeber",
+    "title": "Ratgeber zu Alt-Texten",
+    "intro": "Praxisnahe Ratgeber zum Schreiben, Prüfen und Generieren von Alt-Texten – für WordPress-Websites, WCAG-Konformität und die tägliche Arbeit im Web.",
+    "metaDescription": "Praxisnahe Ratgeber zum Schreiben, Prüfen und Generieren von Alt-Texten für WordPress, WCAG-Konformität und die tägliche Arbeit im Web.",
+    "searchLabel": "Ratgeber durchsuchen",
+    "searchPlaceholder": "Ratgeber durchsuchen – z. B. „WordPress“, „Diagramm“ oder „WCAG“",
+    "clearSearch": "Suche löschen",
+    "resultCount": "Ergebnisse für „{{query}}“: {{count}}",
+    "noResults": "Keine Ratgeber passen zu „{{query}}“. Versuchen Sie einen allgemeineren Begriff oder",
+    "browseTopics": "stöbern Sie in den Themen",
+    "guideCount": "Ratgeber: {{count}}",
+    "otherTopics": "Weitere Themen",
+    "updated": "Aktualisiert",
+    "minRead": "Lesezeit: {{count}} Min.",
+    "onThisPage": "Auf dieser Seite",
+    "questions": "Häufige Fragen",
+    "moreIn": "Mehr zum Thema {{category}}",
+    "otherGuides": "Weitere Ratgeber",
+    "notFound": "Ratgeber nicht gefunden",
+    "seeAll": "Alle Ratgeber ansehen",
+    "weak": "Schwach",
+    "better": "Besser",
+    "categoryMetaDescription": "{{description}} Praxisnahe Ratgeber von AltVision.",
+    "translatedNotice": "Dieser Ratgeber wurde mithilfe von KI aus dem Englischen übersetzt.",
+    "readOriginal": "Original lesen",
+    "topics": {
+      "writing": {
+        "title": "Alt-Texte schreiben",
+        "description": "Was Sie für Fotos, dekorative Bilder, Diagramme und Bildunterschriften schreiben."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, Onlineshops und SEO",
+        "description": "Alt-Texte in WordPress hinzufügen, Produktfotos beschreiben und in der Bildersuche gefunden werden."
+      },
+      "standards-testing": {
+        "title": "Standards und Prüfung",
+        "description": "Was die WCAG und der European Accessibility Act (EAA) verlangen und wie Sie eine Website prüfen."
+      }
+    }
   }
 }

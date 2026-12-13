@@ -158,5 +158,46 @@
     "error": "Errore",
     "retry": "Riprova",
     "readMore": "leggi di più"
+  },
+  "guides": {
+    "label": "Guide",
+    "title": "Guide al testo alternativo",
+    "intro": "Guide pratiche per scrivere, verificare e generare il testo alternativo (alt text): per siti WordPress, conformità WCAG e il lavoro di tutti i giorni sul web.",
+    "metaDescription": "Guide pratiche per scrivere, verificare e generare il testo alternativo per WordPress, la conformità WCAG e il lavoro di tutti i giorni sul web.",
+    "searchLabel": "Cerca nelle guide",
+    "searchPlaceholder": "Cerca nelle guide: prova «WordPress», «grafico» o «WCAG»",
+    "clearSearch": "Cancella ricerca",
+    "resultCount": "Risultati per «{{query}}»: {{count}}",
+    "noResults": "Nessuna guida corrisponde a «{{query}}». Prova con un termine più generico, oppure",
+    "browseTopics": "sfoglia gli argomenti",
+    "guideCount": "Guide: {{count}}",
+    "otherTopics": "Altri argomenti",
+    "updated": "Aggiornato",
+    "minRead": "Lettura: {{count}} min",
+    "onThisPage": "In questa pagina",
+    "questions": "Domande",
+    "moreIn": "Altro in {{category}}",
+    "otherGuides": "Altre guide",
+    "notFound": "Guida non trovata",
+    "seeAll": "Vedi tutte le guide",
+    "weak": "Debole",
+    "better": "Migliore",
+    "categoryMetaDescription": "{{description}} Guide pratiche di AltVision.",
+    "translatedNotice": "Questa guida è stata tradotta dall'inglese con l'aiuto dell'IA.",
+    "readOriginal": "Leggi l'originale",
+    "topics": {
+      "writing": {
+        "title": "Scrivere il testo alternativo",
+        "description": "Cosa scrivere per foto, immagini decorative, grafici e didascalie."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, negozi online e SEO",
+        "description": "Aggiungere il testo alternativo in WordPress, descrivere le foto dei prodotti e la ricerca per immagini."
+      },
+      "standards-testing": {
+        "title": "Normative e verifiche",
+        "description": "Cosa richiedono le WCAG e l'European Accessibility Act, e come verificare un sito."
+      }
+    }
   }
 }

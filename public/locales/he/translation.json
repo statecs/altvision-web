@@ -158,5 +158,46 @@
     "error": "שגיאה",
     "retry": "נסה שוב",
     "readMore": "קרא עוד"
+  },
+  "guides": {
+    "label": "מדריכים",
+    "title": "מדריכים לטקסט חלופי",
+    "intro": "מדריכים מעשיים לכתיבה, לבדיקה וליצירה של טקסט חלופי (alt text) — לאתרי WordPress, לעמידה ב-WCAG ולעבודת ווב יומיומית.",
+    "metaDescription": "מדריכים מעשיים לכתיבה, לבדיקה וליצירה של טקסט חלופי (alt text) ל-WordPress, לעמידה ב-WCAG ולעבודת ווב יומיומית.",
+    "searchLabel": "חיפוש במדריכים",
+    "searchPlaceholder": "חיפוש במדריכים — נסו \"WordPress\", \"תרשים\" או \"WCAG\"",
+    "clearSearch": "ניקוי החיפוש",
+    "resultCount": "תוצאות עבור \"{{query}}\": {{count}}",
+    "noResults": "אין מדריכים שתואמים ל\"{{query}}\". נסו מילה כללית יותר, או",
+    "browseTopics": "עיינו בנושאים",
+    "guideCount": "מדריכים: {{count}}",
+    "otherTopics": "נושאים נוספים",
+    "updated": "עודכן",
+    "minRead": "זמן קריאה: {{count}} דק׳",
+    "onThisPage": "בעמוד זה",
+    "questions": "שאלות",
+    "moreIn": "עוד בנושא {{category}}",
+    "otherGuides": "מדריכים נוספים",
+    "notFound": "המדריך לא נמצא",
+    "seeAll": "לכל המדריכים",
+    "weak": "חלש",
+    "better": "טוב יותר",
+    "categoryMetaDescription": "{{description}} מדריכים מעשיים מבית AltVision.",
+    "translatedNotice": "מדריך זה תורגם מאנגלית בעזרת בינה מלאכותית.",
+    "readOriginal": "לקריאת המקור",
+    "topics": {
+      "writing": {
+        "title": "כתיבת טקסט חלופי",
+        "description": "מה לכתוב לתמונות, לתמונות דקורטיביות, לתרשימים ולכיתובים."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, חנויות ו-SEO",
+        "description": "הוספת טקסט חלופי ב-WordPress, תיאור תמונות מוצר וחיפוש תמונות."
+      },
+      "standards-testing": {
+        "title": "תקנים ובדיקות",
+        "description": "מה דורשים WCAG וחוק הנגישות האירופי (EAA), ואיך בודקים אתר."
+      }
+    }
   }
 }

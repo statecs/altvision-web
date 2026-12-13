@@ -158,5 +158,46 @@
     "error": "Kesalahan",
     "retry": "Coba Lagi",
     "readMore": "baca selengkapnya"
+  },
+  "guides": {
+    "label": "Panduan",
+    "title": "Panduan teks alt",
+    "intro": "Panduan praktis untuk menulis, memeriksa, dan membuat teks alt — untuk situs WordPress, kepatuhan WCAG, dan pekerjaan web sehari-hari.",
+    "metaDescription": "Panduan praktis untuk menulis, memeriksa, dan membuat teks alt untuk WordPress, kepatuhan WCAG, dan pekerjaan web sehari-hari.",
+    "searchLabel": "Cari panduan",
+    "searchPlaceholder": "Cari panduan — coba “WordPress”, “grafik”, atau “WCAG”",
+    "clearSearch": "Hapus pencarian",
+    "resultCount": "Hasil untuk “{{query}}”: {{count}}",
+    "noResults": "Tidak ada panduan yang cocok dengan “{{query}}”. Coba kata yang lebih umum, atau",
+    "browseTopics": "jelajahi topiknya",
+    "guideCount": "Panduan: {{count}}",
+    "otherTopics": "Topik lain",
+    "updated": "Diperbarui",
+    "minRead": "Waktu baca: {{count}} menit",
+    "onThisPage": "Di halaman ini",
+    "questions": "Pertanyaan",
+    "moreIn": "Lainnya di {{category}}",
+    "otherGuides": "Panduan lain",
+    "notFound": "Panduan tidak ditemukan",
+    "seeAll": "Lihat semua panduan",
+    "weak": "Kurang baik",
+    "better": "Lebih baik",
+    "categoryMetaDescription": "{{description}} Panduan praktis dari AltVision.",
+    "translatedNotice": "Panduan ini diterjemahkan dari bahasa Inggris dengan bantuan AI.",
+    "readOriginal": "Baca versi aslinya",
+    "topics": {
+      "writing": {
+        "title": "Menulis teks alt",
+        "description": "Apa yang perlu ditulis untuk foto, gambar dekoratif, grafik, dan keterangan gambar."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, toko online, dan SEO",
+        "description": "Menambahkan teks alt di WordPress, mendeskripsikan foto produk, dan pencarian gambar."
+      },
+      "standards-testing": {
+        "title": "Standar dan pengujian",
+        "description": "Apa yang diwajibkan WCAG dan European Accessibility Act, serta cara memeriksa sebuah situs."
+      }
+    }
   }
 }

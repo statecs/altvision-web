@@ -158,5 +158,46 @@
     "error": "Erro",
     "retry": "Tentar novamente",
     "readMore": "ler mais"
+  },
+  "guides": {
+    "label": "Guias",
+    "title": "Guias de texto alternativo",
+    "intro": "Guias práticos para escrever, verificar e gerar texto alternativo (alt text) — para sites WordPress, conformidade com as WCAG e o trabalho web do dia a dia.",
+    "metaDescription": "Guias práticos para escrever, verificar e gerar texto alternativo para WordPress, conformidade com as WCAG e o trabalho web do dia a dia.",
+    "searchLabel": "Pesquisar nos guias",
+    "searchPlaceholder": "Pesquisar guias — experimente «WordPress», «gráfico» ou «WCAG»",
+    "clearSearch": "Limpar pesquisa",
+    "resultCount": "Resultados para «{{query}}»: {{count}}",
+    "noResults": "Nenhum guia corresponde a «{{query}}». Experimente uma palavra mais geral ou",
+    "browseTopics": "explore os temas",
+    "guideCount": "Guias: {{count}}",
+    "otherTopics": "Outros temas",
+    "updated": "Atualizado",
+    "minRead": "Leitura: {{count}} min",
+    "onThisPage": "Nesta página",
+    "questions": "Perguntas",
+    "moreIn": "Mais em {{category}}",
+    "otherGuides": "Outros guias",
+    "notFound": "Guia não encontrado",
+    "seeAll": "Ver todos os guias",
+    "weak": "Fraco",
+    "better": "Melhor",
+    "categoryMetaDescription": "{{description}} Guias práticos da AltVision.",
+    "translatedNotice": "Este guia foi traduzido do inglês com a ajuda de IA.",
+    "readOriginal": "Ler o original",
+    "topics": {
+      "writing": {
+        "title": "Escrever texto alternativo",
+        "description": "O que escrever para fotografias, imagens decorativas, gráficos e legendas."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, lojas online e SEO",
+        "description": "Adicionar texto alternativo no WordPress, descrever fotografias de produtos e pesquisa de imagens."
+      },
+      "standards-testing": {
+        "title": "Normas e testes",
+        "description": "O que exigem as WCAG e o Ato Europeu da Acessibilidade, e como verificar um site."
+      }
+    }
   }
 }

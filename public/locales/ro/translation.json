@@ -158,5 +158,46 @@
     "error": "Eroare",
     "retry": "Reîncercați",
     "readMore": "citește mai mult"
+  },
+  "guides": {
+    "label": "Ghiduri",
+    "title": "Ghiduri despre textul alternativ",
+    "intro": "Ghiduri practice pentru scrierea, verificarea și generarea textului alternativ (alt text) — pentru site-uri WordPress, conformitatea cu WCAG și munca de zi cu zi pe web.",
+    "metaDescription": "Ghiduri practice pentru scrierea, verificarea și generarea textului alternativ în WordPress, pentru conformitatea cu WCAG și munca de zi cu zi pe web.",
+    "searchLabel": "Caută în ghiduri",
+    "searchPlaceholder": "Caută în ghiduri — încearcă „WordPress”, „grafic” sau „WCAG”",
+    "clearSearch": "Șterge căutarea",
+    "resultCount": "Rezultate pentru „{{query}}”: {{count}}",
+    "noResults": "Niciun ghid nu corespunde căutării „{{query}}”. Încearcă un termen mai general sau",
+    "browseTopics": "răsfoiește subiectele",
+    "guideCount": "Ghiduri: {{count}}",
+    "otherTopics": "Alte subiecte",
+    "updated": "Actualizat",
+    "minRead": "Timp de citire: {{count}} min",
+    "onThisPage": "Pe această pagină",
+    "questions": "Întrebări",
+    "moreIn": "Mai multe în {{category}}",
+    "otherGuides": "Alte ghiduri",
+    "notFound": "Ghidul nu a fost găsit",
+    "seeAll": "Vezi toate ghidurile",
+    "weak": "Slab",
+    "better": "Mai bine",
+    "categoryMetaDescription": "{{description}} Ghiduri practice de la AltVision.",
+    "translatedNotice": "Acest ghid a fost tradus din engleză cu ajutorul AI.",
+    "readOriginal": "Citește originalul",
+    "topics": {
+      "writing": {
+        "title": "Scrierea textului alternativ",
+        "description": "Ce să scrii pentru fotografii, imagini decorative, grafice și legende."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, magazine online și SEO",
+        "description": "Adăugarea textului alternativ în WordPress, descrierea fotografiilor de produs și căutarea de imagini."
+      },
+      "standards-testing": {
+        "title": "Standarde și testare",
+        "description": "Ce cer WCAG și Actul european privind accesibilitatea și cum verifici un site."
+      }
+    }
   }
 }

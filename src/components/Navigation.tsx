@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Menu, X } from 'lucide-react';
 import LanguageSelector from './LanguageSelector';
 import { supportedLocales } from './LocaleRouter';
-import { CATEGORIES, categoryUrl } from './Guides';
+import { EN_CONTENT, categoryUrl, guideLocaleFor, guidesUrl } from '../lib/guideContent';
 
 // The AltVision eye — same lockup as the Chrome extension icon
 const Logomark = () => (
@@ -56,6 +56,16 @@ const Navigation = () => {
   const locale = supportedLocales.includes(i18n.language) ? i18n.language : 'en';
   const home = `/${locale}/`;
   const onGuides = location.pathname.includes('/guides');
+  // Guide topics in the reader's language when the guides are translated into
+  // it; the titles come from translation.json so the menu needs no guide data
+  const guideLocale = guideLocaleFor(locale);
+  const guideT = i18n.getFixedT(guideLocale);
+  const topics = EN_CONTENT.categories.map((c) => ({
+    id: c.id,
+    url: categoryUrl(guideLocale, c.id),
+    title: guideT(`guides.topics.${c.id}.title`, c.title),
+    description: guideT(`guides.topics.${c.id}.description`, c.description),
+  }));
 
   const [guidesOpen, setGuidesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -107,15 +117,15 @@ const Navigation = () => {
             {guidesOpen && (
               <div
                 id="guides-menu"
-                lang="en"
+                lang={guideLocale}
                 className="absolute left-0 mt-2 w-80 bg-white border border-ink/20 rounded-md shadow-[4px_4px_0_rgba(19,28,43,0.15)] enter-pop origin-top-left py-2"
               >
                 <ul>
-                  {CATEGORIES.map((c) => (
+                  {topics.map((c) => (
                     <li key={c.id}>
                       <Link
-                        to={categoryUrl(c)}
-                        aria-current={location.pathname === categoryUrl(c) ? 'page' : undefined}
+                        to={c.url}
+                        aria-current={location.pathname === c.url ? 'page' : undefined}
                         className="group block px-4 py-2.5 hover:bg-paper"
                       >
                         <span className="block text-sm font-medium text-ink group-hover:text-azure group-aria-[current=page]:text-azure">{c.title}</span>
@@ -125,7 +135,7 @@ const Navigation = () => {
                   ))}
                 </ul>
                 <Link
-                  to="/en/guides/"
+                  to={guidesUrl(guideLocale)}
                   className="block mt-1 mx-2 px-2 pt-2 border-t border-ink/10 font-mono text-xs uppercase tracking-[0.15em] text-azure hover:text-azure-deep"
                 >
                   {t('nav.allGuides', 'All guides')} →
@@ -166,17 +176,17 @@ const Navigation = () => {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-azure mt-5 mb-1">
             {t('nav.guides', 'Guides')}
           </p>
-          <ul lang="en">
-            {CATEGORIES.map((c) => (
+          <ul lang={guideLocale}>
+            {topics.map((c) => (
               <li key={c.id}>
-                <Link to={categoryUrl(c)} className="block py-2.5">
+                <Link to={c.url} className="block py-2.5">
                   <span className="block text-ink">{c.title}</span>
                   <span className="block text-xs text-ink/55 mt-0.5">{c.description}</span>
                 </Link>
               </li>
             ))}
             <li>
-              <Link to="/en/guides/" className="block mt-1 py-2 text-sm text-azure">{t('nav.allGuides', 'All guides')} →</Link>
+              <Link to={guidesUrl(guideLocale)} className="block mt-1 py-2 text-sm text-azure">{t('nav.allGuides', 'All guides')} →</Link>
             </li>
           </ul>
         </nav>

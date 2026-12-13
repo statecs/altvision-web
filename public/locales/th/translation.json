@@ -158,5 +158,46 @@
     "error": "ข้อผิดพลาด",
     "retry": "ลองอีกครั้ง",
     "readMore": "อ่านเพิ่มเติม"
+  },
+  "guides": {
+    "label": "คู่มือ",
+    "title": "คู่มือ alt text",
+    "intro": "คู่มือเชิงปฏิบัติสำหรับการเขียน ตรวจสอบ และสร้าง alt text (ข้อความแสดงแทนรูปภาพ) สำหรับเว็บไซต์ WordPress การปฏิบัติตาม WCAG และงานเว็บในชีวิตประจำวัน",
+    "metaDescription": "คู่มือเชิงปฏิบัติสำหรับการเขียน ตรวจสอบ และสร้าง alt text สำหรับ WordPress การปฏิบัติตาม WCAG และงานเว็บในชีวิตประจำวัน",
+    "searchLabel": "ค้นหาคู่มือ",
+    "searchPlaceholder": "ค้นหาคู่มือ ลองพิมพ์ “WordPress”, “แผนภูมิ” หรือ “WCAG”",
+    "clearSearch": "ล้างการค้นหา",
+    "resultCount": "ผลการค้นหา “{{query}}”: {{count}}",
+    "noResults": "ไม่พบคู่มือที่ตรงกับ “{{query}}” ลองใช้คำที่กว้างขึ้น หรือ",
+    "browseTopics": "ดูตามหัวข้อ",
+    "guideCount": "คู่มือ: {{count}}",
+    "otherTopics": "หัวข้ออื่น",
+    "updated": "อัปเดตเมื่อ",
+    "minRead": "อ่าน {{count}} นาที",
+    "onThisPage": "ในหน้านี้",
+    "questions": "คำถาม",
+    "moreIn": "เพิ่มเติมใน {{category}}",
+    "otherGuides": "คู่มืออื่น",
+    "notFound": "ไม่พบคู่มือ",
+    "seeAll": "ดูคู่มือทั้งหมด",
+    "weak": "ยังไม่ดี",
+    "better": "ดีกว่า",
+    "categoryMetaDescription": "{{description}} คู่มือเชิงปฏิบัติจาก AltVision",
+    "translatedNotice": "คู่มือนี้แปลจากภาษาอังกฤษโดยใช้ AI ช่วย",
+    "readOriginal": "อ่านต้นฉบับ",
+    "topics": {
+      "writing": {
+        "title": "การเขียน alt text",
+        "description": "ควรเขียนอะไรสำหรับภาพถ่าย ภาพตกแต่ง แผนภูมิ และคำบรรยายภาพ"
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress ร้านค้าออนไลน์ และ SEO",
+        "description": "การใส่ alt text ใน WordPress การอธิบายภาพสินค้า และการค้นหารูปภาพ"
+      },
+      "standards-testing": {
+        "title": "มาตรฐานและการทดสอบ",
+        "description": "WCAG และ European Accessibility Act กำหนดอะไรไว้บ้าง และจะตรวจสอบเว็บไซต์ได้อย่างไร"
+      }
+    }
   }
 }

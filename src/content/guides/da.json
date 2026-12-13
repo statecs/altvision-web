@@ -1,0 +1,988 @@
+{
+  "source": {
+    "shared": "be39e0720ea4d2e7",
+    "how-to-add-alt-text-in-wordpress": "cb2eff85ea0dfa42",
+    "wcag-alt-text-requirements": "a977e6fdd405143a",
+    "how-to-write-good-alt-text": "7b858294ff7af31d",
+    "find-missing-alt-text": "ee28bd32016edc37",
+    "decorative-images-empty-alt-text": "fcda37a53017ba09",
+    "alt-text-for-seo": "af4c31a9fdae6fe7",
+    "alt-text-for-product-images": "3475f1ccc24c7a41",
+    "alt-text-for-charts-and-graphs": "736d8dd9b51acdc9",
+    "alt-text-vs-caption-vs-title": "cdf48546274121fd",
+    "european-accessibility-act-images": "375fa0a81b4f595e"
+  },
+  "categories": [
+    {
+      "id": "writing",
+      "title": "Skriv alt-tekst",
+      "description": "Hvad du skal skrive til fotos, dekorative billeder, diagrammer og billedtekster.",
+      "image": {
+        "src": "/illustrations/category-writing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "God alt-tekst fortæller, hvad et billede betyder på den side, det står på. Disse guider dækker de almindelige tilfælde: fotos, dekorative billeder, der skal springes over, diagrammer og infografikker, og hvordan alt-tekst adskiller sig fra billedtekster og titler."
+    },
+    {
+      "id": "wordpress-stores-seo",
+      "title": "WordPress, webshops og SEO",
+      "description": "Sådan tilføjer du alt-tekst i WordPress, beskriver produktfotos og bliver fundet i billedsøgning.",
+      "image": {
+        "src": "/illustrations/category-wordpress-stores-seo.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "De fleste billeder ligger i et CMS eller en webshop. Disse guider viser, hvor alt-teksten skal stå i WordPress, hvordan du beskriver produktfotos i et helt katalog, og hvordan alt-tekst hjælper billeder med at blive vist i søgeresultaterne."
+    },
+    {
+      "id": "standards-testing",
+      "title": "Standarder og test",
+      "description": "Hvad WCAG og European Accessibility Act kræver, og hvordan du tjekker et website.",
+      "image": {
+        "src": "/illustrations/category-standards-testing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Hvad reglerne kræver, og hvordan du tjekker, at du lever op til dem: WCAG-succeskriterium 1.1.1, European Accessibility Act (tilgængelighedsdirektivet) og hurtige måder at finde billeder uden alt-tekst på."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "how-to-add-alt-text-in-wordpress",
+      "title": "Sådan tilføjer du alt-tekst til billeder i WordPress",
+      "description": "Tilføj alt-tekst manuelt i WordPress' mediebibliotek og blokeditor, eller generer den automatisk til nye og eksisterende billeder med AltVision-pluginet.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "I WordPress angives alt-tekst i feltet Alternativ tekst på et billede – i mediebiblioteket eller i sidepanelet for Billede-blokken. Det gratis AltVision-plugin tilføjer en Generate Alt Text-knap begge steder, skriver beskrivelser ud fra billedet og teksten omkring det og samler alle billeder uden alt-tekst ét sted.",
+      "sections": [
+        {
+          "heading": "Tilføj alt-tekst manuelt",
+          "blocks": [
+            {
+              "p": "WordPress gemmer alt-teksten på hvert billede. Der er to steder at angive den:"
+            },
+            {
+              "ol": [
+                "**Mediebiblioteket:** gå til Medier → Bibliotek, klik på et billede, og udfyld feltet Alternativ tekst i detaljerne for den vedhæftede fil. Det bliver standardteksten, hver gang billedet indsættes.",
+                "**Blokeditoren:** vælg en Billede-blok, åbn sidepanelet med blokindstillinger, og ret feltet Alternativ tekst. Det gælder kun for netop den placering af billedet."
+              ]
+            },
+            {
+              "p": "De to er adskilte: en Billede-blok beholder den alt-tekst, den havde, da billedet blev indsat. Hvis du senere opdaterer et billede i mediebiblioteket, så tjek de indlæg, der allerede bruger det."
+            },
+            {
+              "p": "Lad kun feltet stå tomt for rent dekorative billeder – WordPress udskriver så `alt=\"\"`, og skærmlæsere springer billedet over. Se [WCAG's krav til alt-tekst](/en/guides/wcag-alt-text-requirements/) for, hvornår det er korrekt."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/wordpress-alt-text-fields.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "To WordPress-skærme. Til venstre: detaljerne for den vedhæftede fil bridge.jpg i mediebiblioteket, hvor feltet Alternativ tekst er udfyldt med »Løbere der krydser en bro«. Til højre: en Billede-blok i editoren med den samme alt-tekst i blokkens sidepanel.",
+                "caption": "Mediebiblioteket angiver standard-alt-teksten; Billede-blokken angiver den for én placering."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Generer alt-tekst med AltVision-pluginet",
+          "blocks": [
+            {
+              "p": "[AltVision – AI Alt Text Generator](https://wordpress.org/plugins/altvision-ai-alt-text-generator/) er et gratis plugin fra WordPress.org-kataloget. Det ser på billedet og på overskrifterne, afsnittene og billedteksterne tæt på det på siden, så beskrivelsen passer til den rolle, billedet har i indholdet."
+            },
+            {
+              "ol": [
+                "Gå i dit kontrolpanel til Plugins → Tilføj nyt plugin, søg efter **AltVision**, og installer og aktivér det. Gratisversionen kræver ingen API-nøgle.",
+                "Åbn **Indstillinger → AltVision** for at vælge standardsproget for genereret alt-tekst (31 sprog understøttes), og om omgivende tekst på siden skal bruges som kontekst.",
+                "Åbn et billede i mediebiblioteket, og klik på **Generate Alt Text** (generér alt-tekst). I blokeditoren vælger du en Billede-blok og bruger **Generate alternative text** i panelet Alt Text Generator i sidepanelet.",
+                "Læs forslaget, og ret det om nødvendigt – det gemmes i billedets felt Alternativ tekst ligesom al anden alt-tekst, du selv skriver."
+              ]
+            },
+            {
+              "p": "Pluginet virker også i Elementor-editoren og med billeder, der leveres fra et CDN, så længe billedets URL er offentligt tilgængelig. Det understøtter JPG, PNG, WebP, GIF og AVIF."
+            }
+          ]
+        },
+        {
+          "heading": "Ret alt-tekst i hele mediebiblioteket",
+          "blocks": [
+            {
+              "p": "AltVision tilføjer punktet **Alt Text Manager** i administrationsmenuen. Det viser alle billeder med deres nuværende alt-tekst og et forslag, med antal for alle filer, dem med alt-tekst og dem, der mangler den."
+            },
+            {
+              "ul": [
+                "Klik på **No Alt Text** for at se præcis, hvilke billeder der skal arbejdes med.",
+                "Vælg billeder, generer forslag til alt-tekst, gennemgå dem i tabellen, og anvend dem, du godkender.",
+                "Premium-abonnementer behandler mange billeder ad gangen, også hele biblioteket, og kan generere alt-tekst automatisk, når et billede uploades."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Grænser for gratis og premium",
+          "blocks": [
+            {
+              "p": "Det gratis plugin genererer alt-tekst til 10 billeder om dagen, ét ad gangen. Premium hæver det til 500 billeder om dagen og tilføjer massebehandling, generering ved upload og en tilpasset skrivestil. Du kan også købe kreditter uden abonnement."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hvor er feltet til alt-tekst i WordPress?",
+          "a": "I mediebiblioteket åbner du et billede og bruger feltet Alternativ tekst i detaljerne for den vedhæftede fil. I blokeditoren vælger du Billede-blokken og finder Alternativ tekst i sidepanelet med blokindstillinger."
+        },
+        {
+          "q": "Opdaterer en ændring af alt-teksten i mediebiblioteket eksisterende indlæg?",
+          "a": "Nej. En Billede-blok beholder den alt-tekst, den havde, da billedet blev indsat. Opdater blokken i hvert indlæg, eller indsæt billedet igen."
+        },
+        {
+          "q": "Kan WordPress generere alt-tekst automatisk?",
+          "a": "Ikke af sig selv. Et plugin som AltVision genererer alt-tekst ud fra billedet og det omgivende indhold, enten billede for billede eller, med premium-abonnementer, automatisk ved upload og i store mængder."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "wcag-alt-text-requirements",
+      "title": "WCAG's krav til alt-tekst forklaret",
+      "description": "Hvad WCAG-succeskriterium 1.1.1 kræver af alt-tekst til billeder: informative, dekorative og funktionelle billeder, billeder af tekst og komplekse billeder, med eksempler og typiske fejl.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "WCAG-succeskriterium 1.1.1 Ikke-tekstbaseret indhold (niveau A) kræver, at alle billeder, der formidler information, har et tekstalternativ, der tjener samme formål. Dekorative billeder skal skjules for hjælpeteknologier med en tom alt-attribut (alt=\"\"). Reglen er den samme i WCAG 2.1 og 2.2.",
+      "sections": [
+        {
+          "heading": "Hvad succeskriterium 1.1.1 siger",
+          "blocks": [
+            {
+              "p": "1.1.1 Ikke-tekstbaseret indhold er et kriterium på niveau A, det mest grundlæggende niveau af WCAG-overholdelse. Alt ikke-tekstbaseret indhold, der præsenteres for brugeren, skal have et tekstalternativ, der tjener et tilsvarende formål, med nogle få undtagelser som dekoration, CAPTCHA'er og test. For billeder på nettet er tekstalternativet næsten altid `alt`-attributten."
+            },
+            {
+              "p": "Tilgængelighedslove og -standarder, der henviser til WCAG 2.1 eller 2.2 niveau AA – for eksempel EN 301 549 under European Accessibility Act og det amerikanske justitsministeriums (U.S. Department of Justice) regel under ADA Title II – omfatter 1.1.1, fordi niveau AA indeholder alle kriterier på niveau A."
+            }
+          ]
+        },
+        {
+          "heading": "Hvad du skal skrive til hver type billede",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/wcag-image-types.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Fem typer billeder, og hvad WCAG 1.1.1 kræver for hver. Informativt: beskriv hvad det viser. Dekorativt: tom alt-attribut. Funktionelt, for eksempel en søgeknap: sig hvad det gør. Tekst i et billede, for eksempel et udsalgsbanner: gentag teksten. Komplekst, for eksempel et diagram: kort alt-tekst plus dataene på siden.",
+                "caption": "Hvad du skal skrive til hver type billede ifølge WCAG 1.1.1."
+              }
+            },
+            {
+              "ul": [
+                "**Informative billeder** (fotos og illustrationer, der tilføjer mening): beskriv, hvad billedet formidler i sin kontekst. `alt=\"Frivillige planter træer langs åbredden\"`",
+                "**Dekorative billeder** (skillelinjer, udsmykning i baggrunden, billeder hvis indhold allerede står i teksten ved siden af): brug en tom alt-attribut, `alt=\"\"`. Udelad ikke attributten.",
+                "**Funktionelle billeder** (et billede, der er et link eller en knap): beskriv handlingen eller destinationen, ikke billedet. En knap med et forstørrelsesglas får `alt=\"Søg\"`; et logo, der linker til forsiden, får `alt=\"AltVision forside\"`.",
+                "**Billeder af tekst**: alt-teksten indeholder de samme ord. Brug ægte tekst, hvor du kan – det beder 1.4.5 Billeder af tekst (AA) dig om.",
+                "**Komplekse billeder** (diagrammer, skemaer, kort): giv en kort alt-tekst, der siger, hvad billedet er, og hvad hovedpointen er, og læg alle data eller hele forklaringen i tekst eller en tabel i nærheden."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Typiske fejl",
+          "blocks": [
+            {
+              "ul": [
+                "**Manglende alt-attribut.** Skærmlæsere falder ofte tilbage på at læse filnavnet op, for eksempel »IMG understregning 4021 punktum JPEG«.",
+                "**Alt-tekst, der ikke matcher formålet,** som når man beskriver et logos farver i stedet for at nævne den virksomhed, det linker til.",
+                "**Filnavne eller søgeord som alt-tekst**, for eksempel `alt=\"hero-banner-final-v2\"` eller en liste med SEO-termer.",
+                "**Overflødige formuleringer** som »billede af« eller »foto af« – skærmlæsere oplyser allerede, at det er et billede.",
+                "**Gentagelse af billedteksten** ord for ord i alt-teksten, så skærmlæserbrugere hører den to gange."
+              ]
+            },
+            {
+              "p": "WCAG fastsætter ingen maksimal længde. Hold alt-teksten til sagen – som regel én sætning – og flyt længere forklaringer ind på siden."
+            }
+          ]
+        },
+        {
+          "heading": "Sådan tjekker du en side mod 1.1.1",
+          "blocks": [
+            {
+              "p": "Automatiske tjekværktøjer kan finde billeder uden alt-attribut, men kun et menneske kan vurdere, om alt-teksten tjener samme formål som billedet. En praktisk arbejdsgang er at finde de manglende automatisk og derefter gennemgå hvert billede i sin kontekst. [Sådan finder du manglende alt-tekst på et website](/en/guides/find-missing-alt-text/) gennemgår begge dele."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kræver WCAG alt-tekst?",
+          "a": "Ja. Succeskriterium 1.1.1 Ikke-tekstbaseret indhold (niveau A) kræver et tekstalternativ til alle billeder, der formidler information, og en tom alt-attribut (alt=\"\") til dekorative billeder."
+        },
+        {
+          "q": "Skal dekorative billeder have alt-tekst?",
+          "a": "De skal have en tom alt-attribut, alt=\"\", så skærmlæsere springer dem over. Det er en fejl helt at udelade attributten, fordi mange skærmlæsere så læser filnavnet op."
+        },
+        {
+          "q": "Hvor lang skal alt-tekst være ifølge WCAG?",
+          "a": "WCAG fastsætter ingen grænse for antal tegn. Skriv den korteste tekst, der tjener samme formål som billedet, typisk én sætning, og læg længere beskrivelser af komplekse billeder på selve siden."
+        },
+        {
+          "q": "Ændrede WCAG 2.2 reglerne for alt-tekst?",
+          "a": "Nej. Succeskriterium 1.1.1 er uændret i WCAG 2.0, 2.1 og 2.2."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "how-to-write-good-alt-text",
+      "title": "Sådan skriver du god alt-tekst – med eksempler",
+      "description": "Praktiske regler for alt-tekst, der hjælper skærmlæserbrugere og billedsøgning: start med det vigtigste, brug konteksten, drop »billede af«, med eksempler før og efter.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "God alt-tekst siger, hvad billedet betyder på netop den side, ikke alt, hvad der er på det. Start med den vigtigste detalje, hold den på omkring én sætning, brug det omgivende indhold til at afgøre, hvad der er vigtigt, og udelad »billede af«. Det samme foto kan have brug for forskellig alt-tekst på forskellige sider.",
+      "sections": [
+        {
+          "heading": "Seks regler, der dækker de fleste billeder",
+          "blocks": [
+            {
+              "ol": [
+                "**Beskriv formålet, ikke pixelerne.** Spørg: hvis billedet forsvandt, hvad ville læseren så gå glip af?",
+                "**Brug konteksten.** Et foto af en rød sofa skal have en anden alt-tekst på en produktside for møbler end i en artikel om indretningsbelysning.",
+                "**Start med det vigtigste.** Skærmlæserbrugere kan ikke skimme, så sæt hovedmotivet først.",
+                "**Hold den kort.** Som regel én sætning. Læg lange forklaringer på siden.",
+                "**Drop »billede af« og »foto af«.** Skriv kun »Skærmbillede«, »Illustration« eller »Diagram«, når selve formatet betyder noget.",
+                "**Skriv den tekst, der står i billedet.** Hvis billedet indeholder ord, folk har brug for, så tag dem med i alt-teksten."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/same-image-different-alt.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Ét foto af en rød sofa med to forskellige alt-tekster. På en produktside for møbler: »Rød tre-personers veloursofa med runde armlæn«. I en artikel om belysning: »Eftermiddagssol fra et højt vindue falder hen over sofaen«.",
+                "caption": "Siden omkring et billede afgør, hvad alt-teksten skal sige."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Før og efter",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Produktside for en regnjakke",
+                  "bad": "IMG_4021.jpg",
+                  "good": "Marineblå regnjakke med hætten oppe, set fra siden, så den tapede lynlås ses"
+                },
+                {
+                  "context": "Nyhedsartikel om et maraton i en storby",
+                  "bad": "Billede af mennesker der løber",
+                  "good": "Løbere krydser Västerbron under Stockholm Marathon"
+                },
+                {
+                  "context": "Logo i sidehovedet, der linker til forsiden",
+                  "bad": "Logo med blå cirkel",
+                  "good": "AltVision forside"
+                },
+                {
+                  "context": "Søjlediagram i en kvartalsrapport",
+                  "bad": "Diagram",
+                  "good": "Søjlediagram: tilmeldingerne steg hver måned i 3. kvartal, fra 1.200 i juli til 2.050 i september"
+                },
+                {
+                  "context": "Dekorativ bølgeformet skillelinje mellem sektioner",
+                  "bad": "Blå bølgegrafik",
+                  "good": "(tom) alt=\"\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Alt-tekst og SEO",
+          "blocks": [
+            {
+              "p": "Søgemaskiner bruger alt-tekst til at forstå billeder, så præcis alt-tekst hjælper også i billedsøgning. Beskriv billedet naturligt, og tag et relevant ord med, når det virkelig passer – lister med søgeord skader skærmlæserbrugere og hjælper ikke på placeringen."
+            },
+            {
+              "p": "Med AltVision kan du tilføje dine egne SEO-søgeord, før der genereres, og de arbejdes kun ind i beskrivelsen, hvor de lyder naturligt."
+            }
+          ]
+        },
+        {
+          "heading": "Alt-tekst i stor skala",
+          "blocks": [
+            {
+              "p": "Det svære på et rigtigt website er mængden. AltVision læser hvert billede sammen med overskrifterne, afsnittene og billedteksterne omkring det – den samme kontekst, som disse regler beder dig bruge – og skriver et første udkast på et hvilket som helst af 31 sprog. Gennemgå forslagene – målet er et godt første udkast på få sekunder, hvor et menneske afgør, hvad der bliver publiceret."
+            },
+            {
+              "p": "Se [sådan tilføjer du alt-tekst i WordPress](/en/guides/how-to-add-alt-text-in-wordpress/), eller prøv generatoren på [AltVisions forside](/en/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hvad gør alt-tekst god?",
+          "a": "Den formidler, hvad billedet betyder på netop den side, starter med den vigtigste detalje, er omkring én sætning lang og begynder ikke med »billede af«."
+        },
+        {
+          "q": "Skal alt-tekst indeholde søgeord af hensyn til SEO?",
+          "a": "Kun når et søgeord naturligt beskriver billedet. Alt-tekst er først og fremmest til mennesker; at proppe den med søgeord gør den dårligere for skærmlæserbrugere og hjælper ikke i søgningen."
+        },
+        {
+          "q": "Kan AI skrive alt-tekst?",
+          "a": "Ja. Værktøjer som AltVision analyserer billedet og den omgivende tekst og laver et udkast til alt-tekst, der passer til konteksten. Et menneske bør stadig gennemgå den, især for billeder, hvis formål ikke er åbenlyst."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "find-missing-alt-text",
+      "title": "Sådan finder du manglende alt-tekst på et website",
+      "description": "Find billeder uden alt-tekst på enhver webside med en gratis browserudvidelse eller et tjek på én linje i konsollen, og generer og gennemgå derefter nye beskrivelser.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Du finder billeder uden alt-tekst ved at køre et hurtigt tjek i browserens konsol eller ved at installere den gratis AltVision-udvidelse til Chrome eller Firefox. Den viser alt-teksten på hvert billede på siden og markerer dem, der ikke har nogen. Klikker du på et markeret billede, genereres et forslag til en beskrivelse.",
+      "sections": [
+        {
+          "heading": "Hurtigt tjek i browserens konsol",
+          "blocks": [
+            {
+              "p": "Åbn siden, tryk på F12 (eller Cmd+Option+I på en Mac) for at åbne udviklerværktøjerne, og kør dette i fanen Console:"
+            },
+            {
+              "code": "document.querySelectorAll('img:not([alt])')"
+            },
+            {
+              "p": "Den viser alle `<img>` uden alt-attribut. Billeder med `alt=\"\"` kommer ikke med på listen, fordi en tom alt-attribut er korrekt for dekorative billeder – dem må du tjekke med øjnene."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/find-missing-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "En blogside med tre billeder. To er i orden: det ene har en beskrivende alt-tekst, og det andet har en tom alt-attribut, fordi det er dekorativt. Det midterste billede har ingen alt-attribut og er markeret med »Missing alt«. Nedenunder kører browserens konsol tjekket og finder 1 billede uden alt.",
+                "caption": "Tjekket i konsollen viser billeder uden alt-attribut, men ikke dekorative billeder med en tom alt-attribut."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Tjek enhver side med AltVision-udvidelsen",
+          "blocks": [
+            {
+              "ol": [
+                "Installer AltVision fra [Chrome Web Store](https://chromewebstore.google.com/detail/altvision-ai-alt-text-acc/iogpbgncdhijknmmhkllijfaioecfcoa) eller [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/alt-vision/).",
+                "Åbn den side, du vil tjekke, og klik på AltVision-knappen i værktøjslinjen.",
+                "Slå **Enable alt text tooltips** (vis alt-tekst som værktøjstip) til. Hvert billede viser sin alt-tekst; billeder uden viser **No alt text – click to generate**.",
+                "Klik på et markeret billede for at generere et forslag ud fra billedet og teksten ved siden af, og kopiér det derefter ind i dit CMS. Generering kræver en premium-licens, kreditter eller din egen API-nøgle til OpenAI eller Claude; selve tjekkene er gratis."
+              ]
+            },
+            {
+              "p": "Udvidelsen ændrer kun det, du ser i din egen browser; selve sitet bliver ikke rørt. Intet bliver sendt nogen steder hen, før du klikker for at generere alt-tekst til et billede."
+            },
+            {
+              "p": "**Batch Alt Text Manager** viser billederne på siden, så du kan vælge dem, generere alt-tekst til dem samlet og gennemgå resultaterne side om side. Gratisversionen viser de første fem billeder; premium viser dem alle."
+            }
+          ]
+        },
+        {
+          "heading": "Tjek resten, mens du er i gang",
+          "blocks": [
+            {
+              "p": "Manglende alt-tekst kommer sjældent alene. Den samme udvidelse har værktøjer til de andre almindelige tjek:"
+            },
+            {
+              "ul": [
+                "**Show ARIA attributes** for at se de etiketter, skærmlæsere læser op for knapper og links.",
+                "**Highlight Headers** for at tjekke, at overskriftsstrukturen giver mening.",
+                "**Focus Finder** og **Tab order** for at følge tastaturnavigationen gennem siden.",
+                "**Vision Simulator** for at se siden, som den opleves med protanopi, deuteranopi, tritanopi, akromatopsi, sløret syn eller nedsat syn.",
+                "**Contrast Ratio Checker** med pipette, vurderet efter WCAG AA og AAA for normal og stor tekst."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Ret fejlen ved kilden",
+          "blocks": [
+            {
+              "p": "Hvis sitet kører på WordPress, så ret alt-teksten, der hvor den er gemt, i stedet for side for side – se [sådan tilføjer du alt-tekst i WordPress](/en/guides/how-to-add-alt-text-in-wordpress/). Hvad hvert billede skal sige, kan du læse i [sådan skriver du god alt-tekst](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hvordan finder jeg billeder uden alt-tekst?",
+          "a": "Kør document.querySelectorAll('img:not([alt])') i browserens konsol, eller installer AltVision-udvidelsen og slå alt-tekst som værktøjstip til, så alle billeder uden alt-tekst bliver markeret."
+        },
+        {
+          "q": "Er en tom alt-attribut det samme som manglende alt-tekst?",
+          "a": "Nej. alt=\"\" markerer bevidst et billede som dekorativt, så skærmlæsere springer det over. En manglende alt-attribut er en fejl, og skærmlæsere læser måske filnavnet op i stedet."
+        },
+        {
+          "q": "Er AltVision-udvidelsen gratis?",
+          "a": "Ja, tjekværktøjerne – alt-tekst som værktøjstip, ARIA-attributter, overskrifter, fokus og tabulatorrækkefølge, synssimulator og kontrasttjek – er gratis. Generering af alt-tekst kræver en premium-licens, forudbetalte kreditter eller din egen API-nøgle til OpenAI eller Claude."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "decorative-images-empty-alt-text",
+      "title": "Dekorative billeder: hvornår du skal bruge tom alt-tekst",
+      "description": "Hvornår et billede skal have alt=\"\" i stedet for en beskrivelse, hvordan du skelner dekorative billeder fra informative, og hvordan du opmærker dem i HTML og WordPress.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Et billede er dekorativt, når der ikke går information tabt, hvis det fjernes. Giv det en tom alt-attribut (`alt=\"\"`), så skærmlæsere springer det over. Udelad aldrig attributten: uden alt-attribut læser mange skærmlæsere filnavnet op i stedet.",
+      "sections": [
+        {
+          "heading": "Dekorativt eller informativt?",
+          "blocks": [
+            {
+              "p": "Stil ét spørgsmål: **hvis billedet var væk, ville læseren så gå glip af noget?** Hvis ikke, er det dekorativt. Hvis det tilføjer information, sætter teksten i gang eller gør noget, når man klikker på det, skal det have en beskrivelse."
+            },
+            {
+              "ul": [
+                "**Dekorative:** baggrundsteksturer, skillelinjer og udsmykning, stockfotos der kun skaber stemning, ikoner ved siden af en tekstetiket, der allerede siger det samme.",
+                "**Informative:** produktfotos, diagrammer, skærmbilleder der viser et trin, fotos der er artiklens emne, og ethvert billede med tekst, folk har brug for.",
+                "**Funktionelle:** et billede, der er det eneste indhold i et link eller en knap. Alt-teksten beskriver, hvor linket fører hen, eller hvad knappen gør. Hvis linket eller knappen også har synlig tekst, der siger det samme, tilføjer billedet intet og kan bruge `alt=\"\"`."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/decorative-decision-tree.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Beslutningstræ. Er billedet det eneste indhold i et link eller en knap? Hvis ja, beskriv hvor det fører hen, eller hvad det gør. Hvis nej: ville en læser gå glip af noget, hvis det var væk? Hvis ja, beskriv hvad det viser. Hvis nej, er det dekorativt: brug alt=\"\".",
+                "caption": "To spørgsmål afgør, om et billede skal have en beskrivelse eller en tom alt-attribut."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Tom alt kontra manglende alt",
+          "blocks": [
+            {
+              "p": "De ligner hinanden, men opfører sig meget forskelligt:"
+            },
+            {
+              "code": "<!-- Dekorativt: skærmlæsere springer det over -->\n<img src=\"wave.svg\" alt=\"\">\n\n<!-- Mangler: mange skærmlæsere læser \"wave punktum s v g\" op -->\n<img src=\"wave.svg\">"
+            },
+            {
+              "p": "En tom alt-attribut er en bevidst beslutning. En manglende alt-attribut er en fejl, som automatiske tjekværktøjer markerer under WCAG-succeskriterium 1.1.1."
+            },
+            {
+              "p": "Rene CSS-baggrunde ignoreres allerede af hjælpeteknologier, så de har slet ikke brug for alt. Tilføj `aria-hidden=\"true\"` til inline-SVG'er, der bruges som dekoration."
+            }
+          ]
+        },
+        {
+          "heading": "De svære tilfælde",
+          "blocks": [
+            {
+              "ul": [
+                "**Ikon med tekstetiket** (et telefonikon ved siden af »Ring til os«): dekorativt, `alt=\"\"`. Beskrev du det, ville skærmlæsere sige det samme to gange.",
+                "**Knap med kun et ikon** (et forstørrelsesglas, der sender en søgning): funktionelt. Brug `alt=\"Søg\"`, ikke »forstørrelsesglas«.",
+                "**Topbillede på et blogindlæg:** ofte dekorativt. Hvis det viser noget, artiklen handler om, så beskriv det.",
+                "**Billede med en billedtekst, der allerede beskriver det:** hvis billedteksten siger alt, hvad billedet viser, undgår `alt=\"\"`, at det samme læses op to gange. Hvis billedet viser mere, end billedteksten siger, så skriv alt-tekst til det, billedteksten udelader."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Sådan markerer du billeder som dekorative i WordPress",
+          "blocks": [
+            {
+              "p": "I WordPress giver et tomt felt **Alternativ tekst** i mediebiblioteket eller i Billede-blokken `alt=\"\"`, hvilket er korrekt for dekorative billeder. Risikoen er, at et tomt felt ser ens ud, uanset om nogen har besluttet, at billedet er dekorativt, eller bare har glemt det."
+            },
+            {
+              "p": "[AltVision-pluginet til WordPress](/en/guides/how-to-add-alt-text-in-wordpress/) viser alle billeder uden alt-tekst, så du kan gå dem igennem én gang, beskrive de informative og bevidst lade de dekorative stå tomme."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hvilken alt-tekst skal et dekorativt billede have?",
+          "a": "En tom alt-attribut: alt=\"\". Den fortæller skærmlæsere, at de skal springe billedet over. Fjern ikke attributten, og skriv ikke »dekorativt« eller »spacer« i den."
+        },
+        {
+          "q": "Skader tom alt-tekst SEO?",
+          "a": "Nej. Dekorative billeder har ingen betydning, så søgemaskinerne har intet at vinde ved, at de beskrives. Brug kræfterne på at beskrive de billeder, der betyder noget."
+        },
+        {
+          "q": "Kan et billede i et link nogensinde være dekorativt?",
+          "a": "Kun hvis linket også indeholder tekst, der siger, hvor det fører hen. Hvis billedet er det eneste indhold i linket, skal alt-teksten beskrive linkets destination."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-for-seo",
+      "title": "Alt-tekst og SEO: hvad der faktisk hjælper i billedsøgning",
+      "description": "Hvordan søgemaskiner bruger alt-tekst, hvordan du får søgeord med uden at proppe teksten, og hvorfor alt-tekst skrevet til mennesker også er det, der rangerer i billedsøgning.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Google bruger alt-tekst sammen med siden omkring billedet til at forstå, hvad et billede viser. Præcis og konkret alt-tekst hjælper billeder med at rangere i billedsøgning og kan hjælpe siden. Lister med søgeord hjælper ikke, og de gør siden dårligere for skærmlæserbrugere.",
+      "sections": [
+        {
+          "heading": "Sådan bruger søgemaskiner alt-tekst",
+          "blocks": [
+            {
+              "p": "Ifølge Googles retningslinjer for billeder bruger Google alt-tekst sammen med computer vision og sidens indhold til at forstå et billede. Alt-tekst er et af de stærkeste tekstsignaler, der er knyttet til et enkelt billede. Det betyder mest, når billedet er netop det, folk søger efter: produkter, opskrifter, steder, diagrammer."
+            },
+            {
+              "p": "Alt-tekst er ikke en genvej til bedre placeringer for siden som helhed. Den hjælper, når den gør siden tydeligere, og den virker bedst på en side, hvis tekst allerede handler om det samme emne."
+            }
+          ]
+        },
+        {
+          "heading": "Søgeord uden keyword stuffing",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/seo-keywords-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "To alt-tekster til et foto af chokoladekage. Markeret som forkert: en liste med søgeord, »vegansk kage, chokoladekage, bedste opskrift på vegansk chokoladekage, nem kage«. Markeret som rigtig: »Stykke vegansk chokoladekage med mørk ganache og friske hindbær«, hvor udtrykket »vegansk chokoladekage« er fremhævet.",
+                "caption": "Søgeordet passer naturligt ind, fordi det beskriver, hvad der er på fotoet."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Opskriftsside med vegansk chokoladekage",
+                  "bad": "vegansk kage, chokoladekage, bedste opskrift på vegansk chokoladekage, nem kage",
+                  "good": "Stykke vegansk chokoladekage med mørk ganache og friske hindbær"
+                },
+                {
+                  "context": "Produktside for trailløbesko",
+                  "bad": "sko",
+                  "good": "Orange trailløbesko med dybe gummiknopper, set fra siden"
+                },
+                {
+                  "context": "Blogindlæg om Stockholms gamle bydel",
+                  "bad": "Stockholm rejser Stockholm hoteller Gamla Stan",
+                  "good": "Smal brostensbelagt gade i Gamla Stan i Stockholm, omkranset af okkergule huse"
+                }
+              ]
+            },
+            {
+              "p": "De bedre versioner bruger de ord, en søgende ville skrive (»vegansk chokoladekage«, »trailløbesko«, »Gamla Stan«), fordi de faktisk beskriver billedet. Det er testen: **et søgeord hører kun hjemme i alt-teksten, hvis det er sandt om billedet.**"
+            }
+          ]
+        },
+        {
+          "heading": "Resten af billed-SEO",
+          "blocks": [
+            {
+              "ul": [
+                "**Beskrivende filnavne:** `orange-trail-running-shoe.webp`, ikke `IMG_4021.webp`.",
+                "**Placer billeder tæt på relevant tekst:** overskrifter og billedtekster ved et billede bruges også til at forstå det.",
+                "**Brug ægte `<img>`-elementer** til indholdsbilleder. CSS-baggrundsbilleder bliver ikke indekseret som billeder.",
+                "**Lever moderne formater i fornuftige størrelser** (WebP eller AVIF), og angiv bredde og højde, så siden ikke hopper, mens den indlæses.",
+                "**Medtag vigtige billeder i dit sitemap**, eller sørg for, at de kan nås fra sider, som søgemaskinerne kan crawle."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Tilføj søgeord med AltVision",
+          "blocks": [
+            {
+              "p": "Med AltVision kan du tilføje dine egne SEO-søgeord, før der genereres alt-tekst. Søgeordene arbejdes kun ind i beskrivelsen, hvor de passer til billedet, så du får alt-tekst, der lyder naturligt for skærmlæserbrugere og stadig bruger de termer, du går op i. Se [sådan skriver du god alt-tekst](/en/guides/how-to-write-good-alt-text/) for de regler, AltVision følger."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hjælper alt-tekst på SEO?",
+          "a": "Ja, primært i billedsøgning. Google bruger alt-tekst sammen med det omgivende indhold på siden til at forstå billeder. Det hjælper mest på sider, hvor billederne er det, folk søger efter, såsom produkter og opskrifter."
+        },
+        {
+          "q": "Hvor lang skal alt-tekst være af hensyn til SEO?",
+          "a": "Så lang, som det kræver at beskrive billedet præcist, hvilket som regel er én sætning på omkring 125 tegn eller færre. Længere tekst bliver ikke belønnet, og den er trættende at lytte til."
+        },
+        {
+          "q": "Bliver keyword stuffing i alt-tekst straffet?",
+          "a": "Googles spampolitikker nævner keyword stuffing (at proppe tekst med søgeord), og Googles retningslinjer for billeder advarer mod at fylde alt-attributter med søgeord. I bedste fald bliver det ignoreret; i værste fald skader det vurderingen af siden, og det skader altid skærmlæserbrugere."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-product-images",
+      "title": "Alt-tekst til produktbilleder i webshops",
+      "description": "Sådan skriver du alt-tekst til produktfotos i e-handel og WooCommerce: hvad den skal indeholde, hvordan du håndterer gallerier og varianter, og hvordan du når hele kataloget.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Alt-teksten til et produktbillede skal fortælle en kunde, der ikke kan se fotoet, det samme, som fotoet ville have vist: hvad produktet er, og de detaljer billedet viser, såsom farve, materiale, vinkel eller produktet i brug. Hvert foto i et galleri skal sige, hvad der er anderledes ved netop det billede.",
+      "sections": [
+        {
+          "heading": "Hvad den skal indeholde",
+          "blocks": [
+            {
+              "ol": [
+                "**Produkttypen og navnet,** kort: »Hørskjorte«, ikke hele katalogtitlen med varenummer.",
+                "**Hvad dette foto viser,** som de andre ikke gør: set bagfra, nærbillede af syningerne, båret af en model, vist ved siden af en bærbar computer for at give en fornemmelse af størrelsen.",
+                "**Synlige egenskaber, som en køber går op i:** farve, mønster, materiale, overflade.",
+                "**Eventuel tekst på produktet,** der har betydning, for eksempel et trykt slogan eller en etiket."
+              ]
+            },
+            {
+              "p": "Udelad prisen, »køb nu« og alt det, der ikke er på fotoet. Det hører hjemme i sidens tekst."
+            }
+          ]
+        },
+        {
+          "heading": "Gallerier og varianter",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/product-gallery-alt-text.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Fire galleribilleder af et spisebord i eg, hver med sin egen alt-tekst: set forfra, »Spisebord i massiv eg, set forfra, plads til seks«; nærbillede, »Oliebehandlet bordplade i eg med den naturlige åretegning«; størrelse, »Bordet med en bærbar computer ovenpå, så man kan se størrelsen«; i brug, »Bordet dækket op til middag med fire personer siddende«.",
+                "caption": "Hvert galleribillede beskriver, hvad netop det foto tilføjer."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Galleribillede 1 af 4, set forfra",
+                  "bad": "Spisebord i eg",
+                  "good": "Spisebord i massiv eg med koniske ben, set forfra, plads til seks"
+                },
+                {
+                  "context": "Galleribillede 2 af 4, nærbillede",
+                  "bad": "Spisebord i eg",
+                  "good": "Nærbillede af den oliebehandlede bordplade i eg med den naturlige åretegning"
+                },
+                {
+                  "context": "Farveprøve for en variant",
+                  "bad": "Farveprøve",
+                  "good": "Salviegrøn"
+                },
+                {
+                  "context": "Livsstilsfoto",
+                  "bad": "Glad familie",
+                  "good": "Spisebord i eg dækket op til middag i et lyst køkken, med fire personer siddende"
+                }
+              ]
+            },
+            {
+              "p": "Ens alt-tekst på alle galleribilleder er et af de mest almindelige problemer på produktsider. En skærmlæserbruger hører den samme sætning fire gange og får intet nyt at vide."
+            }
+          ]
+        },
+        {
+          "heading": "Sådan når du hele kataloget",
+          "blocks": [
+            {
+              "p": "Webshops har ofte tusindvis af billeder, mange af dem uploadet af leverandører helt uden alt-tekst. Arbejd i denne rækkefølge:"
+            },
+            {
+              "ol": [
+                "Hovedbillederne på dine bedst sælgende produkter.",
+                "Resten af produkternes hovedbilleder.",
+                "Galleribilleder, startende med de vinkler, der viser detaljer, som beskrivelsen ikke nævner.",
+                "Kategoribannere og markedsføringsbilleder."
+              ]
+            },
+            {
+              "p": "I WooCommerce er produktfotos almindelige billeder i WordPress' mediebibliotek, så [AltVision-pluginet til WordPress](/en/guides/how-to-add-alt-text-in-wordpress/) kan finde dem, der mangler alt-tekst, og lave udkast til beskrivelser af dem. Det læser konteksten omkring hvert billede, så et produktfoto får en alt-tekst, der passer til produktet. Premium tilføjer massebehandling til store biblioteker. Gennemgå udkastene, før du publicerer dem."
+            }
+          ]
+        },
+        {
+          "heading": "Hvorfor det betyder noget for en webshop",
+          "blocks": [
+            {
+              "p": "Tilgængelige produktsider er nu et lovkrav for mange webshops i EU i henhold til [European Accessibility Act](/en/guides/european-accessibility-act-images/). Beskrivende alt-tekst til produkter hjælper også fotoene med at blive vist i billedsøgning, hvor kunderne ofte starter."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Skal alt-teksten til et produkt indeholde mærke og model?",
+          "a": "Tag dem med, når de hjælper med at identificere, hvad der er på fotoet, men hold det kort. Den fulde produkttitel står allerede på siden, så alt-teksten behøver ikke gentage det hele."
+        },
+        {
+          "q": "Skal miniaturebilleder have alt-tekst?",
+          "a": "Hvis et miniaturebillede er et link eller en knap, der åbner et større billede, skal alt-teksten sige, hvilket foto det åbner, for eksempel »Set bagfra«. Hvis det samme billede står ved siden af med alt-tekst, kan miniaturebilledet nøjes med at beskrive forskellen."
+        },
+        {
+          "q": "Kan jeg bruge produkttitlen som alt-tekst til alle billeder?",
+          "a": "Det er bedre end ingenting, men så lyder alle galleribilleder ens. Tilføj det, hvert foto viser, som er anderledes."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-charts-and-graphs",
+      "title": "Alt-tekst til diagrammer, grafer og infografikker",
+      "description": "Sådan beskriver du diagrammer, grafer og infografikker for skærmlæserbrugere: en kort alt-tekst med hovedpointen plus en længere beskrivelse eller en datatabel.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Et diagrams alt-tekst skal give hovedpointen, ikke læse hvert eneste tal op. Sig, hvilken slags diagram det er, hvad det måler, og hvad det viser. Læg derefter alle data et sted, hvor alle kan nå dem, for eksempel i en tabel eller et afsnit ved siden af diagrammet.",
+      "sections": [
+        {
+          "heading": "To lag: kort alt-tekst og lang beskrivelse",
+          "blocks": [
+            {
+              "p": "Komplekse billeder har brug for to ting:"
+            },
+            {
+              "ol": [
+                "**En kort alt-tekst**, der giver hovedpointen i en eller to sætninger.",
+                "**Alle detaljerne** på selve siden, som en datatabel, en liste eller et afsnit. Det hjælper også seende læsere, der vil se de præcise tal."
+              ]
+            },
+            {
+              "p": "Forbind de to, hvis de står langt fra hinanden. `aria-describedby` kan pege billedet hen på den lange beskrivelse, men synlig tekst på siden virker for alle, så foretræk den."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/chart-alt-text-layers.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Et søjlediagram over tilmeldinger i 3. kvartal ved siden af sine to tekstlag. Kort alt-tekst: »Søjlediagram: tilmeldingerne steg hver måned i 3. kvartal, fra 1.200 i juli til 2.050 i september«. Data på siden som tabel: juli 1.200, august 1.600, september 2.050.",
+                "caption": "Den korte alt-tekst giver hovedpointen; en tabel på siden giver tallene."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Eksempler efter diagramtype",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Kurvediagram i en årsrapport",
+                  "bad": "Kurvediagram over omsætning",
+                  "good": "Kurvediagram: omsætningen steg hvert år fra 2021 til 2025, fra 1,2 mio. € til 3,4 mio. €, med det største spring i 2024"
+                },
+                {
+                  "context": "Cirkeldiagram over svar i en spørgeundersøgelse",
+                  "bad": "Cirkeldiagram der viser resultater",
+                  "good": "Cirkeldiagram: 62 % af respondenterne bruger skærmlæser dagligt, 23 % ugentligt og 15 % sjældent"
+                },
+                {
+                  "context": "Procesdiagram",
+                  "bad": "Diagram",
+                  "good": "Diagram over publiceringsforløbet: kladde, gennemsyn, tilgængelighedstjek og derefter publicering. Alle trin er beskrevet nedenfor."
+                },
+                {
+                  "context": "Infografik med mange statistikker",
+                  "bad": "Infografik om tilgængelighed",
+                  "good": "Infografik: nøglefakta om webtilgængelighed. Tekstversionen følger efter billedet."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Tjekliste til ethvert diagram",
+          "blocks": [
+            {
+              "ul": [
+                "Sig, hvilken slags diagram det er, når typen hjælper: kurve, søjle, cirkel, kort.",
+                "Nævn, hvad der måles, og hvilken periode det gælder.",
+                "Angiv den konklusion, diagrammet skal underbygge.",
+                "Nævn afvigere eller vendepunkter, som teksten henviser til.",
+                "Lad ikke farve stå alene, hverken i diagrammet eller i beskrivelsen. »Den røde linje« siger intet til en, der ikke kan se den."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Diagrammer som billeder kontra ægte HTML",
+          "blocks": [
+            {
+              "p": "Et diagram lavet med HTML eller SVG, hvor teksten ligger i koden, kan læses direkte af skærmlæsere. Et skærmbillede af et diagram kan ikke, så dets alt-tekst og beskrivelsen ved siden af må gøre hele arbejdet. Diagrammer eksporteret fra regneark og præsentationer er næsten altid skærmbilleder."
+            },
+            {
+              "p": "AltVision læser et billede sammen med teksten omkring det, så det kan lave et udkast til en kort diagrambeskrivelse, der passer til artiklens pointe. Tjek alle tal, det medtager, mod kildedataene. De generelle regler finder du i [sådan skriver du god alt-tekst](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hvor lang må alt-teksten til et diagram være?",
+          "a": "Hold selve alt-teksten på en sætning eller to med hovedpointen. Læg detaljerne på siden som en tabel eller et afsnit i stedet for i en meget lang alt-attribut, som hverken kan skimmes eller kopieres."
+        },
+        {
+          "q": "Hvad med longdesc?",
+          "a": "Attributten longdesc er forældet i HTML og har dårlig understøttelse. Brug i stedet synlig tekst på siden, et link til en tekstversion eller aria-describedby."
+        },
+        {
+          "q": "Er diagrammer omfattet af WCAG 1.1.1?",
+          "a": "Ja. Et diagram er ikke-tekstbaseret indhold, så det skal have et tekstalternativ, der tjener samme formål. For diagrammer betyder det som regel et kort resumé plus dataene."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-vs-caption-vs-title",
+      "title": "Alt-tekst, billedtekst og title-attribut: forskellen",
+      "description": "Forskellen mellem alt-tekst, billedtekster og title-attributten, hvem der ser hver af dem, og hvilken du skal bruge af hensyn til tilgængelighed og SEO.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Alt-tekst erstatter billedet for dem, der ikke kan se det. En billedtekst er synlig tekst, der supplerer billedet for alle. Title-attributten er et værktøjstip ved mouseover, som de fleste aldrig ser. Brug alt-tekst til alle meningsbærende billeder, tilføj en billedtekst, når alle har brug for konteksten, og lad være med at regne med title.",
+      "sections": [
+        {
+          "heading": "Side om side",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/alt-caption-title.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Et foto med en billedtekst under og et værktøjstip ved mouseover. Etiketter forklarer hver del: alt-teksten læses op af skærmlæsere og erstatter billedet; billedteksten er synlig for alle; title-værktøjstippet vises kun, når musen holdes over billedet, ikke på touchskærme eller ved brug af tastatur.",
+                "caption": "Alt-tekst, billedtekster og title-attributter når ud til forskellige mennesker."
+              }
+            },
+            {
+              "ul": [
+                "**Alt-tekst (`alt`)** – læses op af skærmlæsere, vises når billedet ikke kan indlæses, og bruges af søgemaskiner. Formål: hvad billedet viser eller gør.",
+                "**Billedtekst (`<figcaption>`)** – synlig for alle og læses op af skærmlæsere. Formål: ekstra kontekst, kreditering eller en kommentar til billedet.",
+                "**Title-attribut (`title`)** – et værktøjstip ved mouseover. Vises ikke på touchskærme eller for tastaturbrugere, og skærmlæsere læser den uensartet op. Formål: sjældent det rigtige værktøj."
+              ]
+            },
+            {
+              "code": "<figure>\n  <img src=\"bridge.jpg\"\n       alt=\"Løbere krydser Västerbron under Stockholm Marathon\">\n  <figcaption>Omkring 20.000 løbere deltog i år. Foto: A. Larsson</figcaption>\n</figure>"
+            }
+          ]
+        },
+        {
+          "heading": "Gentag ikke den samme tekst to gange",
+          "blocks": [
+            {
+              "p": "Når alt-tekst og billedtekst siger det samme, hører skærmlæserbrugere det to gange. Lad hver af dem gøre sit eget arbejde: alt-teksten beskriver billedet, og billedteksten tilføjer det, billedet ikke kan vise, såsom et navn, en dato, en kilde eller hvorfor det er vigtigt."
+            },
+            {
+              "p": "Hvis billedteksten beskriver billedet fuldt ud, kan du bruge `alt=\"\"`, så skærmlæserbrugere ikke hører den samme beskrivelse to gange: billedteksten giver dem allerede informationen. Hvis billedet viser noget, billedteksten ikke nævner, for eksempel hvordan en person ser ud, eller hvad et diagram viser, så beskriv det i alt-teksten."
+            }
+          ]
+        },
+        {
+          "heading": "I WordPress",
+          "blocks": [
+            {
+              "p": "Mediebiblioteket har separate felter til **Alternativ tekst**, **Billedtekst**, **Titel** og **Beskrivelse**. Kun Alternativ tekst bliver til `alt`-attributten. Feltet Titel bruges primært internt i administrationen og erstatter ikke alt-tekst. Billedteksten vises under billedet, når temaet eller blokken viser den."
+            },
+            {
+              "p": "Udfyld Alternativ tekst for alle meningsbærende billeder – det er det felt, AltVision skriver i. Se [sådan tilføjer du alt-tekst i WordPress](/en/guides/how-to-add-alt-text-in-wordpress/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Er billedets titel det samme som alt-tekst?",
+          "a": "Nej. Title-attributten er et værktøjstip, og feltet Titel i WordPress er en intern etiket. Ingen af dem erstatter alt-tekst, og skærmlæsere og søgemaskiner bruger alt."
+        },
+        {
+          "q": "Erstatter en billedtekst alt-tekst?",
+          "a": "Kun når billedteksten beskriver billedet fuldt ud. Så undgår en tom alt-attribut, at den gentages. Hvis billedet viser mere, end billedteksten siger, har billedet stadig brug for alt-tekst til det, og den bør ikke gentage billedteksten."
+        },
+        {
+          "q": "Hvad betyder noget for SEO: alt, billedtekst eller title?",
+          "a": "Alt-tekst er det vigtigste signal for billedet, og en billedtekst tæt på billedet hjælper også søgemaskinerne med at forstå det. Title-attributten har ringe eller ingen effekt."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "european-accessibility-act-images",
+      "title": "European Accessibility Act og alt-tekst til billeder",
+      "description": "Hvad European Accessibility Act (EAA, tilgængelighedsdirektivet) betyder for billeder på websites og i webshops: hvem den gælder for, WCAG-standarden bag den, og hvordan du får styr på din alt-tekst.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "European Accessibility Act har gældet siden den 28. juni 2025. Den omfatter mange forbrugertjenester, der sælges i EU, herunder e-handel. Websites, der opfylder den harmoniserede standard EN 301 549, formodes at opfylde direktivets krav til web. Standarden bygger på WCAG niveau AA, så billeder skal have ordentlige tekstalternativer. Mikrovirksomheder, der leverer tjenester, er undtaget.",
+      "sections": [
+        {
+          "heading": "Hvem EAA gælder for",
+          "blocks": [
+            {
+              "p": "EAA (direktiv (EU) 2019/882) fastsætter tilgængelighedskrav til produkter og tjenester, der sælges til forbrugere i EU. De tjenester, den omfatter, er blandt andet:"
+            },
+            {
+              "ul": [
+                "e-handel: webshops samt de websites og apps, der bruges til at sælge til forbrugere",
+                "banktjenester til forbrugere",
+                "e-bøger og den software, der bruges til at læse dem",
+                "elektronisk kommunikation og dele af passagertransporttjenester, såsom websites, apps og billetsalg"
+              ]
+            },
+            {
+              "p": "Den gælder også for virksomheder uden for EU, hvis de sælger disse tjenester til forbrugere i EU. Mikrovirksomheder, der leverer tjenester – det vil sige færre end 10 ansatte og en årlig omsætning eller balance på højst 2 mio. euro – er undtaget fra kravene til tjenester. Hvert EU-land har indført direktivet i sin egen lovgivning og fastsætter selv håndhævelse og sanktioner."
+            }
+          ]
+        },
+        {
+          "heading": "Hvad det betyder for billeder",
+          "blocks": [
+            {
+              "p": "Selve EAA er skrevet i generelle vendinger: information skal kunne opfattes, og ikke-tekstbaseret indhold skal have et tekstalternativ. Efter artikel 15 formodes produkter og tjenester, der opfylder en harmoniseret standard, som er offentliggjort i Den Europæiske Unions Tidende, at være i overensstemmelse med de krav, standarden dækker. For websites er den standard EN 301 549. Den offentliggjorte udgave, V3.2.1, bruger WCAG 2.1 niveau AA. En ny udgave, V4.1.1, blev udgivet i september 2026 og går over til WCAG 2.2 niveau AA. Den erstatter V3.2.1, når den er offentliggjort i Tidende, så WCAG 2.2 AA er det sikreste mål for nyt arbejde. Standarden er den sædvanlige måde at dokumentere overholdelse på, men ikke den eneste. For billeder er hovedkravet i begge udgaver [WCAG-succeskriterium 1.1.1](/en/guides/wcag-alt-text-requirements/):"
+            },
+            {
+              "ul": [
+                "Informative billeder, herunder produktfotos, skal have alt-tekst, der formidler den samme information.",
+                "Billeder i links og knapper skal have alt-tekst, der beskriver handlingen.",
+                "[Dekorative billeder](/en/guides/decorative-images-empty-alt-text/) skal have en tom alt-attribut, så de springes over.",
+                "[Diagrammer og infografikker](/en/guides/alt-text-for-charts-and-graphs/) skal have et kort alternativ plus dataene i tekstform."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "En praktisk plan",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/eaa-plan.svg",
+                "width": 800,
+                "height": 410,
+                "alt": "Fem trin i rækkefølge til at gøre billeder klar til European Accessibility Act, som gælder fra den 28. juni 2025: find hullerne på de vigtigste sider; ret skabeloner som logoer, ikoner og knapper; ret indhold som produkter og artikler; undgå nye huller med alt-tekst ved upload; offentliggør en tilgængelighedserklæring, der fortæller, hvordan man indberetter problemer.",
+                "caption": "En praktisk arbejdsrækkefølge for at få billederne til at overholde EAA."
+              }
+            },
+            {
+              "ol": [
+                "**Find hullerne.** Kør et tjek af dine vigtigste sider: forside, kategorisider, produktsider, kassen. [AltVision-browserudvidelsen](/en/guides/find-missing-alt-text/) fremhæver billeder uden alt-tekst på enhver side.",
+                "**Ret skabelonerne.** Logoer, ikoner og knapper i dit tema vises på alle sider, så retter du dem én gang, er de rettet overalt.",
+                "**Ret indholdet.** Gå produkt- og artikelbillederne igennem, og start med de mest besøgte. Se [alt-tekst til produktbilleder](/en/guides/alt-text-for-product-images/).",
+                "**Stop nye huller.** Gør alt-tekst til en del af publiceringen, så nye uploads ikke går live uden.",
+                "**Offentliggør en tilgængelighedserklæring**, der forklarer, hvordan din tjeneste opfylder kravene, og hvordan folk kan indberette problemer."
+              ]
+            },
+            {
+              "p": "Alt-tekst er kun én del af tilgængelighed. Farvekontrast, tastaturadgang, formularer og undertekster til video betyder også noget. AltVision-udvidelsen tjekker også farvekontrast i forhold til WCAG og simulerer farveblindhed og nedsat syn."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hvornår trådte European Accessibility Act i kraft?",
+          "a": "Kravene har gældet siden den 28. juni 2025. Nogle tjenester, der allerede var på markedet, har overgangsperioder, men nye websites og apps skal overholde kravene nu."
+        },
+        {
+          "q": "Gælder EAA for mit website?",
+          "a": "Den gælder, hvis du sælger omfattede tjenester, såsom e-handel, til forbrugere i EU, og du ikke er en mikrovirksomhed (færre end 10 ansatte og en årlig omsætning eller en samlet årlig balance på højst 2 mio. euro). Tjek dit eget lands gennemførelseslov, og søg juridisk rådgivning, hvis du er i tvivl."
+        },
+        {
+          "q": "Hvilket WCAG-niveau kræver EAA?",
+          "a": "EAA nævner ikke selv en WCAG-version. Hvis du opfylder den harmoniserede standard EN 301 549, formodes du at være i overensstemmelse med kravene. Den udgave, der hidtil er offentliggjort, V3.2.1, bruger WCAG 2.1 niveau AA. Den nye udgave, V4.1.1 (september 2026), bruger WCAG 2.2 niveau AA og gælder, når den er offentliggjort i Den Europæiske Unions Tidende. Sigt efter WCAG 2.2 AA."
+        }
+      ],
+      "category": "standards-testing"
+    }
+  ]
+}

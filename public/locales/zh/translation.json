@@ -158,5 +158,46 @@
     "error": "错误",
     "retry": "重试",
     "readMore": "阅读更多"
+  },
+  "guides": {
+    "label": "指南",
+    "title": "替代文本指南",
+    "intro": "关于编写、检查和生成替代文本（alt text）的实用指南，适用于 WordPress 网站、WCAG 合规和日常网页工作。",
+    "metaDescription": "为 WordPress、WCAG 合规和日常网页工作编写、检查和生成替代文本的实用指南。",
+    "searchLabel": "搜索指南",
+    "searchPlaceholder": "搜索指南——试试“WordPress”“图表”或“WCAG”",
+    "clearSearch": "清除搜索",
+    "resultCount": "“{{query}}”的搜索结果：{{count}}",
+    "noResults": "没有与“{{query}}”匹配的指南。请换一个更宽泛的词，或",
+    "browseTopics": "浏览主题",
+    "guideCount": "指南：{{count}}",
+    "otherTopics": "其他主题",
+    "updated": "更新于",
+    "minRead": "阅读时间：{{count}} 分钟",
+    "onThisPage": "本页内容",
+    "questions": "常见问题",
+    "moreIn": "更多“{{category}}”指南",
+    "otherGuides": "其他指南",
+    "notFound": "未找到该指南",
+    "seeAll": "查看全部指南",
+    "weak": "欠佳",
+    "better": "更好",
+    "categoryMetaDescription": "{{description}}来自 AltVision 的实用指南。",
+    "translatedNotice": "本指南借助 AI 从英文翻译而来。",
+    "readOriginal": "阅读原文",
+    "topics": {
+      "writing": {
+        "title": "编写替代文本",
+        "description": "照片、装饰性图片、图表和说明文字该怎么写。"
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress、网店与 SEO",
+        "description": "在 WordPress 中添加替代文本、描述商品照片，以及图片搜索。"
+      },
+      "standards-testing": {
+        "title": "标准与检测",
+        "description": "WCAG 和《欧洲无障碍法案》有哪些要求，以及如何检查网站。"
+      }
+    }
   }
 }
