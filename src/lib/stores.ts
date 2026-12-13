@@ -12,7 +12,7 @@ export type BrowserStore = {
 
 const CHROME: BrowserStore = {
   id: 'chrome',
-  url: 'https://chromewebstore.google.com/detail/altvision/iogpbgncdhijknmmhkllijfaioecfcoa',
+  url: 'https://chromewebstore.google.com/detail/altvision-ai-alt-text-acc/iogpbgncdhijknmmhkllijfaioecfcoa',
   labelKey: 'home.hero.chromeButton',
   trackLabel: 'chrome_extension',
 };
