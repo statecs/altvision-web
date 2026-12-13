@@ -61,8 +61,11 @@ export const useIsDark = () => {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
   useEffect(() => {
     const html = document.documentElement;
-    const observer = new MutationObserver(() => setDark(html.classList.contains('dark')));
+    const update = () => setDark(html.classList.contains('dark'));
+    const observer = new MutationObserver(update);
     observer.observe(html, { attributes: true, attributeFilter: ['class'] });
+    // The class may have changed between the first render and now
+    update();
     return () => observer.disconnect();
   }, []);
   return dark;

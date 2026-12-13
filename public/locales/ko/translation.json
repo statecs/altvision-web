@@ -9,7 +9,7 @@
     "themeSystem": "시스템",
     "themeLight": "라이트",
     "themeDark": "다크",
-    "themeLabel": "테마: {{current}}. {{next}}(으)로 전환"
+    "themeLabel": "테마: {{current}}. 다음 테마: {{next}}"
   },
   "home": {
     "hero": {

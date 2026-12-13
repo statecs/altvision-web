@@ -102,7 +102,7 @@
   }
   ::selection {
     background: rgb(var(--azure));
-    color: rgb(var(--paper));
+    color: rgb(var(--on-azure));
   }
   :focus-visible {
     outline: 2px solid rgb(var(--azure));

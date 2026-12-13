@@ -273,8 +273,8 @@ const ImageUploadDemo: React.FC = () => {
               }`}
             >
               <span
-                className={`absolute top-0.5 left-0.5 w-4 h-4 bg-surface rounded-full shadow transition-transform duration-150 ease-out-strong ${
-                  keywordsEnabled ? 'translate-x-5' : 'translate-x-0'
+                className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full shadow transition-transform duration-150 ease-out-strong ${
+                  keywordsEnabled ? 'translate-x-5 bg-on-azure' : 'translate-x-0 bg-surface dark:bg-ink-soft'
                 }`}
               />
             </button>
