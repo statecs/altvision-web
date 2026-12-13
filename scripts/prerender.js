@@ -22,6 +22,18 @@ const CHROME_URL = storesSrc.match(/id: 'chrome',\s*url: '([^']+)'/)[1];
 const FIREFOX_URL = storesSrc.match(/id: 'firefox',\s*url: '([^']+)'/)[1];
 const GITHUB_URL = 'https://github.com/statecs/AltVision-plugin';
 const GUIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/guides.json'), 'utf8'));
+const CATEGORIES = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/guide-categories.json'), 'utf8'));
+const categoryOf = (g) => CATEGORIES.find((c) => c.id === g.category);
+const figuresOf = (g) => g.sections.flatMap((s) => s.blocks.filter((b) => b.figure).map((b) => b.figure));
+// Same as sectionId and readingMinutes in Guides.tsx
+const sectionId = (heading) => heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const blockText = (b) =>
+  b.p || (b.ul || b.ol || []).join(' ') || b.code || (b.figure && b.figure.caption) ||
+  (b.examples || []).map((e) => `${e.context} ${e.bad} ${e.good}`).join(' ');
+const readingMinutes = (g) =>
+  Math.max(1, Math.round([g.summary, ...g.sections.flatMap((s) => [s.heading, ...s.blocks.map(blockText)]), ...g.faq.map((f) => `${f.q} ${f.a}`)]
+    .join(' ').split(/\s+/).length / 220));
+const figureImage = (f) => ({ '@type': 'ImageObject', url: `${SITE}${f.src}`, width: f.width, height: f.height, caption: f.caption });
 const guideUrl = (slug) => `${SITE}/${DEFAULT_LOCALE}/guides/${slug}/`;
 const GUIDES_URL = `${SITE}/${DEFAULT_LOCALE}/guides/`;
 
@@ -318,6 +330,8 @@ const blockHtml = (b) => {
   if (b.ul) return `<ul>${b.ul.map((i) => `<li>${inlineHtml(i)}</li>`).join('')}</ul>`;
   if (b.ol) return `<ol>${b.ol.map((i) => `<li>${inlineHtml(i)}</li>`).join('')}</ol>`;
   if (b.code) return `<pre><code>${esc(b.code)}</code></pre>`;
+  if (b.figure)
+    return `<figure><img src="${b.figure.src}" width="${b.figure.width}" height="${b.figure.height}" alt="${esc(b.figure.alt)}" loading="lazy"/><figcaption>${esc(b.figure.caption)}</figcaption></figure>`;
   if (b.examples)
     return b.examples
       .map((e) => `<p><strong>${esc(e.context)}</strong><br/>Weak: <s>${esc(e.bad)}</s><br/>Better: ${esc(e.good)}</p>`)
@@ -325,24 +339,30 @@ const blockHtml = (b) => {
   return '';
 };
 
-const guideBody = (g) => `<div class="prerender">
+const guideBody = (g) => {
+  const cat = categoryOf(g);
+  const contents = [...g.sections.map((s) => [sectionId(s.heading), s.heading]), ...(g.faq.length ? [['questions', 'Questions']] : [])];
+  return `<div class="prerender">
 ${siteHeader(DEFAULT_LOCALE, EN)}
-<nav aria-label="Breadcrumb"><a href="/en/">AltVision</a> / <a href="/en/guides/">Guides</a></nav>
+<nav aria-label="Breadcrumb"><a href="/en/">AltVision</a> / <a href="/en/guides/">Guides</a> / <a href="/en/guides/#${cat.id}">${esc(cat.title)}</a></nav>
 <article>
 <h1>${esc(g.title)}</h1>
-<p>Updated <time datetime="${g.updated}">${g.updated}</time></p>
+<p>Updated <time datetime="${g.updated}">${g.updated}</time> · ${readingMinutes(g)} min read</p>
 <p><strong>${inlineHtml(g.summary)}</strong></p>
-${g.sections.map((s) => `<section><h2>${esc(s.heading)}</h2>${s.blocks.map(blockHtml).join('')}</section>`).join('\n')}
-${g.faq.length ? `<section><h2>Questions</h2>${g.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}</section>` : ''}
+<nav aria-label="On this page"><h2>On this page</h2><ol>${contents.map(([id, label]) => `<li><a href="#${id}">${esc(label)}</a></li>`).join('')}</ol></nav>
+${g.sections.map((s) => `<section id="${sectionId(s.heading)}"><h2>${esc(s.heading)}</h2>${s.blocks.map(blockHtml).join('')}</section>`).join('\n')}
+${g.faq.length ? `<section id="questions"><h2>Questions</h2>${g.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}</section>` : ''}
 </article>
 <aside><h2>More guides</h2><ul>${GUIDES.filter((o) => o.slug !== g.slug).map((o) => `<li><a href="/en/guides/${o.slug}/">${esc(o.title)}</a></li>`).join('')}</ul></aside>
 <footer><p><a href="${WORDPRESS_URL}">AltVision for WordPress</a> · <a href="${CHROME_URL}">Chrome</a> · <a href="${FIREFOX_URL}">Firefox</a></p></footer>
 </div>`;
+};
 
 const guideIndexBody = () => `<div class="prerender">
 ${siteHeader(DEFAULT_LOCALE, EN)}
 <main><h1>Alt text guides</h1><p>Practical guides to writing, checking and generating alt text — for WordPress sites, WCAG compliance and everyday web work.</p>
-<ul>${GUIDES.map((g) => `<li><h2><a href="/en/guides/${g.slug}/">${esc(g.title)}</a></h2><p>${esc(g.description)}</p></li>`).join('')}</ul></main>
+${CATEGORIES.map((c) => `<section id="${c.id}"><h2>${esc(c.title)}</h2><p>${esc(c.description)}</p><ul>${GUIDES.filter((g) => g.category === c.id)
+  .map((g) => `<li><h3><a href="/en/guides/${g.slug}/">${esc(g.title)}</a></h3><p>${esc(g.description)}</p></li>`).join('')}</ul></section>`).join('')}</main>
 </div>`;
 
 const breadcrumbs = (id, items) => ({
@@ -386,8 +406,9 @@ const guideData = (g) => {
         datePublished: g.published,
         dateModified: g.updated,
         inLanguage: 'en',
-        image: OG_IMAGE,
-        articleSection: 'Alt text guides',
+        image: [OG_IMAGE, ...figuresOf(g).map(figureImage)],
+        articleSection: categoryOf(g).title,
+        timeRequired: `PT${readingMinutes(g)}M`,
         about: [{ '@type': 'Thing', name: 'Alt text' }, { '@type': 'Thing', name: 'Web accessibility' }],
         mentions: [{ '@id': WP_ID }, { '@id': EXT_ID }],
         wordCount: guideMarkdown(g).split(/\s+/).length,
@@ -414,6 +435,7 @@ const blockMarkdown = (b) => {
   if (b.ul) return b.ul.map((i) => `- ${i}`).join('\n');
   if (b.ol) return b.ol.map((i, n) => `${n + 1}. ${i}`).join('\n');
   if (b.code) return '```\n' + b.code + '\n```';
+  if (b.figure) return `![${b.figure.alt}](${SITE}${b.figure.src})\n\n_${b.figure.caption}_`;
   if (b.examples) return b.examples.map((e) => `- ${e.context}\n  - Weak: ${e.bad}\n  - Better: ${e.good}`).join('\n');
   return '';
 };
@@ -430,7 +452,7 @@ const ldScript = (data) => `<script type="application/ld+json">${JSON.stringify(
 
 // Minimal styling so the pre-render reads as a page, not raw HTML, for the
 // moment before the bundle runs
-const PRERENDER_STYLE = `<style>.prerender{max-width:46rem;margin:0 auto;padding:2rem 1.5rem;font-family:Archivo,system-ui,sans-serif;color:#131C2B;background:#F4F7FC;line-height:1.6}.prerender h1,.prerender h2,.prerender h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.15}.prerender a{color:#2F64B5}.prerender nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1rem;list-style:none;padding:0}.prerender pre{background:#131C2B;color:#F4F7FC;padding:1rem;overflow-x:auto}</style>`;
+const PRERENDER_STYLE = `<style>.prerender{max-width:46rem;margin:0 auto;padding:2rem 1.5rem;font-family:Archivo,system-ui,sans-serif;color:#131C2B;background:#F4F7FC;line-height:1.6}.prerender h1,.prerender h2,.prerender h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.15}.prerender a{color:#2F64B5}.prerender nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1rem;list-style:none;padding:0}.prerender pre{background:#131C2B;color:#F4F7FC;padding:1rem;overflow-x:auto}.prerender img{max-width:100%;height:auto}.prerender figcaption{font-size:.875rem;color:#5A6B84}</style>`;
 
 const hreflangLinks = () =>
   [
@@ -607,7 +629,12 @@ const urls = [
     (l) => `  <url>\n    <loc>${homeUrl(l)}</loc>\n    <lastmod>${lastmod(`public/locales/${l}`, 'src')}</lastmod>${alternates}${homeImages}\n  </url>`
   ),
   `  <url>\n    <loc>${GUIDES_URL}</loc>\n    <lastmod>${GUIDES.map((g) => g.updated).sort().pop()}</lastmod>\n  </url>`,
-  ...GUIDES.map((g) => `  <url>\n    <loc>${guideUrl(g.slug)}</loc>\n    <lastmod>${g.updated}</lastmod>\n  </url>`),
+  ...GUIDES.map(
+    (g) =>
+      `  <url>\n    <loc>${guideUrl(g.slug)}</loc>\n    <lastmod>${g.updated}</lastmod>` +
+      figuresOf(g).map((f) => `\n    <image:image><image:loc>${SITE}${f.src}</image:loc></image:image>`).join('') +
+      `\n  </url>`
+  ),
   `  <url>\n    <loc>${SITE}/en/terms/</loc>\n    <lastmod>${lastmod('src/components/TermsOfUse.tsx')}</lastmod>\n  </url>`,
   `  <url>\n    <loc>${SITE}/en/privacy/</loc>\n    <lastmod>${lastmod('src/components/PrivacyPolicy.tsx')}</lastmod>\n  </url>`,
 ];
