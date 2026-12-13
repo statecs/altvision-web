@@ -2,16 +2,34 @@
   {
     "id": "writing",
     "title": "Writing alt text",
-    "description": "What to write for photos, decorative images, charts and captions."
+    "description": "What to write for photos, decorative images, charts and captions.",
+    "image": {
+      "src": "/illustrations/category-writing.svg",
+      "width": 800,
+      "height": 500
+    },
+    "intro": "Good alt text says what an image means on its page. These guides cover the everyday cases: photos, decorative images that should be skipped, charts and infographics, and how alt text differs from captions and titles."
   },
   {
     "id": "wordpress-stores-seo",
     "title": "WordPress, stores and SEO",
-    "description": "Adding alt text in WordPress, describing product photos, and image search."
+    "description": "Adding alt text in WordPress, describing product photos, and image search.",
+    "image": {
+      "src": "/illustrations/category-wordpress-stores-seo.svg",
+      "width": 800,
+      "height": 500
+    },
+    "intro": "Most images live in a CMS or a shop. These guides show where alt text goes in WordPress, how to describe product photos across a whole catalogue, and how alt text helps images show up in search."
   },
   {
     "id": "standards-testing",
     "title": "Standards and testing",
-    "description": "What WCAG and the European Accessibility Act require, and how to check a site."
+    "description": "What WCAG and the European Accessibility Act require, and how to check a site.",
+    "image": {
+      "src": "/illustrations/category-standards-testing.svg",
+      "width": 800,
+      "height": 500
+    },
+    "intro": "What the rules ask for, and how to check you meet them: WCAG success criterion 1.1.1, the European Accessibility Act, and quick ways to find images with missing alt text."
   }
 ]

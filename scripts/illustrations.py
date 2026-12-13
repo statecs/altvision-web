@@ -371,4 +371,80 @@ body += (
 )
 svg('eaa-plan', 'Five steps to get images ready for the European Accessibility Act', body, 410)
 
+# Category covers: big shapes and little text, so they read at card size
+CH = 500
+
+
+def pencil(x, y, angle=-35, length=230):
+    return (f'<g transform="translate({x} {y}) rotate({angle})">'
+            f'<rect x="0" y="-16" width="{length}" height="32" rx="4" fill="{BRIGHT}" stroke="{INK}" stroke-width="3"/>'
+            f'<rect x="{length - 40}" y="-16" width="40" height="32" fill="{WARN_BG}" stroke="{INK}" stroke-width="3"/>'
+            f'<path d="M0 -16 L-44 0 L0 16 Z" fill="#E9D3B4" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<path d="M-30 -5 L-44 0 L-30 5 Z" fill="{INK}"/>'
+            '</g>')
+
+
+# Writing alt text: a photo, the alt text being written beside it
+body = (
+    f'<circle cx="640" cy="110" r="150" fill="{OK_BG}"/>'
+    + r(60, 90, 360, 270, fill=WHITE, stroke=INK, sw=3, rx=14)
+    + photo(84, 114, 312, 222)
+    + r(300, 250, 440, 150, fill=WHITE, stroke=INK, sw=3, rx=14)
+    + t(330, 300, 'alt="', 30, 700, AZURE, family=MONO)
+    + line(330, 340, 690, 340, INK, 10) + line(330, 372, 560, 372, INK, 10)
+    + f'<rect x="572" y="360" width="6" height="26" fill="{AZURE}"/>'
+    + pencil(600, 230, length=170)
+    + r(70, 400, 150, 54, fill=INK, stroke=INK, rx=27)
+    + t(145, 435, 'alt=""', 22, 700, PAPER, 'middle', MONO)
+)
+svg('category-writing', 'Writing alt text', body, CH)
+
+
+# WordPress, stores and SEO: a shop page and an image search
+body = (
+    f'<circle cx="150" cy="420" r="170" fill="{OK_BG}"/>'
+    + r(50, 60, 470, 380, fill=WHITE, stroke=INK, sw=3, rx=14)
+    + f'<path d="M50 74 a14 14 0 0 1 14 -14 h442 a14 14 0 0 1 14 14 v30 h-470 z" fill="{PAPER}" stroke="{INK}" stroke-width="3"/>'
+    + ''.join(f'<circle cx="{78 + i * 22}" cy="82" r="6" fill="{LINE}"/>' for i in range(3))
+    + r(80, 130, 200, 160, fill=PAPER, stroke=LINE, sw=2, rx=8)
+    + f'<rect x="100" y="190" width="160" height="22" rx="4" fill="#B98B57"/>'
+    + line(116, 212, 126, 270, '#8A6239', 9) + line(244, 212, 234, 270, '#8A6239', 9)
+    + line(310, 150, 480, 150, INK, 12) + line(310, 184, 440, 184, LINE, 9) + line(310, 212, 460, 212, LINE, 9)
+    + r(310, 244, 130, 44, fill=INK, stroke=INK, rx=8)
+    + line(80, 330, 480, 330, LINE, 9) + line(80, 360, 400, 360, LINE, 9) + line(80, 390, 440, 390, LINE, 9)
+    + r(400, 170, 360, 64, fill=WHITE, stroke=INK, sw=3, rx=32)
+    + f'<circle cx="440" cy="202" r="13" fill="none" stroke="{INK}" stroke-width="4"/>' + line(450, 212, 460, 222, INK, 5)
+    + t(472, 211, 'oak dining table', 24, 500, INK)
+    + ''.join(r(420 + i * 116, 262, 100, 78, fill=OK_BG, stroke=AZURE if i == 0 else LINE, sw=4 if i == 0 else 2, rx=8)
+              + f'<rect x="{436 + i * 116}" y="{296}" width="68" height="12" rx="3" fill="#B98B57"/>'
+              + line(444 + i * 116, 308, 448 + i * 116, 330, '#8A6239', 5) + line(496 + i * 116, 308, 492 + i * 116, 330, '#8A6239', 5)
+              for i in range(3))
+)
+svg('category-wordpress-stores-seo', 'WordPress, stores and SEO', body, CH)
+
+
+# Standards and testing: a checklist, a WCAG AA badge and a magnifier
+body = (
+    f'<circle cx="660" cy="400" r="160" fill="{OK_BG}"/>'
+    + r(90, 50, 330, 410, fill=WHITE, stroke=INK, sw=3, rx=16)
+    + r(185, 34, 140, 44, fill=AZURE, stroke=INK, sw=3, rx=10)
+)
+for i, ok in enumerate([True, True, False, True]):
+    y = 130 + i * 82
+    body += (check(140, y) if ok else cross(140, y)).replace('r="13"', 'r="20"').replace('stroke-width="2.6"', 'stroke-width="3.4"')
+    body += line(180, y - 8, 380, y - 8, INK if ok else WARN, 10) + line(180, y + 16, 320 - (i % 2) * 40, y + 16, LINE, 8)
+body += (
+    f'<circle cx="590" cy="170" r="104" fill="{INK}"/>'
+    + f'<circle cx="590" cy="170" r="86" fill="none" stroke="{BRIGHT}" stroke-width="4"/>'
+    + t(590, 160, 'WCAG', 26, 700, PAPER, 'middle')
+    + t(590, 206, 'AA', 48, 800, BRIGHT, 'middle', SERIF)
+    + f'<path d="M530 262 l-26 86 l40 -20 l22 36 l16 -84 z" fill="{AZURE}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    + f'<path d="M650 262 l26 86 l-40 -20 l-22 36 l-16 -84 z" fill="{AZURE}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    + f'<circle cx="590" cy="170" r="104" fill="none" stroke="{INK}" stroke-width="3"/>'
+    + f'<circle cx="640" cy="380" r="58" fill="{WHITE}" stroke="{INK}" stroke-width="10"/>'
+    + line(682, 422, 738, 478, INK, 18)
+    + photo(608, 356, 64, 46)
+)
+svg('category-standards-testing', 'Standards and testing', body, CH)
+
 print('ok')
