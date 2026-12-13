@@ -6,6 +6,10 @@
 //   node scripts/translate-guides.mjs --dry-run       # show the plan, call nothing
 //   node scripts/translate-guides.mjs --force         # translate everything again
 //
+// Without API access (translating in Claude Code instead):
+//   node scripts/translate-guides.mjs --export DIR    # writes DIR/en/<key>.json, the English to translate
+//   node scripts/translate-guides.mjs --import DIR    # reads DIR/<locale>/<key>.json, checks and saves
+//
 // Options: --concurrency 4, --model claude-opus-5-5.
 // Credentials: `ant auth login`, or ANTHROPIC_API_KEY in the environment.
 //
@@ -50,6 +54,8 @@ const option = (name, fallback) => {
 const MODEL = option('model', 'claude-opus-5-5');
 const CONCURRENCY = Math.max(1, Number(option('concurrency', 4)));
 const DRY_RUN = flag('dry-run');
+const EXPORT_DIR = option('export');
+const IMPORT_DIR = option('import');
 const FORCE = flag('force');
 const siteLocales = Object.keys(LANGUAGES).filter((l) => existsSync(path.join(root, `public/locales/${l}`)));
 const LOCALES = option('locales', siteLocales.join(',')).split(',').map((l) => l.trim()).filter(Boolean);
@@ -232,6 +238,14 @@ for (const locale of LOCALES) {
 
 const sourceTokens = (value) => Math.round(JSON.stringify(value).length / 4);
 console.log(`${jobs.length} translations to make across ${new Set(jobs.map((j) => j.locale)).size} locales with ${MODEL}`);
+if (EXPORT_DIR) {
+  const dir = path.resolve(EXPORT_DIR, 'en');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(path.join(dir, 'shared.json'), JSON.stringify(sharedSource(), null, 2) + '\n');
+  for (const g of guides) writeFileSync(path.join(dir, `${g.slug}.json`), JSON.stringify(guideSource(g), null, 2) + '\n');
+  console.log(`Wrote ${guides.length + 1} files to ${dir}`);
+  process.exit(0);
+}
 if (DRY_RUN) {
   const input = jobs.reduce((n, j) => n + sourceTokens(j.source), 0);
   console.log(`About ${Math.round(input / 1000)}k tokens of English in, about ${Math.round((input * 1.6) / 1000)}k tokens of translation out (rough)`);
@@ -268,12 +282,28 @@ const failures = [];
 let finished = 0;
 let stopping = false;
 
+// A translation made elsewhere, checked the same way as one from the API
+const importTranslation = (job) => {
+  const file = path.resolve(IMPORT_DIR, job.locale, `${job.key}.json`);
+  if (!existsSync(file)) throw new BadReply(`not translated yet (${file})`);
+  let result;
+  try {
+    result = JSON.parse(readFileSync(file, 'utf8'));
+  } catch {
+    throw new BadReply(`${file} is not valid JSON`);
+  }
+  check(job.source, result);
+  return { result, usage: {} };
+};
+
 const queue = [...jobs];
 const run = async (job) => {
   const language = LANGUAGES[job.locale];
   const label = `${job.locale} ${job.key}`;
   try {
-    const { result, usage } = await translateChecked(job.source, language, label);
+    const { result, usage } = IMPORT_DIR
+      ? importTranslation(job)
+      : await translateChecked(job.source, language, label);
     totals.input += usage.input_tokens ?? 0;
     totals.cacheRead += usage.cache_read_input_tokens ?? 0;
     totals.cacheWrite += usage.cache_creation_input_tokens ?? 0;
