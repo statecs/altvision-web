@@ -56,6 +56,43 @@
     --chart-5: 340 75% 55%
   }
 }
+/* Site colours as RGB channels. Light by default; .dark on <html> (set by
+   the inline script in public/index.html, from the saved choice or the
+   system setting) switches to the dark set. */
+@layer base {
+  :root {
+    --paper: 244 247 252;
+    --paper-deep: 228 236 248;
+    --ink: 19 28 43;
+    --ink-soft: 90 107 132;
+    --azure: 52 90 133;
+    --azure-deep: 34 64 95;
+    --azure-bright: 91 143 220;
+    --surface: 255 255 255;
+    --on-azure: 255 255 255;
+    --shade: 19 28 43;
+    color-scheme: light;
+  }
+  .dark {
+    --paper: 14 21 34;
+    --paper-deep: 24 34 52;
+    --ink: 228 235 245;
+    --ink-soft: 152 169 192;
+    --azure: 141 180 236;
+    --azure-deep: 182 207 243;
+    --azure-bright: 111 159 230;
+    --surface: 23 33 51;
+    --on-azure: 14 21 34;
+    --shade: 0 0 0;
+    color-scheme: dark;
+  }
+  /* Panels that are dark in both themes (footer, code, page headers): in
+     the dark theme they go a step darker than the page, with light text */
+  .dark .keep-dark {
+    --ink: 7 11 19;
+    --paper: 228 235 245;
+  }
+}
 @layer base {
   * {
     @apply border-border;
@@ -64,11 +101,11 @@
     @apply bg-paper text-ink font-sans antialiased;
   }
   ::selection {
-    background: #345A85;
-    color: #F4F7FC;
+    background: rgb(var(--azure));
+    color: rgb(var(--paper));
   }
   :focus-visible {
-    outline: 2px solid #345A85;
+    outline: 2px solid rgb(var(--azure));
     outline-offset: 2px;
   }
 

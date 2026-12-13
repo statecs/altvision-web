@@ -5,7 +5,11 @@
     "guides": "Rehberler",
     "allGuides": "Tüm rehberler",
     "menu": "Menü",
-    "main": "Ana menü"
+    "main": "Ana menü",
+    "themeSystem": "Sistem",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "themeLabel": "Tema: {{current}}. {{next}} temaya geç"
   },
   "home": {
     "hero": {

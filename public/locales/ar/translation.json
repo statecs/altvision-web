@@ -5,7 +5,11 @@
     "guides": "الأدلة",
     "allGuides": "كل الأدلة",
     "menu": "القائمة",
-    "main": "الرئيسية"
+    "main": "الرئيسية",
+    "themeSystem": "النظام",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "themeLabel": "المظهر: {{current}}. التبديل إلى {{next}}"
   },
   "home": {
     "hero": {

@@ -275,9 +275,9 @@ const PrivacyPolicy = () => {
   return (
     <div className="min-h-screen">
       <div className="max-w-4xl mx-auto px-4 py-8">
-        <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+        <div className="bg-surface rounded-lg shadow-lg overflow-hidden">
           {/* Header */}
-          <div className="bg-ink px-6 py-8 text-paper">
+          <div className="keep-dark bg-ink px-6 py-8 text-paper">
             <h1 className="text-3xl font-bold">Privacy Policy</h1>
             <p className="mt-2 text-paper/70">Last updated: February 1, 2025</p>
             <p className="mt-4 text-paper/60">
@@ -286,14 +286,14 @@ const PrivacyPolicy = () => {
           </div>
 
           {/* Table of Contents */}
-          <nav className="p-6 bg-gray-50 border-b">
-            <h2 className="text-lg font-semibold text-gray-700 mb-4">Table of Contents</h2>
+          <nav className="p-6 bg-paper border-b">
+            <h2 className="text-lg font-semibold text-ink/85 mb-4">Table of Contents</h2>
             <ul className="space-y-2">
               {sections.map((section) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="text-indigo-600 hover:text-indigo-800 transition-colors"
+                    className="text-azure hover:text-azure-deep transition-colors"
                   >
                     {section.title}
                   </a>
@@ -308,20 +308,20 @@ const PrivacyPolicy = () => {
               <div key={section.id} id={section.id} className="scroll-mt-6">
                 <button
                   onClick={() => toggleSection(section.id)}
-                  className="w-full flex items-center justify-between text-left p-4 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+                  className="w-full flex items-center justify-between text-left p-4 bg-paper hover:bg-paper-deep rounded-lg transition-colors duration-200"
                 >
                   <div className="flex items-center space-x-3">
-                    <div className="text-indigo-600">
+                    <div className="text-azure">
                       {section.icon}
                     </div>
-                    <h2 className="text-xl font-semibold text-gray-800">
+                    <h2 className="text-xl font-semibold text-ink">
                       {section.title}
                     </h2>
                   </div>
                   {expandedSections[section.id] ? (
-                    <ChevronUp className="w-5 h-5 text-gray-600" />
+                    <ChevronUp className="w-5 h-5 text-ink/75" />
                   ) : (
-                    <ChevronDown className="w-5 h-5 text-gray-600" />
+                    <ChevronDown className="w-5 h-5 text-ink/75" />
                   )}
                 </button>
 
@@ -330,11 +330,11 @@ const PrivacyPolicy = () => {
                     {section.content.map((item, index) => (
                       <div key={index} className="space-y-3">
                         {item.subtitle && (
-                          <h3 className="text-lg font-medium text-gray-700">
+                          <h3 className="text-lg font-medium text-ink/85">
                             {item.subtitle}
                           </h3>
                         )}
-                        <p className="text-gray-600 leading-relaxed">
+                        <p className="text-ink/75 leading-relaxed">
                           {item.text}
                         </p>
                         {item.bullets && (
@@ -342,7 +342,7 @@ const PrivacyPolicy = () => {
                             {item.bullets.map((bullet, bulletIndex) => (
                               <li
                                 key={bulletIndex}
-                                className="text-gray-600 leading-relaxed list-disc"
+                                className="text-ink/75 leading-relaxed list-disc"
                               >
                                 {bullet}
                               </li>
@@ -358,16 +358,16 @@ const PrivacyPolicy = () => {
           </div>
 
           {/* Contact Section */}
-          <div className="mt-8 p-6 bg-gray-50 rounded-lg">
-            <h2 className="text-xl font-semibold text-gray-800 mb-4">
+          <div className="mt-8 p-6 bg-paper rounded-lg">
+            <h2 className="text-xl font-semibold text-ink mb-4">
               Contact Us About Privacy
             </h2>
-            <div className="space-y-2 text-gray-600">
+            <div className="space-y-2 text-ink/75">
               <p>If you have any questions about this Privacy Policy, please contact us:</p>
               <p>• Email: privacy@cstate.se</p>
               <p>• Support: support@cstate.se</p>
             </div>
-            <p className="mt-4 text-sm text-gray-500">
+            <p className="mt-4 text-sm text-ink-soft">
               {new Date().getFullYear()} © State Creative
             </p>
           </div>

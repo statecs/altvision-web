@@ -7,7 +7,7 @@ const Footer = () => {
   const { t } = useTranslation();
 
   return (
-    <footer className="relative left-1/2 -translate-x-1/2 w-screen bg-ink text-paper mt-20">
+    <footer className="relative left-1/2 -translate-x-1/2 keep-dark w-screen bg-ink text-paper mt-20">
       <div className="max-w-6xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           {/* Left side */}
@@ -20,7 +20,7 @@ const Footer = () => {
               <a
                 href={WORDPRESS_PLUGIN_URL}
                 rel="noopener noreferrer"
-                className="bg-azure hover:bg-azure-deep text-white px-6 py-3 rounded-md text-sm font-semibold inline-flex items-center gap-2 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-out-strong w-fit"
+                className="bg-azure hover:bg-azure-deep text-on-azure px-6 py-3 rounded-md text-sm font-semibold inline-flex items-center gap-2 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-out-strong w-fit"
               >
                 {t('footer.downloadWP')}
                 <ArrowRight className="w-4 h-4" />

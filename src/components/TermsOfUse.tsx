@@ -295,9 +295,9 @@ const TermsOfUse = () => {
   return (
     <div className="min-h-screen">
       <div className="max-w-4xl mx-auto px-4 py-8">
-        <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+        <div className="bg-surface rounded-lg shadow-lg overflow-hidden">
           {/* Header */}
-          <div className="bg-ink px-6 py-8 text-paper">
+          <div className="keep-dark bg-ink px-6 py-8 text-paper">
             <h1 className="text-3xl font-bold">Terms of Use</h1>
             <p className="mt-2 text-paper/70">Last updated: February 1, 2025</p>
           </div>
@@ -308,13 +308,13 @@ const TermsOfUse = () => {
               <div key={section.id} className="mb-6">
                 <button
                   onClick={() => toggleSection(section.id)}
-                  className="w-full flex items-center justify-between text-left py-3 px-4 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+                  className="w-full flex items-center justify-between text-left py-3 px-4 bg-paper hover:bg-paper-deep rounded-lg transition-colors duration-200"
                 >
-                  <h2 className="text-xl font-semibold text-gray-800">{section.title}</h2>
+                  <h2 className="text-xl font-semibold text-ink">{section.title}</h2>
                   {expandedSections[section.id] ? (
-                    <ChevronUp className="w-5 h-5 text-gray-600" />
+                    <ChevronUp className="w-5 h-5 text-ink/75" />
                   ) : (
-                    <ChevronDown className="w-5 h-5 text-gray-600" />
+                    <ChevronDown className="w-5 h-5 text-ink/75" />
                   )}
                 </button>
 
@@ -322,10 +322,10 @@ const TermsOfUse = () => {
                   <div className="mt-4 pl-4">
                     {section.content.map((item, index) => (
                       <div key={index} className="mb-4">
-                        <h3 className="text-lg font-medium text-gray-700 mb-2">
+                        <h3 className="text-lg font-medium text-ink/85 mb-2">
                           {item.subtitle}
                         </h3>
-                        <p className="text-gray-600 leading-relaxed">
+                        <p className="text-ink/75 leading-relaxed">
                           {item.text}
                         </p>
                       </div>
@@ -336,17 +336,17 @@ const TermsOfUse = () => {
             ))}
 
             {/* Contact Section */}
-            <div className="mt-8 p-6 bg-gray-50 rounded-lg">
-              <h2 className="text-xl font-semibold text-gray-800 mb-4">
+            <div className="mt-8 p-6 bg-paper rounded-lg">
+              <h2 className="text-xl font-semibold text-ink mb-4">
                 Contact Us
               </h2>
-              <div className="space-y-2 text-gray-600">
+              <div className="space-y-2 text-ink/75">
                 <p>For any inquiries, please reach out to us:</p>
                 <p>• General Questions & Support: support@cstate.se</p>
                 <p>• Technical Support: tech@cstate.se</p>
                 <p>• Privacy Concerns: privacy@cstate.se</p>
               </div>
-              <p className="mt-4 text-sm text-gray-500">
+              <p className="mt-4 text-sm text-ink-soft">
                 {new Date().getFullYear()} © State Creative
               </p>
             </div>

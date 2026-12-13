@@ -6,8 +6,12 @@ the AltVision palette. Edit a figure here, then run:
 The guides reference them as figure blocks in src/content/guides.json, which
 also hold each figure's alt text, caption and size (keep the size in step
 with the height passed to svg() below).
+
+Each figure is also written as <name>-dark.svg for the dark theme: the same
+drawing with the palette swapped (DARK below). Colours outside the palette,
+such as wood and brick, stay as they are.
 """
-import os, sys
+import os, re, sys
 from xml.sax.saxutils import escape
 
 OUT = sys.argv[1]
@@ -24,6 +28,27 @@ LINE = '#C3D1E6'
 WARN = '#B3412E'
 WARN_BG = '#F8E3DF'
 OK_BG = '#DCE8F8'
+
+# Dark theme counterparts, in step with the .dark colours in src/index.css
+DARK = {
+    PAPER: '#0E1522',
+    DEEP: '#182234',
+    WHITE: '#1E2A40',
+    INK: '#E4EBF5',
+    SOFT: '#98A9C0',
+    AZURE: '#8DB4EC',
+    BRIGHT: '#6F9FE6',
+    LINE: '#33425C',
+    WARN: '#F08A75',
+    WARN_BG: '#3A2228',
+    OK_BG: '#1F3150',
+}
+_DARK_RE = re.compile('|'.join(re.escape(c) for c in DARK), re.IGNORECASE)
+
+
+def dark(doc):
+    return _DARK_RE.sub(lambda m: DARK[m.group(0).upper()], doc)
+
 
 SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
 SERIF = "Georgia, 'Times New Roman', serif"
@@ -79,6 +104,8 @@ def svg(name, title, body, h=H):
 '''
     with open(os.path.join(OUT, f'{name}.svg'), 'w') as f:
         f.write(doc)
+    with open(os.path.join(OUT, f'{name}-dark.svg'), 'w') as f:
+        f.write(dark(doc))
 
 
 # 1. WordPress: two places to set alt text

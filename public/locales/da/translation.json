@@ -5,7 +5,11 @@
     "guides": "Guides",
     "allGuides": "Alle guides",
     "menu": "Menu",
-    "main": "Hoved"
+    "main": "Hoved",
+    "themeSystem": "System",
+    "themeLight": "Lyst",
+    "themeDark": "Mørkt",
+    "themeLabel": "Tema: {{current}}. Skift til {{next}}"
   },
   "home": {
     "hero": {

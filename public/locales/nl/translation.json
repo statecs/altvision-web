@@ -5,7 +5,11 @@
     "guides": "Handleidingen",
     "allGuides": "Alle handleidingen",
     "menu": "Menu",
-    "main": "Hoofdmenu"
+    "main": "Hoofdmenu",
+    "themeSystem": "Systeem",
+    "themeLight": "Licht",
+    "themeDark": "Donker",
+    "themeLabel": "Thema: {{current}}. Overschakelen naar {{next}}"
   },
   "home": {
     "hero": {

@@ -5,7 +5,11 @@
     "guides": "வழிகாட்டிகள்",
     "allGuides": "அனைத்து வழிகாட்டிகள்",
     "menu": "பட்டி",
-    "main": "முதன்மை"
+    "main": "முதன்மை",
+    "themeSystem": "சிஸ்டம்",
+    "themeLight": "லைட்",
+    "themeDark": "டார்க்",
+    "themeLabel": "தீம்: {{current}}. {{next}}-க்கு மாற்று"
   },
   "home": {
     "hero": {

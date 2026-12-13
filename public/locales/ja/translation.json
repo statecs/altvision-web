@@ -5,7 +5,11 @@
     "guides": "ガイド",
     "allGuides": "すべてのガイド",
     "menu": "メニュー",
-    "main": "メイン"
+    "main": "メイン",
+    "themeSystem": "システム",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "themeLabel": "テーマ：{{current}}。{{next}}に切り替え"
   },
   "home": {
     "hero": {

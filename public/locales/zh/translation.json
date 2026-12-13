@@ -5,7 +5,11 @@
     "guides": "指南",
     "allGuides": "全部指南",
     "menu": "菜单",
-    "main": "主导航"
+    "main": "主导航",
+    "themeSystem": "跟随系统",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "themeLabel": "主题：{{current}}。切换为{{next}}"
   },
   "home": {
     "hero": {

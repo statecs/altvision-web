@@ -134,7 +134,7 @@ const LanguageDropdown: React.FC<LanguageDropdownProps> = ({ variant = 'header' 
       {isOpen && (
         <div
           role="listbox"
-          className="absolute right-0 mt-2 w-52 bg-white border border-ink/20 rounded-md shadow-[4px_4px_0_rgba(19,28,43,0.15)] z-50 max-h-96 overflow-y-auto enter-pop origin-top-right"
+          className="absolute right-0 mt-2 w-52 bg-surface border border-ink/20 rounded-md shadow-[4px_4px_0_rgb(var(--shade)/0.15)] z-50 max-h-96 overflow-y-auto enter-pop origin-top-right"
         >
           <div className="py-1">
             {languages.map((language) => (

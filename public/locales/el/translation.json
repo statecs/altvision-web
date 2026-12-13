@@ -5,7 +5,11 @@
     "guides": "Οδηγοί",
     "allGuides": "Όλοι οι οδηγοί",
     "menu": "Μενού",
-    "main": "Κύριο"
+    "main": "Κύριο",
+    "themeSystem": "Σύστημα",
+    "themeLight": "Φωτεινό",
+    "themeDark": "Σκοτεινό",
+    "themeLabel": "Θέμα: {{current}}. Αλλαγή σε {{next}}"
   },
   "home": {
     "hero": {

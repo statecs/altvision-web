@@ -5,7 +5,11 @@
     "guides": "Veiledninger",
     "allGuides": "Alle veiledninger",
     "menu": "Meny",
-    "main": "Hovedmeny"
+    "main": "Hovedmeny",
+    "themeSystem": "System",
+    "themeLight": "Lyst",
+    "themeDark": "Mørkt",
+    "themeLabel": "Tema: {{current}}. Bytt til {{next}}"
   },
   "home": {
     "hero": {

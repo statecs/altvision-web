@@ -193,7 +193,7 @@ const ImageUploadDemo: React.FC = () => {
   };
 
   return (
-    <div className="bg-white border border-ink rounded-lg p-6 space-y-4 shadow-[8px_8px_0_rgba(19,28,43,0.9)]">
+    <div className="bg-surface border border-ink rounded-lg p-6 space-y-4 shadow-[8px_8px_0_rgb(var(--shade)/0.9)]">
       {/* Output language */}
       <div className="flex items-center justify-between border-b border-ink/10 pb-3 -mx-6 px-6">
         <span className="font-mono text-xs uppercase tracking-[0.15em] text-ink-soft">{t('home.demo.outputLanguage')}</span>
@@ -205,7 +205,7 @@ const ImageUploadDemo: React.FC = () => {
         ref={uploadZoneRef}
         tabIndex={-1}
         className={`border-2 border-dashed rounded-md p-6 text-center cursor-pointer transition-colors outline-none ${
-          uploadRequired ? 'border-red-600 bg-red-50' : isDragging ? 'border-azure-bright bg-azure-bright/10' : 'border-ink/25 bg-paper/60 hover:border-ink/50'
+          uploadRequired ? 'border-red-600 bg-red-50 dark:border-red-400 dark:bg-red-950/40' : isDragging ? 'border-azure-bright bg-azure-bright/10' : 'border-ink/25 bg-paper/60 hover:border-ink/50'
         }`}
         onClick={() => fileInputRef.current?.click()}
         onDrop={handleDrop}
@@ -230,7 +230,7 @@ const ImageUploadDemo: React.FC = () => {
           <>
             <Upload className="mx-auto mb-3 text-ink/40" size={36} strokeWidth={1.5} />
             <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 mb-1">
-              <span className="bg-azure text-white font-mono text-xs font-semibold uppercase tracking-wide px-2 py-0.5 rounded-sm">
+              <span className="bg-azure text-on-azure font-mono text-xs font-semibold uppercase tracking-wide px-2 py-0.5 rounded-sm">
                 {t('home.demo.tryIt')}
               </span>
               <span className="text-ink/80 text-sm text-center">{t('home.demo.dragDrop')}</span>
@@ -254,7 +254,7 @@ const ImageUploadDemo: React.FC = () => {
 
       {/* Error */}
       {error && (
-        <p role="alert" className="text-red-600 text-sm enter-drop">{error}</p>
+        <p role="alert" className="text-red-600 dark:text-red-400 text-sm enter-drop">{error}</p>
       )}
 
       {/* Keywords toggle */}
@@ -273,7 +273,7 @@ const ImageUploadDemo: React.FC = () => {
               }`}
             >
               <span
-                className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform duration-150 ease-out-strong ${
+                className={`absolute top-0.5 left-0.5 w-4 h-4 bg-surface rounded-full shadow transition-transform duration-150 ease-out-strong ${
                   keywordsEnabled ? 'translate-x-5' : 'translate-x-0'
                 }`}
               />
@@ -297,7 +297,7 @@ const ImageUploadDemo: React.FC = () => {
         type="button"
         disabled={loading}
         onClick={handleGenerate}
-        className="w-full bg-azure hover:bg-azure-deep disabled:bg-ink/10 disabled:text-ink/40 text-white font-semibold py-2.5 rounded-md active:scale-[0.98] disabled:active:scale-100 transition-[background-color,color,transform] duration-150 ease-out-strong flex items-center justify-center gap-2"
+        className="w-full bg-azure hover:bg-azure-deep disabled:bg-ink/10 disabled:text-ink/40 text-on-azure font-semibold py-2.5 rounded-md active:scale-[0.98] disabled:active:scale-100 transition-[background-color,color,transform] duration-150 ease-out-strong flex items-center justify-center gap-2"
       >
         {loading ? (
           <>

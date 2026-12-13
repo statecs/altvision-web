@@ -5,7 +5,11 @@
     "guides": "গাইড",
     "allGuides": "সব গাইড",
     "menu": "মেনু",
-    "main": "প্রধান"
+    "main": "প্রধান",
+    "themeSystem": "সিস্টেম",
+    "themeLight": "লাইট",
+    "themeDark": "ডার্ক",
+    "themeLabel": "থিম: {{current}}। {{next}}-এ বদলান"
   },
   "home": {
     "hero": {

@@ -5,7 +5,11 @@
     "guides": "Panduan",
     "allGuides": "Semua panduan",
     "menu": "Menu",
-    "main": "Utama"
+    "main": "Utama",
+    "themeSystem": "Sistem",
+    "themeLight": "Terang",
+    "themeDark": "Gelap",
+    "themeLabel": "Tema: {{current}}. Ganti ke {{next}}"
   },
   "home": {
     "hero": {
