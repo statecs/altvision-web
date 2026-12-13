@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "תוסף וורדפרס",
-    "browserExtension": "תוסף דפדפן"
+    "browserExtension": "תוסף דפדפן",
+    "guides": "מדריכים",
+    "allGuides": "כל המדריכים",
+    "menu": "תפריט",
+    "main": "ראשי"
   },
   "home": {
     "hero": {

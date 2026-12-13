@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "Plugin WordPress",
-    "browserExtension": "Tiện ích trình duyệt"
+    "browserExtension": "Tiện ích trình duyệt",
+    "guides": "Hướng dẫn",
+    "allGuides": "Tất cả hướng dẫn",
+    "menu": "Menu",
+    "main": "Chính"
   },
   "home": {
     "hero": {

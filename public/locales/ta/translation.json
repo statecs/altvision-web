@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "வேர்ட்பிரஸ் செருகுநிரல்",
-    "browserExtension": "உலாவி நீட்டிப்பு"
+    "browserExtension": "உலாவி நீட்டிப்பு",
+    "guides": "வழிகாட்டிகள்",
+    "allGuides": "அனைத்து வழிகாட்டிகள்",
+    "menu": "பட்டி",
+    "main": "முதன்மை"
   },
   "home": {
     "hero": {

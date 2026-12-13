@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "Plugin WordPress",
-    "browserExtension": "Extensie de browser"
+    "browserExtension": "Extensie de browser",
+    "guides": "Ghiduri",
+    "allGuides": "Toate ghidurile",
+    "menu": "Meniu",
+    "main": "Principal"
   },
   "home": {
     "hero": {

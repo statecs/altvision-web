@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "WordPress-laajennus",
-    "browserExtension": "Selainlaajennus"
+    "browserExtension": "Selainlaajennus",
+    "guides": "Oppaat",
+    "allGuides": "Kaikki oppaat",
+    "menu": "Valikko",
+    "main": "Päävalikko"
   },
   "home": {
     "hero": {

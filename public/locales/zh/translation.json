@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "WordPress插件",
-    "browserExtension": "浏览器扩展"
+    "browserExtension": "浏览器扩展",
+    "guides": "指南",
+    "allGuides": "全部指南",
+    "menu": "菜单",
+    "main": "主导航"
   },
   "home": {
     "hero": {

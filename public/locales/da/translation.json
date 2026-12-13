@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "WordPress-plugin",
-    "browserExtension": "Browserudvidelse"
+    "browserExtension": "Browserudvidelse",
+    "guides": "Guides",
+    "allGuides": "Alle guides",
+    "menu": "Menu",
+    "main": "Hoved"
   },
   "home": {
     "hero": {

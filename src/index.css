@@ -145,6 +145,9 @@
 .enter-drop { animation: enter-drop 150ms var(--ease-out) both; }
 /* Popovers — pair with a transform-origin at the trigger */
 .enter-pop  { animation: enter-pop 150ms var(--ease-out) both; }
+/* A new page after in-app navigation. `backwards`, not `both`: holding the
+ * final transform would make the page a containing block for fixed elements */
+.enter-page { animation: enter-rise 280ms var(--ease-out) backwards; }
 
 /* Reduced motion means gentler, not none: keep the fades, drop the movement */
 @media (prefers-reduced-motion: reduce) {
@@ -157,7 +160,8 @@
   }
   .enter-rise,
   .enter-drop,
-  .enter-pop {
+  .enter-pop,
+  .enter-page {
     animation-name: enter-fade;
   }
 }

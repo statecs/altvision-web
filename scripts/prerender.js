@@ -268,6 +268,11 @@ const structuredData = (locale, t, copy) => {
   };
 };
 
+// The site header with the same links as the menu in Navigation.tsx, so
+// crawlers that don't run JavaScript can follow them
+const siteHeader = (locale, t) => `<header><a href="/${locale}/"><strong>AltVision</strong></a>
+<nav aria-label="${esc(t.nav.main)}"><ul><li><a href="/${locale}/#wordpress">${esc(t.nav.wordpressPlugin)}</a></li><li><a href="/${locale}/#extension">${esc(t.nav.browserExtension)}</a></li><li><a href="/en/guides/">${esc(t.nav.guides)}</a></li><li><a href="/${locale}/#faq">${esc(t.home.faq.label)}</a></li></ul></nav></header>`;
+
 // The text of the home page as plain semantic HTML, shown until React renders
 const staticBody = (locale, t, copy) => {
   const h = t.home;
@@ -277,15 +282,15 @@ const staticBody = (locale, t, copy) => {
     .map((r) => `<blockquote>${r.title ? `<p><strong>${esc(r.title)}</strong></p>` : ''}<p>${esc(r.quote)}</p></blockquote>`)
     .join('');
   return `<div class="prerender">
-<header><a href="/${locale}/"><strong>AltVision</strong></a></header>
+${siteHeader(locale, t)}
 <main>
 <h1>${esc(h.hero.title)} <em>${esc(h.hero.titleHighlight)}</em></h1>
 <p>${esc(h.description)}</p>
 <p><a href="${WORDPRESS_URL}">${esc(h.hero.wpButton)}</a> · <a href="${CHROME_URL}">${esc(h.hero.chromeButton)}</a> · <a href="${FIREFOX_URL}">${esc(h.hero.firefoxButton)}</a></p>
-<section><h2>${esc(h.wordpress.title)}</h2>${list(copy.wpFeatures)}<p><a href="${WORDPRESS_URL}">${esc(t.footer.downloadWP)}</a></p></section>
-<section><h2>${esc(h.chrome.title)}</h2>${list(copy.extFeatures)}<p><a href="${CHROME_URL}">${esc(t.footer.downloadChrome)}</a> · <a href="${FIREFOX_URL}">${esc(t.footer.downloadFirefox)}</a></p></section>
+<section id="wordpress"><h2>${esc(h.wordpress.title)}</h2>${list(copy.wpFeatures)}<p><a href="${WORDPRESS_URL}">${esc(t.footer.downloadWP)}</a></p></section>
+<section id="extension"><h2>${esc(h.chrome.title)}</h2>${list(copy.extFeatures)}<p><a href="${CHROME_URL}">${esc(t.footer.downloadChrome)}</a> · <a href="${FIREFOX_URL}">${esc(t.footer.downloadFirefox)}</a></p></section>
 <section><h2>${esc(h.reviews.title)}</h2>${reviews}</section>
-<section><h2>${esc(h.faq.title)}</h2>${copy.faq
+<section id="faq"><h2>${esc(h.faq.title)}</h2>${copy.faq
     .map(
       (i) =>
         `<h3>${esc(i.q)}</h3><p>${esc(i.a)}${i.href ? ` <a href="${esc(faqHref(i.href))}">${esc(i.linkText || i.href)}</a>` : ''}</p>`
@@ -321,7 +326,7 @@ const blockHtml = (b) => {
 };
 
 const guideBody = (g) => `<div class="prerender">
-<header><a href="/en/"><strong>AltVision</strong></a></header>
+${siteHeader(DEFAULT_LOCALE, EN)}
 <nav aria-label="Breadcrumb"><a href="/en/">AltVision</a> / <a href="/en/guides/">Guides</a></nav>
 <article>
 <h1>${esc(g.title)}</h1>
@@ -335,7 +340,7 @@ ${g.faq.length ? `<section><h2>Questions</h2>${g.faq.map((f) => `<h3>${esc(f.q)}
 </div>`;
 
 const guideIndexBody = () => `<div class="prerender">
-<header><a href="/en/"><strong>AltVision</strong></a></header>
+${siteHeader(DEFAULT_LOCALE, EN)}
 <main><h1>Alt text guides</h1><p>Practical guides to writing, checking and generating alt text — for WordPress sites, WCAG compliance and everyday web work.</p>
 <ul>${GUIDES.map((g) => `<li><h2><a href="/en/guides/${g.slug}/">${esc(g.title)}</a></h2><p>${esc(g.description)}</p></li>`).join('')}</ul></main>
 </div>`;
@@ -348,6 +353,8 @@ const breadcrumbs = (id, items) => ({
 
 // Site entities described in English, for the English-only pages
 let EN_SITE = {};
+// English translations, for the header on English-only pages
+let EN = {};
 
 const guideData = (g) => {
   const url = guideUrl(g.slug);
@@ -473,6 +480,7 @@ if (!template.includes('<div id="root"></div>')) {
 }
 
 const en = load(DEFAULT_LOCALE);
+EN = en;
 const enCopy = pageCopy(en);
 EN_SITE = siteCopy(DEFAULT_LOCALE, en, enCopy);
 

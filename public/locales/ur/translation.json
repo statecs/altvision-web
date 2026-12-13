@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "ورڈپریس پلگ ان",
-    "browserExtension": "براؤزر ایکسٹینشن"
+    "browserExtension": "براؤزر ایکسٹینشن",
+    "guides": "گائیڈز",
+    "allGuides": "تمام گائیڈز",
+    "menu": "مینو",
+    "main": "مرکزی"
   },
   "home": {
     "hero": {
