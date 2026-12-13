@@ -1,0 +1,988 @@
+{
+  "source": {
+    "shared": "be39e0720ea4d2e7",
+    "how-to-add-alt-text-in-wordpress": "cb2eff85ea0dfa42",
+    "wcag-alt-text-requirements": "a977e6fdd405143a",
+    "how-to-write-good-alt-text": "7b858294ff7af31d",
+    "find-missing-alt-text": "ee28bd32016edc37",
+    "decorative-images-empty-alt-text": "fcda37a53017ba09",
+    "alt-text-for-seo": "af4c31a9fdae6fe7",
+    "alt-text-for-product-images": "3475f1ccc24c7a41",
+    "alt-text-for-charts-and-graphs": "736d8dd9b51acdc9",
+    "alt-text-vs-caption-vs-title": "cdf48546274121fd",
+    "european-accessibility-act-images": "375fa0a81b4f595e"
+  },
+  "categories": [
+    {
+      "id": "writing",
+      "title": "Alt metin yazmak",
+      "description": "Fotoğraflar, dekoratif görseller, grafikler ve görsel alt yazıları için ne yazmalı?",
+      "image": {
+        "src": "/illustrations/category-writing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "İyi bir alt metin, görselin bulunduğu sayfada ne anlama geldiğini söyler. Bu rehberler günlük durumları ele alıyor: fotoğraflar, atlanması gereken dekoratif görseller, grafikler ve infografikler; ayrıca alt metnin görsel alt yazısından ve title özniteliğinden farkı."
+    },
+    {
+      "id": "wordpress-stores-seo",
+      "title": "WordPress, mağazalar ve SEO",
+      "description": "WordPress’te alt metin eklemek, ürün fotoğraflarını tanımlamak ve görsel arama.",
+      "image": {
+        "src": "/illustrations/category-wordpress-stores-seo.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Görsellerin çoğu bir içerik yönetim sisteminde ya da bir e-ticaret mağazasında bulunur. Bu rehberler alt metnin WordPress’te nereye girildiğini, koca bir katalogdaki ürün fotoğraflarının nasıl tanımlanacağını ve alt metnin görsellerin aramalarda çıkmasına nasıl yardımcı olduğunu gösteriyor."
+    },
+    {
+      "id": "standards-testing",
+      "title": "Standartlar ve test",
+      "description": "WCAG ve Avrupa Erişilebilirlik Yasası neler gerektiriyor ve bir site nasıl denetlenir?",
+      "image": {
+        "src": "/illustrations/category-standards-testing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Kurallar ne istiyor ve bunları karşıladığınızı nasıl kontrol edersiniz: WCAG 1.1.1 başarı ölçütü, Avrupa Erişilebilirlik Yasası ve alt metni eksik görselleri bulmanın hızlı yolları."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "how-to-add-alt-text-in-wordpress",
+      "title": "WordPress’te görsellere alt metin nasıl eklenir?",
+      "description": "WordPress ortam kütüphanesinde ve blok düzenleyicide alt metni elle ekleyin ya da AltVision eklentisiyle yeni ve mevcut görseller için otomatik olarak oluşturun.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "WordPress’te alt metin, bir görselin Alternatif metin alanına girilir: ortam kütüphanesinde ya da Görsel bloğunun kenar çubuğunda. Ücretsiz AltVision eklentisi her ikisine de bir Generate Alt Text (alt metin oluştur) düğmesi ekler, açıklamaları görselden ve çevresindeki metinden yazar ve alt metni eksik tüm görselleri tek bir yerde listeler.",
+      "sections": [
+        {
+          "heading": "Alt metni elle ekleyin",
+          "blocks": [
+            {
+              "p": "WordPress alt metni her görselle birlikte saklar. Alt metni girebileceğiniz iki yer vardır:"
+            },
+            {
+              "ol": [
+                "**Ortam kütüphanesi:** Ortam → Kütüphane’ye gidin, bir görsele tıklayın ve ek ayrıntılarındaki Alternatif metin alanını doldurun. Bu metin, görsel her eklendiğinde varsayılan olarak kullanılır.",
+                "**Blok düzenleyici:** Bir Görsel bloğu seçin, blok ayarları kenar çubuğunu açın ve Alternatif metin alanını düzenleyin. Bu, görselin yalnızca o kullanımı için geçerlidir."
+              ]
+            },
+            {
+              "p": "İkisi birbirinden bağımsızdır: Bir Görsel bloğu, görsel eklendiği andaki alt metni korur. Görseli daha sonra ortam kütüphanesinde güncellerseniz onu zaten kullanan yazıları kontrol edin."
+            },
+            {
+              "p": "Alanı yalnızca tamamen dekoratif görseller için boş bırakın; WordPress bu durumda `alt=\"\"` çıktısı verir ve ekran okuyucular görseli atlar. Bunun ne zaman doğru olduğunu öğrenmek için [WCAG’nin alt metin gereklilikleri](/en/guides/wcag-alt-text-requirements/) rehberine bakın."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/wordpress-alt-text-fields.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "İki WordPress ekranı. Solda: bridge.jpg için ortam kütüphanesindeki ek ayrıntıları; Alternatif metin alanına “Köprüden geçen koşucular” yazılmış. Sağda: düzenleyicideki bir Görsel bloğu; blok kenar çubuğunda aynı alt metin var.",
+                "caption": "Ortam kütüphanesi varsayılan alt metni belirler; Görsel bloğu ise tek bir kullanım için belirler."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "AltVision eklentisiyle alt metin oluşturun",
+          "blocks": [
+            {
+              "p": "[AltVision – AI Alt Text Generator](https://wordpress.org/plugins/altvision-ai-alt-text-generator/), WordPress.org dizinindeki ücretsiz bir eklentidir. Görsele ve sayfada onun yakınındaki başlıklara, paragraflara ve alt yazılara bakar; böylece açıklama, görselin içerikteki işlevine uygun olur."
+            },
+            {
+              "ol": [
+                "Yönetim panelinizde Eklentiler → Yeni ekle’ye gidin, **AltVision** diye arayın, ardından kurup etkinleştirin. Ücretsiz sürüm için API anahtarı gerekmez.",
+                "Oluşturulan alt metnin varsayılan dilini (31 dil desteklenir) ve çevredeki sayfa metninin bağlam olarak kullanılıp kullanılmayacağını seçmek için **Ayarlar → AltVision** sayfasını açın.",
+                "Ortam kütüphanesinde bir görseli açın ve **Generate Alt Text** düğmesine tıklayın. Blok düzenleyicide bir Görsel bloğu seçin ve kenar çubuğundaki Alt Text Generator panelinde **Generate alternative text** seçeneğini kullanın.",
+                "Öneriyi okuyun ve gerekirse düzenleyin; öneri, kendi yazdığınız herhangi bir alt metin gibi görselin Alternatif metin alanına kaydedilir."
+              ]
+            },
+            {
+              "p": "Eklenti, görselin URL’si herkese açık olduğu sürece Elementor düzenleyicide ve bir CDN üzerinden sunulan görsellerle de çalışır. JPG, PNG, WebP, GIF ve AVIF biçimlerini destekler."
+            }
+          ]
+        },
+        {
+          "heading": "Tüm ortam kütüphanesindeki alt metinleri düzeltin",
+          "blocks": [
+            {
+              "p": "AltVision, yönetim menüsüne bir **Alt Text Manager** öğesi ekler. Bu ekran her görseli mevcut alt metni ve önerilen bir alt metinle birlikte listeler; tüm ortam dosyalarının, alt metni olanların ve alt metni eksik olanların sayılarını da gösterir."
+            },
+            {
+              "ul": [
+                "Tam olarak hangi görsellerin ele alınması gerektiğini görmek için **No Alt Text** seçeneğine tıklayın.",
+                "Görselleri seçin, önerilen alt metinleri oluşturun, tabloda gözden geçirin ve kabul ettiklerinizi uygulayın.",
+                "Premium planlar, tüm kütüphane dahil çok sayıda görseli tek seferde işler ve bir görsel yüklendiğinde alt metni otomatik olarak oluşturabilir."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Ücretsiz ve premium sınırları",
+          "blocks": [
+            {
+              "p": "Ücretsiz eklenti günde 10 görsel için, teker teker alt metin oluşturur. Premium bu sınırı günde 500 görsele çıkarır ve toplu işleme, yükleme sırasında oluşturma ve özel bir çıktı stili ekler. Abonelik olmadan kredi de satın alabilirsiniz."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "WordPress’te alt metin alanı nerede?",
+          "a": "Ortam kütüphanesinde bir görseli açın ve ek ayrıntılarındaki Alternatif metin alanını kullanın. Blok düzenleyicide Görsel bloğunu seçin ve blok ayarları kenar çubuğunda Alternatif metin alanını bulun."
+        },
+        {
+          "q": "Ortam kütüphanesinde alt metni değiştirmek mevcut yazıları günceller mi?",
+          "a": "Hayır. Bir Görsel bloğu, görsel eklendiği andaki alt metni korur. Her yazıdaki bloğu güncelleyin ya da görseli yeniden ekleyin."
+        },
+        {
+          "q": "WordPress alt metni otomatik olarak oluşturabilir mi?",
+          "a": "Tek başına oluşturamaz. AltVision gibi bir eklenti, alt metni görselden ve çevresindeki içerikten oluşturur; bunu görsel görsel ya da premium planlarda yükleme sırasında otomatik olarak ve toplu hâlde yapar."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "wcag-alt-text-requirements",
+      "title": "WCAG’nin alt metin gereklilikleri, açıklamalarıyla",
+      "description": "WCAG 1.1.1 başarı ölçütünün görsel alt metinleri için gerektirdikleri: bilgilendirici, dekoratif, işlevsel, metin içeren ve karmaşık görseller; örnekler ve sık yapılan hatalarla.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "WCAG’nin 1.1.1 Metin Dışı İçerik (A Düzeyi) başarı ölçütü, bilgi aktaran her görselin aynı amaca hizmet eden bir metin alternatifine sahip olmasını gerektirir. Dekoratif görseller ise boş bir alt özniteliğiyle (alt=\"\") yardımcı teknolojilerden gizlenmelidir. Kural WCAG 2.1’de ve 2.2’de aynıdır.",
+      "sections": [
+        {
+          "heading": "1.1.1 başarı ölçütü ne diyor?",
+          "blocks": [
+            {
+              "p": "1.1.1 Metin Dışı İçerik, WCAG uygunluğunun en temel düzeyi olan A Düzeyi’nde yer alan bir ölçüttür. Kullanıcıya sunulan tüm metin dışı içerik, eşdeğer amaca hizmet eden bir metin alternatifine sahip olmalıdır; dekorasyon, CAPTCHA’lar ve testler gibi birkaç istisna vardır. Web’deki görseller için metin alternatifi neredeyse her zaman `alt` özniteliğidir."
+            },
+            {
+              "p": "WCAG 2.1 veya 2.2 AA Düzeyi’ne atıfta bulunan erişilebilirlik yasaları ve standartları (Avrupa Erişilebilirlik Yasası kapsamındaki EN 301 549 ve ABD Adalet Bakanlığı’nın ADA Title II kuralı gibi) 1.1.1’i de kapsar; çünkü AA Düzeyi, A Düzeyi’ndeki tüm ölçütleri içerir."
+            }
+          ]
+        },
+        {
+          "heading": "Her görsel türü için ne yazılmalı?",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/wcag-image-types.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Beş görsel türü ve WCAG 1.1.1’in her biri için istedikleri. Bilgilendirici: Ne gösterdiğini anlatın. Dekoratif: Boş alt. İşlevsel, örneğin bir arama düğmesi: Ne yaptığını söyleyin. Görseldeki metin, örneğin bir indirim afişi: Metni tekrarlayın. Karmaşık, örneğin bir grafik: Kısa alt metin ve verilerin sayfada yer alması.",
+                "caption": "WCAG 1.1.1’e göre her görsel türü için ne yazılmalı?"
+              }
+            },
+            {
+              "ul": [
+                "**Bilgilendirici görseller** (anlam katan fotoğraflar ve illüstrasyonlar): Görselin bağlam içinde ne anlattığını tanımlayın. `alt=\"Nehir kıyısı boyunca ağaç diken gönüllüler\"`",
+                "**Dekoratif görseller** (ayırıcılar, arka plan süslemeleri, içeriği hemen yanındaki metinde zaten bulunan görseller): Boş bir alt kullanın, `alt=\"\"`. Özniteliği hiçbir zaman atlamayın.",
+                "**İşlevsel görseller** (bağlantı ya da düğme olan görseller): Resmi değil, eylemi veya hedefi tanımlayın. Büyüteç simgeli bir düğmeye `alt=\"Ara\"` yazılır; ana sayfaya bağlanan bir logoya `alt=\"AltVision ana sayfa\"` yazılır.",
+                "**Metin görüntüleri**: Alt metin aynı kelimeleri içerir. Mümkün olduğunda gerçek metni tercih edin; 1.4.5 Metin Görüntüleri (AA) ölçütü de bunu ister.",
+                "**Karmaşık görseller** (grafikler, diyagramlar, haritalar): Görselin ne olduğunu ve ana mesajını söyleyen kısa bir alt metin yazın; verilerin tamamını ya da ayrıntılı açıklamayı yakındaki bir metne veya tabloya koyun."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Sık yapılan hatalar",
+          "blocks": [
+            {
+              "ul": [
+                "**Eksik alt özniteliği.** Ekran okuyucular bu durumda çoğu zaman dosya adını okur; örneğin “IMG alt çizgi 4021 nokta JPEG”.",
+                "**Amaca uymayan alt metin,** örneğin bağlantı verdiği şirketin adını söylemek yerine logonun renklerini tanımlamak.",
+                "**Alt metin olarak dosya adları veya anahtar kelimeler**, örneğin `alt=\"hero-banner-final-v2\"` ya da bir SEO terimleri listesi.",
+                "**Gereksiz ifadeler**, örneğin “… görseli” veya “… resmi”. Ekran okuyucular bunun bir görsel olduğunu zaten duyurur.",
+                "**Görsel alt yazısını tekrarlamak:** Alt yazıyı alt metinde kelimesi kelimesine yinelerseniz ekran okuyucu kullanıcıları aynı şeyi iki kez duyar."
+              ]
+            },
+            {
+              "p": "WCAG bir üst uzunluk sınırı belirlemez. Alt metni öz tutun (genellikle bir cümle) ve daha uzun açıklamaları sayfanın içine taşıyın."
+            }
+          ]
+        },
+        {
+          "heading": "Bir sayfa 1.1.1’e göre nasıl denetlenir?",
+          "blocks": [
+            {
+              "p": "Otomatik denetleyiciler alt özniteliği olmayan görselleri bulabilir, ancak alt metnin görselle aynı amaca hizmet edip etmediğine yalnızca bir insan karar verebilir. Pratik bir iş akışı, eksik olanları otomatik olarak bulmak ve ardından her görseli kendi bağlamında gözden geçirmektir. [Bir web sitesinde eksik alt metin nasıl bulunur](/en/guides/find-missing-alt-text/) rehberi her iki adımı da anlatıyor."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "WCAG alt metni zorunlu kılıyor mu?",
+          "a": "Evet. 1.1.1 Metin Dışı İçerik (A Düzeyi) başarı ölçütü, bilgi aktaran her görsel için bir metin alternatifi, dekoratif görseller için ise boş bir alt (alt=\"\") gerektirir."
+        },
+        {
+          "q": "Dekoratif görsellerin alt metni olmalı mı?",
+          "a": "Ekran okuyucuların onları atlaması için boş bir alt özniteliğine (alt=\"\") sahip olmalıdırlar. Özniteliği tamamen kaldırmak bir hatadır, çünkü bu durumda birçok ekran okuyucu dosya adını okur."
+        },
+        {
+          "q": "WCAG’ye göre alt metin ne kadar uzun olmalı?",
+          "a": "WCAG bir karakter sınırı koymaz. Görselle aynı amaca hizmet eden en kısa metni yazın (genellikle bir cümle) ve karmaşık görsellerin uzun açıklamalarını sayfanın kendisine koyun."
+        },
+        {
+          "q": "WCAG 2.2 alt metin kurallarını değiştirdi mi?",
+          "a": "Hayır. 1.1.1 başarı ölçütü WCAG 2.0, 2.1 ve 2.2 arasında değişmedi."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "how-to-write-good-alt-text",
+      "title": "İyi alt metin nasıl yazılır? Örneklerle",
+      "description": "Ekran okuyucu kullanıcılarına ve görsel aramaya yardımcı olan alt metin yazmanın pratik kuralları: önemli olanla başlayın, bağlamı kullanın, “… görseli” demeyin. Öncesi ve sonrası örnekleriyle.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "İyi bir alt metin, görselin içindeki her şeyi değil, görselin o sayfada ne anlama geldiğini söyler. Önemli ayrıntıyla başlayın, yaklaşık bir cümleyle sınırlı tutun, neyin önemli olduğuna çevredeki içeriğe bakarak karar verin ve “… görseli” gibi ifadeleri kullanmayın. Aynı fotoğraf, farklı sayfalarda farklı alt metin gerektirebilir.",
+      "sections": [
+        {
+          "heading": "Görsellerin çoğu için yeterli altı kural",
+          "blocks": [
+            {
+              "ol": [
+                "**Pikselleri değil, amacı anlatın.** Kendinize sorun: Görsel ortadan kalksaydı okuyucu neyi kaçırırdı?",
+                "**Bağlamı kullanın.** Kırmızı bir kanepenin fotoğrafı, bir mobilya ürün sayfasında başka, iç mekân aydınlatması üzerine bir makalede başka bir alt metin gerektirir.",
+                "**Önemli olanla başlayın.** Ekran okuyucu kullanıcıları metne göz gezdiremez; bu yüzden ana konuyu en başa koyun.",
+                "**Kısa tutun.** Genellikle bir cümle yeterlidir. Uzun açıklamaları sayfanın içine yazın.",
+                "**“… görseli” ve “… fotoğrafı” demeyin.** “Ekran görüntüsü”, “İllüstrasyon” ya da “Grafik” ifadelerini yalnızca biçimin kendisi önemliyse kullanın.",
+                "**Görseldeki metni yazın.** Görselde insanların ihtiyaç duyduğu kelimeler varsa bunları alt metne ekleyin."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/same-image-different-alt.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Kırmızı bir kanepenin tek fotoğrafı ve iki farklı alt metni. Bir mobilya ürün sayfasında: “Yuvarlak kolçaklı, kırmızı kadife üçlü kanepe”. Aydınlatma üzerine bir makalede: “Yüksek bir pencereden giren ikindi güneşi kanepenin üzerine düşüyor”.",
+                "caption": "Alt metnin ne söylemesi gerektiğine görselin bulunduğu sayfa karar verir."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Öncesi ve sonrası",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Bir yağmurluğun ürün sayfası",
+                  "bad": "IMG_4021.jpg",
+                  "good": "Kapüşonu takılı lacivert yağmurluk, su geçirmez fermuarı göstermek için yandan görünüm"
+                },
+                {
+                  "context": "Bir şehir maratonu hakkında haber",
+                  "bad": "Koşan insanların görseli",
+                  "good": "Stockholm Maratonu sırasında Västerbron köprüsünden geçen koşucular"
+                },
+                {
+                  "context": "Üst bilgideki, ana sayfaya bağlanan logo",
+                  "bad": "Mavi daire logo",
+                  "good": "AltVision ana sayfa"
+                },
+                {
+                  "context": "Üç aylık bir rapordaki çubuk grafik",
+                  "bad": "Grafik",
+                  "good": "Çubuk grafik: Üçüncü çeyrekte kayıtlar her ay arttı, temmuzda 1.200’den eylülde 2.050’ye çıktı"
+                },
+                {
+                  "context": "Bölümler arasındaki dekoratif dalga ayırıcı",
+                  "bad": "Mavi dalga grafiği",
+                  "good": "(boş) alt=\"\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Alt metin ve SEO",
+          "blocks": [
+            {
+              "p": "Arama motorları görselleri anlamak için alt metni kullanır; bu yüzden doğru bir alt metin görsel aramada da işe yarar. Görseli doğal bir dille tanımlayın ve gerçekten uyuyorsa ilgili bir terimi ekleyin. Anahtar kelime listeleri ekran okuyucu kullanıcılarına zarar verir ve sıralamaya da katkı sağlamaz."
+            },
+            {
+              "p": "AltVision, oluşturmadan önce kendi SEO anahtar kelimelerinizi eklemenize olanak tanır ve bunları açıklamaya yalnızca doğal okundukları yerlerde yerleştirir."
+            }
+          ]
+        },
+        {
+          "heading": "Çok sayıda görsel için alt metin yazmak",
+          "blocks": [
+            {
+              "p": "Gerçek bir sitede işin zor kısmı hacimdir. AltVision her görseli çevresindeki başlıklar, paragraflar ve görsel alt yazılarıyla birlikte okur; yani bu kuralların kullanmanızı istediği bağlamın aynısını kullanır ve 31 dilden herhangi birinde ilk taslağı yazar. Önerileri gözden geçirin: Amaç, saniyeler içinde iyi bir ilk taslak elde etmek; neyin yayına gireceğine ise bir insan karar verir."
+            },
+            {
+              "p": "[WordPress’te alt metin nasıl eklenir](/en/guides/how-to-add-alt-text-in-wordpress/) rehberine bakın ya da oluşturucuyu [AltVision ana sayfasında](/en/) deneyin."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bir alt metni iyi yapan nedir?",
+          "a": "Görselin o sayfada ne anlama geldiğini aktarması, en önemli ayrıntıyla başlaması, yaklaşık bir cümle uzunluğunda olması ve “… görseli” diye başlamaması."
+        },
+        {
+          "q": "Alt metin SEO için anahtar kelime içermeli mi?",
+          "a": "Yalnızca bir anahtar kelime görseli doğal biçimde tanımlıyorsa. Alt metin her şeyden önce insanlar içindir; anahtar kelime doldurmak onu ekran okuyucu kullanıcıları için kötüleştirir ve aramaya da yardımcı olmaz."
+        },
+        {
+          "q": "Alt metni yapay zekâ yazabilir mi?",
+          "a": "Evet. AltVision gibi araçlar, bağlama uygun bir alt metin taslağı hazırlamak için görseli ve çevresindeki metni analiz eder. Yine de özellikle amacı açık olmayan görsellerde metni bir insanın gözden geçirmesi gerekir."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "find-missing-alt-text",
+      "title": "Bir web sitesinde eksik alt metin nasıl bulunur?",
+      "description": "Ücretsiz bir tarayıcı eklentisiyle ya da tek satırlık bir konsol komutuyla herhangi bir web sayfasında alt metni olmayan görselleri bulun, ardından yerlerine gelecek metinleri oluşturup gözden geçirin.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Alt metni eksik görselleri bulmak için tarayıcı konsolunda hızlı bir kontrol çalıştırın ya da Chrome veya Firefox için ücretsiz AltVision eklentisini yükleyin. Eklenti sayfadaki her görseli alt metniyle birlikte işaretler ve alt metni olmayanları belirgin hâle getirir. İşaretlenen bir görsele tıkladığınızda önerilen bir açıklama oluşturulur.",
+      "sections": [
+        {
+          "heading": "Tarayıcı konsolunda hızlı kontrol",
+          "blocks": [
+            {
+              "p": "Sayfayı açın, geliştirici araçlarını açmak için F12’ye (Mac’te Cmd+Option+I) basın ve Console sekmesinde şunu çalıştırın:"
+            },
+            {
+              "code": "document.querySelectorAll('img:not([alt])')"
+            },
+            {
+              "p": "Bu komut alt özniteliği olmayan her `<img>` öğesini listeler. `alt=\"\"` olan görseller listelenmez, çünkü boş alt dekoratif görseller için doğrudur; bunları gözle kontrol edin."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/find-missing-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Üç görselli bir blog sayfası. İkisi kontrolden geçiyor: Birinin açıklayıcı alt metni var, diğeri dekoratif olduğu için boş alt’a sahip. Ortadaki görselin alt özniteliği yok ve “Missing alt” (eksik alt) olarak işaretlenmiş. Altta tarayıcı konsolu kontrolü çalıştırıyor ve alt’ı olmayan 1 görsel buluyor.",
+                "caption": "Konsol kontrolü, alt özniteliği olmayan görselleri listeler; boş alt’a sahip dekoratif görselleri ise listelemez."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "AltVision eklentisiyle herhangi bir sayfayı kontrol edin",
+          "blocks": [
+            {
+              "ol": [
+                "AltVision’ı [Chrome Web Mağazası](https://chromewebstore.google.com/detail/altvision-ai-alt-text-acc/iogpbgncdhijknmmhkllijfaioecfcoa) veya [Firefox Eklentileri](https://addons.mozilla.org/firefox/addon/alt-vision/) üzerinden yükleyin.",
+                "Kontrol etmek istediğiniz sayfayı açın ve araç çubuğundaki AltVision düğmesine tıklayın.",
+                "**Enable alt text tooltips** (alt metin ipuçlarını etkinleştir) seçeneğini açın. Her görsel kendi alt metnini gösterir; alt metni olmayan görsellerde **No alt text – click to generate** (alt metin yok, oluşturmak için tıklayın) yazar.",
+                "Görselden ve yanındaki metinden bir öneri oluşturmak için işaretlenmiş bir görsele tıklayın, ardından öneriyi içerik yönetim sisteminize kopyalayın. Oluşturma işlemi için premium lisans, kredi ya da kendi OpenAI veya Claude API anahtarınız gerekir; kontrollerin kendisi ücretsizdir."
+              ]
+            },
+            {
+              "p": "Eklenti yalnızca kendi tarayıcınızda gördüklerinizi değiştirir; sitenin kendisine dokunulmaz. Bir görsel için alt metin oluşturmaya tıklayana kadar hiçbir yere hiçbir şey gönderilmez."
+            },
+            {
+              "p": "**Batch Alt Text Manager** (toplu alt metin yöneticisi) sayfadaki görselleri listeler; böylece onları seçebilir, alt metinlerini birlikte oluşturabilir ve sonuçları yan yana gözden geçirebilirsiniz. Ücretsiz sürüm ilk beş görseli gösterir; premium sürüm hepsini gösterir."
+            }
+          ]
+        },
+        {
+          "heading": "Hazır oradayken gerisini de kontrol edin",
+          "blocks": [
+            {
+              "p": "Eksik alt metin nadiren tek başına gelir. Aynı eklenti, diğer yaygın kontroller için de araçlar içerir:"
+            },
+            {
+              "ul": [
+                "Ekran okuyucuların düğmeler ve bağlantılar için duyurduğu etiketleri görmek için **Show ARIA attributes**.",
+                "Başlık yapısının mantıklı olup olmadığını kontrol etmek için **Highlight Headers**.",
+                "Sayfadaki klavye gezinmesini takip etmek için **Focus Finder** ve **Tab order**.",
+                "Sayfayı protanopi, döteranopi, tritanopi, akromatopsi, bulanık görme veya az görme ile önizlemek için **Vision Simulator**.",
+                "Normal ve büyük metin için WCAG AA ve AAA’ya göre derecelendirme yapan, damlalıklı **Contrast Ratio Checker**."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Sorunu kaynağında çözmek",
+          "blocks": [
+            {
+              "p": "Site WordPress üzerinde çalışıyorsa alt metni sayfa sayfa değil, saklandığı yerde düzeltin; [WordPress’te alt metin nasıl eklenir](/en/guides/how-to-add-alt-text-in-wordpress/) rehberine bakın. Her görselin ne söylemesi gerektiği için [iyi alt metin nasıl yazılır](/en/guides/how-to-write-good-alt-text/) rehberine bakın."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Alt metni olmayan görselleri nasıl bulurum?",
+          "a": "Tarayıcı konsolunda document.querySelectorAll('img:not([alt])') komutunu çalıştırın ya da AltVision eklentisini yükleyip alt metin ipuçlarını açın; ipuçları alt metni olmayan her görseli işaretler."
+        },
+        {
+          "q": "Boş bir alt özniteliği, eksik alt metinle aynı şey mi?",
+          "a": "Hayır. alt=\"\" bir görseli bilerek dekoratif olarak işaretler; böylece ekran okuyucular onu atlar. Eksik bir alt özniteliği ise bir hatadır ve ekran okuyucular bunun yerine dosya adını okuyabilir."
+        },
+        {
+          "q": "AltVision eklentisi ücretsiz mi?",
+          "a": "Evet, kontrol araçları (alt metin ipuçları, ARIA öznitelikleri, başlıklar, odak ve sekme sırası, görme simülatörü ve kontrast denetleyicisi) ücretsizdir. Alt metin oluşturmak için premium lisans, önceden ödenmiş krediler ya da kendi OpenAI veya Claude API anahtarınız kullanılır."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "decorative-images-empty-alt-text",
+      "title": "Dekoratif görseller: Boş alt metin ne zaman kullanılır?",
+      "description": "Bir görselde açıklama yerine ne zaman alt=\"\" kullanılmalı, dekoratif görseller bilgilendirici görsellerden nasıl ayırt edilir ve HTML’de ve WordPress’te nasıl işaretlenir?",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Bir görsel, kaldırıldığında hiçbir bilgi kaybolmuyorsa dekoratiftir. Ekran okuyucuların onu atlaması için boş bir alt özniteliği (`alt=\"\"`) verin. Özniteliği asla tamamen kaldırmayın: Hiç alt yoksa birçok ekran okuyucu onun yerine dosya adını okur.",
+      "sections": [
+        {
+          "heading": "Dekoratif mi, bilgilendirici mi?",
+          "blocks": [
+            {
+              "p": "Tek bir soru sorun: **Bu görsel olmasaydı okuyucu bir şey kaçırır mıydı?** Kaçırmazsa görsel dekoratiftir. Bilgi ekliyorsa, metne zemin hazırlıyorsa ya da tıklandığında bir şey yapıyorsa bir açıklamaya ihtiyacı vardır."
+            },
+            {
+              "ul": [
+                "**Dekoratif:** Arka plan dokuları, ayırıcılar ve süslemeler, yalnızca atmosfer katan stok fotoğraflar, aynı şeyi zaten söyleyen bir metin etiketinin yanındaki simgeler.",
+                "**Bilgilendirici:** Ürün fotoğrafları, grafikler, bir adımı gösteren ekran görüntüleri, makalenin konusunu oluşturan fotoğraflar, insanların ihtiyaç duyduğu metni içeren her görsel.",
+                "**İşlevsel:** Bir bağlantının ya da düğmenin tek içeriği olan görsel. Alt metni, bağlantının nereye gittiğini veya düğmenin ne yaptığını anlatır. Bağlantıda veya düğmede aynı şeyi söyleyen görünür bir metin de varsa görsel bir şey katmaz ve `alt=\"\"` kullanılabilir."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/decorative-decision-tree.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Karar ağacı. Görsel, bir bağlantının ya da düğmenin tek içeriği mi? Evetse nereye gittiğini veya ne yaptığını anlatın. Hayırsa: Görsel olmasaydı okuyucu bir şey kaçırır mıydı? Evetse ne gösterdiğini anlatın. Hayırsa dekoratiftir: alt=\"\" kullanın.",
+                "caption": "Bir görselin açıklamaya mı yoksa boş bir alt’a mı ihtiyacı olduğuna iki soru karar verir."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Boş alt ile eksik alt arasındaki fark",
+          "blocks": [
+            {
+              "p": "Bu ikisi birbirine benzer görünür ama çok farklı davranır:"
+            },
+            {
+              "code": "<!-- Dekoratif: ekran okuyucular atlar -->\n<img src=\"wave.svg\" alt=\"\">\n\n<!-- Eksik: birçok ekran okuyucu \"wave nokta s v g\" okur -->\n<img src=\"wave.svg\">"
+            },
+            {
+              "p": "Boş alt bilinçli bir karardır. Eksik alt ise otomatik denetleyicilerin WCAG 1.1.1 başarı ölçütü kapsamında işaretlediği bir hatadır."
+            },
+            {
+              "p": "Salt CSS arka planları yardımcı teknolojiler tarafından zaten yok sayılır, dolayısıyla hiç alt gerektirmez. Dekorasyon amacıyla kullanılan satır içi SVG’lere `aria-hidden=\"true\"` ekleyin."
+            }
+          ]
+        },
+        {
+          "heading": "Zor durumlar",
+          "blocks": [
+            {
+              "ul": [
+                "**Metin etiketli simge** (“Bizi arayın” yazısının yanındaki telefon simgesi): Dekoratiftir, `alt=\"\"`. Simgeyi tanımlamak, ekran okuyucuların aynı şeyi iki kez söylemesine yol açar.",
+                "**Yalnızca simgeden oluşan düğme** (aramayı başlatan bir büyüteç): İşlevseldir. “Büyüteç” değil, `alt=\"Ara\"` kullanın.",
+                "**Blog yazısındaki kapak fotoğrafı:** Çoğu zaman dekoratiftir. Makalenin ele aldığı bir şeyi gösteriyorsa onu anlatın.",
+                "**Görseli zaten açıklayan bir alt yazıya sahip görsel:** Alt yazı görselin gösterdiği her şeyi söylüyorsa `alt=\"\"`, aynı şeyin iki kez okunmasını önler. Görsel alt yazının söylediğinden fazlasını gösteriyorsa alt metne alt yazının dışarıda bıraktıklarını yazın."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "WordPress’te görselleri dekoratif olarak işaretlemek",
+          "blocks": [
+            {
+              "p": "WordPress’te ortam kütüphanesindeki ya da görsel bloğundaki **Alternatif metin** alanını boş bırakmak `alt=\"\"` çıktısı verir; bu da dekoratif görseller için doğrudur. Risk şu: Boş bir alan, birisi görselin dekoratif olduğuna karar verdiğinde de, sadece doldurmayı unuttuğunda da aynı görünür."
+            },
+            {
+              "p": "[AltVision WordPress eklentisi](/en/guides/how-to-add-alt-text-in-wordpress/) alt metni olmayan tüm görselleri listeler. Böylece hepsini bir kez gözden geçirebilir, bilgilendirici olanları tanımlayabilir ve dekoratif olanları bilerek boş bırakabilirsiniz."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Dekoratif bir görselin alt metni ne olmalı?",
+          "a": "Boş bir alt özniteliği: alt=\"\". Bu, ekran okuyuculara görseli atlamalarını söyler. Özniteliği kaldırmayın ve içine “dekoratif” ya da “boşluk” gibi şeyler yazmayın."
+        },
+        {
+          "q": "Boş alt metin SEO’ya zarar verir mi?",
+          "a": "Hayır. Dekoratif görseller anlam taşımaz; dolayısıyla onları tanımlamanın arama motorlarına bir faydası yoktur. Açıklama çabanızı önemli görsellere harcayın."
+        },
+        {
+          "q": "Bağlantı içindeki bir görsel hiç dekoratif olabilir mi?",
+          "a": "Yalnızca bağlantıda nereye gittiğini söyleyen bir metin de varsa. Görsel bağlantının tek içeriğiyse alt metni bağlantının hedefini anlatmalıdır."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-for-seo",
+      "title": "SEO için alt metin: Görsel aramada gerçekten işe yarayanlar",
+      "description": "Arama motorları alt metni nasıl kullanır, anahtar kelimeler doldurmadan nasıl eklenir ve insanlar için yazılmış alt metin neden görsel aramada da üst sıralara çıkar?",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Google, bir görselin ne gösterdiğini anlamak için alt metni görselin çevresindeki sayfayla birlikte kullanır. Doğru ve belirli bir alt metin, görsellerin görsel aramada üst sıralarda yer almasına yardımcı olur ve sayfaya da katkı sağlayabilir. Anahtar kelime listeleri ise işe yaramaz ve sayfayı ekran okuyucu kullanıcıları için kötüleştirir.",
+      "sections": [
+        {
+          "heading": "Arama motorları alt metni nasıl kullanır?",
+          "blocks": [
+            {
+              "p": "Google’ın görsel yönergelerine göre Google, bir görseli anlamak için bilgisayarlı görü ve sayfa içeriğinin yanı sıra alt metni de kullanır. Alt metin, tek bir görsele bağlı en güçlü metin sinyallerinden biridir. Bu, en çok insanların aradığı şeyin görselin kendisi olduğu durumlarda önem taşır: ürünler, tarifler, yerler, diyagramlar."
+            },
+            {
+              "p": "Alt metin, sayfanın bütünü için bir sıralama kısayolu değildir. Sayfayı daha anlaşılır kıldığında işe yarar ve en iyi sonucu, metni zaten aynı konuyu ele alan bir sayfada verir."
+            }
+          ]
+        },
+        {
+          "heading": "Doldurmadan anahtar kelime kullanmak",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/seo-keywords-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Bir çikolatalı kek fotoğrafı için iki alt metin. Yanlış olarak işaretlenen: Bir anahtar kelime listesi, “vegan kek, çikolatalı kek, en iyi vegan çikolatalı kek tarifi, kolay kek”. Doğru olarak işaretlenen: “Bitter ganajlı ve taze ahududulu bir dilim vegan çikolatalı kek”; “vegan çikolatalı kek” ifadesi vurgulanmış.",
+                "caption": "Anahtar kelime doğal duruyor, çünkü fotoğrafta olanı tanımlıyor."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Vegan çikolatalı kek tarifi sayfası",
+                  "bad": "vegan kek, çikolatalı kek, en iyi vegan çikolatalı kek tarifi, kolay kek",
+                  "good": "Bitter ganajlı ve taze ahududulu bir dilim vegan çikolatalı kek"
+                },
+                {
+                  "context": "Arazi koşu ayakkabısı ürün sayfası",
+                  "bad": "ayakkabı",
+                  "good": "Derin kauçuk tırtıklı turuncu arazi koşu ayakkabısı, yandan görünüm"
+                },
+                {
+                  "context": "Stockholm’ün eski şehri hakkında blog yazısı",
+                  "bad": "Stockholm seyahat Stockholm oteller Gamla Stan",
+                  "good": "Stockholm’ün Gamla Stan semtinde, iki yanı hardal sarısı binalarla çevrili dar, Arnavut kaldırımlı bir sokak"
+                }
+              ]
+            },
+            {
+              "p": "Daha iyi sürümler, bir arama yapan kişinin yazacağı kelimeleri (“vegan çikolatalı kek”, “arazi koşu ayakkabısı”, “Gamla Stan”) kullanıyor, çünkü bu kelimeler görseli gerçekten tanımlıyor. Ölçüt de bu: **Bir anahtar kelime, yalnızca görsel için doğruysa alt metinde yer almalıdır.**"
+            }
+          ]
+        },
+        {
+          "heading": "Görsel SEO’sunun geri kalanı",
+          "blocks": [
+            {
+              "ul": [
+                "**Açıklayıcı dosya adları:** `IMG_4021.webp` değil, `orange-trail-running-shoe.webp`.",
+                "**Görselleri ilgili metnin yakınına yerleştirin:** Bir görselin yanındaki başlıklar ve alt yazılar da onu anlamak için kullanılır.",
+                "İçerik görselleri için **gerçek `<img>` öğeleri kullanın**. CSS arka plan görselleri, görsel olarak dizine eklenmez.",
+                "**Modern biçimleri makul boyutlarda sunun** (WebP veya AVIF) ve sayfa yüklenirken kaymaması için genişlik ile yüksekliği belirtin.",
+                "**Önemli görselleri site haritanızda listeleyin** ya da taranabilir sayfalardan erişilebilir olduklarından emin olun."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "AltVision ile anahtar kelime eklemek",
+          "blocks": [
+            {
+              "p": "AltVision, alt metni oluşturmadan önce kendi SEO anahtar kelimelerinizi eklemenize olanak tanır. Bunları açıklamaya yalnızca görsele uydukları yerlerde yerleştirir; böylece ekran okuyucu kullanıcıları için doğal okunan, ama yine de önemsediğiniz terimleri kullanan bir alt metin elde edersiniz. İzlediği kurallar için [iyi alt metin nasıl yazılır](/en/guides/how-to-write-good-alt-text/) rehberine bakın."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Alt metin SEO’ya yardımcı olur mu?",
+          "a": "Evet, özellikle görsel aramada. Google görselleri anlamak için alt metni çevredeki sayfa içeriğiyle birlikte kullanır. En çok, insanların aradığı şeyin görsel olduğu sayfalarda (örneğin ürünler ve tarifler) işe yarar."
+        },
+        {
+          "q": "SEO için alt metin ne kadar uzun olmalı?",
+          "a": "Görseli doğru tanımlamaya yetecek kadar; bu da genellikle yaklaşık 125 karakter veya daha kısa bir cümle demektir. Daha uzun metin ödüllendirilmez ve dinlemesi yorucudur."
+        },
+        {
+          "q": "Alt metinde anahtar kelime doldurmak cezalandırılır mı?",
+          "a": "Google’ın spam politikaları anahtar kelime doldurmayı sayar, görsel yönergeleri de alt özniteliklerini anahtar kelimelerle doldurmaya karşı uyarır. En iyi ihtimalle yok sayılır; en kötü ihtimalle sayfanın nasıl değerlendirildiğine zarar verir. Ekran okuyucu kullanıcılarına ise her zaman zarar verir."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-product-images",
+      "title": "Online mağazalarda ürün görselleri için alt metin",
+      "description": "E-ticaret ve WooCommerce ürün fotoğrafları için alt metin nasıl yazılır: neler eklenmeli, galeriler ve varyantlar nasıl ele alınmalı, koca bir katalog nasıl kapsanmalı?",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Ürün görselinin alt metni, fotoğrafı göremeyen bir alışverişçiye fotoğraftan ne öğreneceğini söylemelidir: Ürünün ne olduğunu ve fotoğrafın gösterdiği ayrıntıları; örneğin renk, malzeme, çekim açısı ya da ürünün kullanım hâli. Galerideki her fotoğraf, o kareyi diğerlerinden farklı kılan şeyi söylemelidir.",
+      "sections": [
+        {
+          "heading": "Neler eklenmeli?",
+          "blocks": [
+            {
+              "ol": [
+                "**Ürün türü ve adı,** kısaca: Stok koduyla birlikte tam katalog başlığı değil, “Keten gömlek”.",
+                "**Bu fotoğrafın, diğerlerinin göstermediği neyi gösterdiği:** arkadan görünüm, dikişlerin yakın çekimi, bir model üzerinde, boyut fikri versin diye bir dizüstü bilgisayarın yanında.",
+                "**Alıcının önemsediği görünür özellikler:** renk, desen, malzeme, yüzey işlemi.",
+                "**Ürünün üzerindeki önemli metinler**, örneğin baskılı bir slogan ya da bir etiket."
+              ]
+            },
+            {
+              "p": "Fiyatı, “hemen satın al” ifadesini ve fotoğrafta olmayan her şeyi dışarıda bırakın. Bunların yeri sayfa metnidir."
+            }
+          ]
+        },
+        {
+          "heading": "Galeriler ve varyantlar",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/product-gallery-alt-text.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Meşe bir yemek masasının dört galeri fotoğrafı, her birinin kendi alt metniyle: önden görünüm, “Masif meşe yemek masası, önden görünüm, altı kişilik”; yakın çekim, “Doğal damarları görünen yağlı meşe tabla”; boyut, “Boyut fikri vermek için üzerinde dizüstü bilgisayar olan masa”; kullanımda, “Dört kişinin oturduğu, akşam yemeği için kurulmuş masa”.",
+                "caption": "Her galeri fotoğrafı, o karenin kattığı şeyi anlatır."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Galeri fotoğrafı 1/4, önden görünüm",
+                  "bad": "Meşe yemek masası",
+                  "good": "Sivrilen ayaklı masif meşe yemek masası, önden görünüm, altı kişilik"
+                },
+                {
+                  "context": "Galeri fotoğrafı 2/4, yakın çekim",
+                  "bad": "Meşe yemek masası",
+                  "good": "Yağlı meşe masa tablasının doğal damarlarını gösteren yakın çekim"
+                },
+                {
+                  "context": "Renk varyantı örneği",
+                  "bad": "Renk örneği",
+                  "good": "Adaçayı yeşili"
+                },
+                {
+                  "context": "Yaşam tarzı fotoğrafı",
+                  "bad": "Mutlu aile",
+                  "good": "Aydınlık bir mutfakta akşam yemeği için kurulmuş, etrafında dört kişinin oturduğu meşe yemek masası"
+                }
+              ]
+            },
+            {
+              "p": "Galerideki her görselde aynı alt metnin bulunması, ürün sayfalarındaki en yaygın sorunlardan biridir. Ekran okuyucu kullanıcısı aynı cümleyi dört kez duyar ve yeni hiçbir şey öğrenmez."
+            }
+          ]
+        },
+        {
+          "heading": "Koca bir kataloğu kapsamak",
+          "blocks": [
+            {
+              "p": "Mağazalarda çoğu zaman binlerce görsel bulunur ve bunların birçoğu tedarikçiler tarafından hiç alt metin olmadan yüklenmiştir. Şu sırayla çalışın:"
+            },
+            {
+              "ol": [
+                "En çok satan ürünlerinizin ana ürün görselleri.",
+                "Kalan ana ürün görselleri.",
+                "Galeri görselleri; ürün açıklamasında geçmeyen ayrıntıları gösteren açılardan başlayarak.",
+                "Kategori afişleri ve pazarlama görselleri."
+              ]
+            },
+            {
+              "p": "WooCommerce’te ürün fotoğrafları, WordPress ortam kütüphanesindeki sıradan görsellerdir. Bu yüzden [AltVision WordPress eklentisi](/en/guides/how-to-add-alt-text-in-wordpress/) alt metni eksik olanları bulup onlar için açıklama taslakları hazırlayabilir. Eklenti her görselin çevresindeki bağlamı okur; böylece bir ürün fotoğrafı, ürüne uyan bir alt metin alır. Premium sürüm, büyük kütüphaneler için toplu işleme ekler. Taslakları yayınlamadan önce gözden geçirin."
+            }
+          ]
+        },
+        {
+          "heading": "Bir mağaza için neden önemli?",
+          "blocks": [
+            {
+              "p": "Erişilebilir ürün sayfaları, [Avrupa Erişilebilirlik Yasası](/en/guides/european-accessibility-act-images/) kapsamında AB’deki birçok online mağaza için artık yasal bir zorunluluktur. Açıklayıcı ürün alt metinleri, bu fotoğrafların alışverişçilerin aramaya sıklıkla başladığı görsel aramada çıkmasına da yardımcı olur."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ürün alt metni marka ve modeli içermeli mi?",
+          "a": "Fotoğrafta ne olduğunu tanımlamaya yardımcı oluyorlarsa ekleyin, ama kısa tutun. Ürünün tam başlığı zaten sayfada yer alıyor; alt metnin hepsini tekrarlaması gerekmez."
+        },
+        {
+          "q": "Küçük resimlerin alt metne ihtiyacı var mı?",
+          "a": "Küçük resim, daha büyük bir görseli açan bir bağlantı ya da düğmeyse alt metni hangi fotoğrafı açtığını söylemelidir; örneğin “Arkadan görünüm”. Aynı görsel alt metniyle birlikte hemen yanında da yer alıyorsa küçük resim yalnızca farkı anlatabilir."
+        },
+        {
+          "q": "Her görsel için ürün başlığını alt metin olarak kullanabilir miyim?",
+          "a": "Hiç yoktan iyidir, ama bu durumda galerideki her görsel aynı duyulur. Her fotoğrafın farklı olarak neyi gösterdiğini ekleyin."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-charts-and-graphs",
+      "title": "Grafikler, çizelgeler ve infografikler için alt metin",
+      "description": "Grafikler, çizelgeler, diyagramlar ve infografikler ekran okuyucu kullanıcıları için nasıl tanımlanır: ana mesaj için kısa bir alt metin, artı daha uzun bir açıklama ya da veri tablosu.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Bir grafiğin alt metni her sayıyı tek tek okumamalı, ana mesajı vermelidir. Grafiğin türünü, neyi ölçtüğünü ve ne gösterdiğini söyleyin. Ardından verilerin tamamını herkesin ulaşabileceği bir yere, örneğin grafiğin yanındaki bir tabloya veya paragrafa koyun.",
+      "sections": [
+        {
+          "heading": "İki katman: kısa alt metin ve uzun açıklama",
+          "blocks": [
+            {
+              "p": "Karmaşık görsellerin iki şeye ihtiyacı vardır:"
+            },
+            {
+              "ol": [
+                "Ana mesajı bir iki cümleyle veren **kısa bir alt metin**.",
+                "Sayfanın kendisinde veri tablosu, liste ya da paragraf olarak **tüm ayrıntılar**. Bu, kesin sayıları görmek isteyen gören okuyuculara da yardımcı olur."
+              ]
+            },
+            {
+              "p": "İkisi birbirinden uzaktaysa aralarında bağlantı kurun. `aria-describedby` görseli uzun açıklamaya bağlayabilir, ancak sayfadaki görünür metin herkes için işe yarar; bu yüzden onu tercih edin."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/chart-alt-text-layers.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Üçüncü çeyrekteki kayıtları gösteren bir çubuk grafik ve yanında iki metin katmanı. Kısa alt metin: “Çubuk grafik: Üçüncü çeyrekte kayıtlar her ay arttı, temmuzda 1.200’den eylülde 2.050’ye çıktı”. Sayfadaki veriler, tablo olarak: Temmuz 1.200, Ağustos 1.600, Eylül 2.050.",
+                "caption": "Kısa alt metin ana mesajı verir; sayfadaki tablo ise sayıları."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Grafik türlerine göre örnekler",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Yıllık rapordaki çizgi grafik",
+                  "bad": "Gelirin çizgi grafiği",
+                  "good": "Çizgi grafik: Gelir 2021’den 2025’e her yıl arttı, 1,2 milyon €’dan 3,4 milyon €’ya çıktı; en büyük sıçrama 2024’te oldu"
+                },
+                {
+                  "context": "Anket yanıtlarının pasta grafiği",
+                  "bad": "Sonuçları gösteren pasta grafik",
+                  "good": "Pasta grafik: Katılımcıların %62’si her gün, %23’ü her hafta ekran okuyucu kullanıyor, %15’i ise nadiren"
+                },
+                {
+                  "context": "Süreç diyagramı",
+                  "bad": "Diyagram",
+                  "good": "Yayın akışı diyagramı: taslak, inceleme, erişilebilirlik kontrolü, ardından yayın. Adımların tamamı aşağıda açıklanıyor."
+                },
+                {
+                  "context": "Çok sayıda istatistik içeren infografik",
+                  "bad": "Erişilebilirlik hakkında infografik",
+                  "good": "İnfografik: Web erişilebilirliğiyle ilgili temel bilgiler. Metin sürümü görselin hemen ardından geliyor."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Her grafik için kontrol listesi",
+          "blocks": [
+            {
+              "ul": [
+                "Tür anlamaya yardımcı oluyorsa grafiğin türünü söyleyin: çizgi, çubuk, pasta, harita.",
+                "Neyin ölçüldüğünü ve hangi dönemi kapsadığını belirtin.",
+                "Grafiğin desteklemek için orada bulunduğu sonucu ifade edin.",
+                "Metinde sözü edilen aykırı değerlerden veya dönüm noktalarından bahsedin.",
+                "Ne grafikte ne de açıklamada yalnızca renge güvenin. “Kırmızı çizgi” ifadesi, onu göremeyen biri için hiçbir şey ifade etmez."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Görsel olarak grafikler ve gerçek HTML",
+          "blocks": [
+            {
+              "p": "HTML ya da SVG ile oluşturulmuş, metni işaretlemenin içinde bulunan bir grafik ekran okuyucular tarafından doğrudan okunabilir. Bir grafiğin ekran görüntüsü ise okunamaz; bu yüzden tüm işi alt metni ve yanındaki açıklama üstlenmek zorundadır. Elektronik tablolardan ve sunumlardan dışa aktarılan grafikler neredeyse her zaman ekran görüntüsüdür."
+            },
+            {
+              "p": "AltVision bir görseli çevresindeki metinle birlikte okur; böylece makalenin vurguladığı noktayla örtüşen kısa bir grafik açıklaması taslağı hazırlayabilir. Taslakta yer alan sayıları kaynak verilerle karşılaştırarak kontrol edin. Genel kurallar için [iyi alt metin nasıl yazılır](/en/guides/how-to-write-good-alt-text/) rehberine bakın."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bir grafiğin alt metni ne kadar uzun olabilir?",
+          "a": "Alt metnin kendisini ana mesajı veren bir iki cümleyle sınırlı tutun. Ayrıntıları, göz gezdirilemeyen veya kopyalanamayan çok uzun bir alt özniteliğine değil, tablo ya da paragraf olarak sayfaya koyun."
+        },
+        {
+          "q": "Peki longdesc ne olacak?",
+          "a": "longdesc özniteliği HTML’de artık kullanılmıyor ve desteği zayıf. Bunun yerine sayfadaki görünür metni, bir metin sürümüne verilen bağlantıyı ya da aria-describedby’yi kullanın."
+        },
+        {
+          "q": "Grafikler WCAG 1.1.1 kapsamına giriyor mu?",
+          "a": "Evet. Grafik metin dışı içeriktir; dolayısıyla aynı amaca hizmet eden bir metin alternatifine ihtiyacı vardır. Grafikler için bu genellikle kısa bir özet artı veriler anlamına gelir."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-vs-caption-vs-title",
+      "title": "Alt metin, görsel alt yazısı ve title özniteliği arasındaki fark",
+      "description": "Alt metin, görsel alt yazıları ve title özniteliği arasındaki fark, her birini kimin gördüğü ve erişilebilirlik ile SEO için hangisinin kullanılması gerektiği.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Alt metin, görseli göremeyen kişiler için görselin yerini alır. Alt yazı, görsele herkes için bir şey katan görünür bir metindir. Title özniteliği ise çoğu kişinin hiç görmediği, fareyle üzerine gelince çıkan bir ipucudur. Anlamlı her görsel için alt metin kullanın, bağlamın herkese gerekli olduğu durumlarda alt yazı ekleyin ve title’a güvenmeyin.",
+      "sections": [
+        {
+          "heading": "Yan yana karşılaştırma",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/alt-caption-title.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Altında bir alt yazı ve üzerine gelince açılan bir ipucu bulunan fotoğraf. Etiketler her birini açıklıyor: alt, ekran okuyucular tarafından okunur ve görselin yerini alır; alt yazı herkese görünür; title ipucu yalnızca fareyle üzerine gelindiğinde çıkar, dokunmatik ekranlarda veya klavyeyle görünmez.",
+                "caption": "Alt metin, alt yazılar ve title öznitelikleri farklı kişilere ulaşır."
+              }
+            },
+            {
+              "ul": [
+                "**Alt metin (`alt`)**: Ekran okuyucular tarafından okunur, görsel yüklenemediğinde gösterilir, arama motorları tarafından kullanılır. Amacı: Görselin ne gösterdiği ya da ne işe yaradığı.",
+                "**Alt yazı (`<figcaption>`)**: Herkese görünür ve ekran okuyucular tarafından okunur. Amacı: Ek bağlam, emeği geçenler ya da görselle ilgili bir yorum.",
+                "**Title özniteliği (`title`)**: Fareyle üzerine gelince çıkan bir ipucu. Dokunmatik ekranlarda ve klavye kullanıcılarına gösterilmez, ekran okuyucular da tutarsız biçimde okur. Amacı: Nadiren doğru araçtır."
+              ]
+            },
+            {
+              "code": "<figure>\n  <img src=\"bridge.jpg\"\n       alt=\"Stockholm Maratonu’nda Västerbron köprüsünden geçen koşucular\">\n  <figcaption>Bu yıl yaklaşık 20.000 koşucu katıldı. Fotoğraf: A. Larsson</figcaption>\n</figure>"
+            }
+          ]
+        },
+        {
+          "heading": "Aynı metni iki kez tekrarlamayın",
+          "blocks": [
+            {
+              "p": "Alt metin ve alt yazı aynı şeyi söylediğinde ekran okuyucu kullanıcıları onu iki kez duyar. Her biri kendi işini yapsın: Alt metin resmi tanımlar, alt yazı ise resmin gösteremediklerini ekler; örneğin bir isim, tarih, kaynak ya da neden önemli olduğu."
+            },
+            {
+              "p": "Alt yazı görseli tamamen tanımlıyorsa `alt=\"\"` kullanabilirsiniz; böylece ekran okuyucu kullanıcıları aynı açıklamayı iki kez duymaz, çünkü bilgi onlara alt yazıyla zaten ulaşır. Görsel, alt yazının söylemediği bir şey gösteriyorsa (örneğin bir kişinin nasıl göründüğü ya da bir grafiğin ne gösterdiği) bunu alt metinde anlatın."
+            }
+          ]
+        },
+        {
+          "heading": "WordPress’te",
+          "blocks": [
+            {
+              "p": "Ortam kütüphanesinde **Alternatif metin**, **Alt yazı**, **Başlık** ve **Açıklama** için ayrı alanlar vardır. Yalnızca Alternatif metin alanı `alt` özniteliğine dönüşür. Başlık alanı daha çok yönetim paneli içinde kullanılır ve alt metnin yerini tutmaz. Alt yazı ise tema veya blok gösteriyorsa görselin altında görünür."
+            },
+            {
+              "p": "Anlamlı her görsel için Alternatif metin alanını doldurun; AltVision’ın yazdığı alan da budur. [WordPress’te alt metin nasıl eklenir](/en/guides/how-to-add-alt-text-in-wordpress/) rehberine bakın."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Görselin başlığı alt metinle aynı şey mi?",
+          "a": "Hayır. Title özniteliği bir ipucudur, WordPress’teki Başlık alanı ise dahili bir etikettir. Hiçbiri alt metnin yerini tutmaz; ekran okuyucular ve arama motorları alt’a dayanır."
+        },
+        {
+          "q": "Alt yazı, alt metnin yerini tutar mı?",
+          "a": "Yalnızca alt yazı görseli tamamen tanımlıyorsa. Bu durumda boş bir alt, tekrarı önler. Görsel alt yazının söylediğinden fazlasını gösteriyorsa görselin bunun için yine de alt metne ihtiyacı vardır ve bu alt metin alt yazıyı tekrarlamamalıdır."
+        },
+        {
+          "q": "SEO için hangisi önemli: alt, alt yazı mı yoksa title mı?",
+          "a": "Görsel için ana sinyal alt metindir; görselin yakınındaki bir alt yazı da arama motorlarının görseli anlamasına yardımcı olur. Title özniteliğinin etkisi ise çok azdır ya da hiç yoktur."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "european-accessibility-act-images",
+      "title": "Avrupa Erişilebilirlik Yasası ve görsellerin alt metni",
+      "description": "Avrupa Erişilebilirlik Yasası (EAA) web sitelerindeki ve online mağazalardaki görseller için ne anlama geliyor: kimleri kapsıyor, arkasındaki WCAG standardı ne ve alt metinler nasıl düzene sokulur?",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Avrupa Erişilebilirlik Yasası 28 Haziran 2025’ten beri uygulanıyor. AB’de tüketicilere sunulan e-ticaret dahil birçok hizmeti kapsıyor. Uyumlaştırılmış standart EN 301 549’u karşılayan web sitelerinin, Yasa’nın web gerekliliklerini karşıladığı varsayılır. Bu standart WCAG AA düzeyine dayandığı için görsellerin uygun metin alternatiflerine sahip olması gerekir. Hizmet sunan mikro işletmeler muaftır.",
+      "sections": [
+        {
+          "heading": "EAA kimleri kapsıyor?",
+          "blocks": [
+            {
+              "p": "EAA ((AB) 2019/882 sayılı Direktif), AB’de tüketicilere satılan ürün ve hizmetler için erişilebilirlik gereklilikleri belirler. Kapsadığı hizmetler arasında şunlar bulunur:"
+            },
+            {
+              "ul": [
+                "e-ticaret: online mağazalar ile tüketicilere satış yapmak için kullanılan web siteleri ve uygulamalar",
+                "tüketicilere yönelik bankacılık hizmetleri",
+                "e-kitaplar ve bunları okumak için kullanılan yazılımlar",
+                "elektronik iletişim hizmetleri ve yolcu taşımacılığı hizmetlerinin web siteleri, uygulamalar ve bilet satışı gibi bölümleri"
+              ]
+            },
+            {
+              "p": "Bu hizmetleri AB’deki tüketicilere satan AB dışındaki işletmeler için de geçerlidir. Hizmet sunan mikro işletmeler, yani 10’dan az çalışanı olan ve yıllık cirosu veya bilanço toplamı 2 milyon € ya da daha az olan işletmeler, hizmet gerekliliklerinden muaftır. Her AB ülkesi direktifi kendi mevzuatına aktarmıştır ve denetim ile yaptırımları kendisi belirler."
+            }
+          ]
+        },
+        {
+          "heading": "Görseller için ne anlama geliyor?",
+          "blocks": [
+            {
+              "p": "EAA’nın kendisi genel ifadelerle yazılmıştır: Bilgiler algılanabilir olmalı ve metin dışı içeriğin bir metin alternatifi bulunmalıdır. 15. madde uyarınca, AB Resmî Gazetesi’nde atıf yapılan uyumlaştırılmış bir standardı karşılayan ürün ve hizmetlerin, o standardın kapsadığı gereklilikler bakımından uygun olduğu varsayılır. Web siteleri için bu standart EN 301 549’dur. Atıf yapılan sürüm olan V3.2.1, WCAG 2.1 AA düzeyini esas alır. Yeni bir sürüm olan V4.1.1 Eylül 2026’da yayımlandı ve WCAG 2.2 AA düzeyine geçiyor. Resmî Gazete’de atıf yapıldığı anda V3.2.1’in yerini alacak; bu nedenle yeni işler için WCAG 2.2 AA daha güvenli bir hedeftir. Standart, uygunluğu göstermenin olağan yoludur ama tek yolu değildir. Görseller açısından her iki sürümde de temel gereklilik [WCAG 1.1.1 başarı ölçütüdür](/en/guides/wcag-alt-text-requirements/):"
+            },
+            {
+              "ul": [
+                "Ürün fotoğrafları dahil bilgilendirici görsellerin, aynı bilgiyi aktaran bir alt metne ihtiyacı vardır.",
+                "Bağlantılardaki ve düğmelerdeki görsellerin, eylemi tanımlayan bir alt metne ihtiyacı vardır.",
+                "[Dekoratif görsellerin](/en/guides/decorative-images-empty-alt-text/) atlanabilmeleri için boş bir alt’a ihtiyacı vardır.",
+                "[Grafikler ve infografikler](/en/guides/alt-text-for-charts-and-graphs/) kısa bir alternatife ve ek olarak verilerin metin hâline ihtiyaç duyar."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Pratik bir plan",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/eaa-plan.svg",
+                "width": 800,
+                "height": 410,
+                "alt": "28 Haziran 2025’ten beri uygulanan Avrupa Erişilebilirlik Yasası için görselleri hazırlamanın sırasıyla beş adımı: önemli sayfalardaki eksikleri bulun; logolar, simgeler ve düğmeler gibi şablonları düzeltin; ürünler ve makaleler gibi içerikleri düzeltin; yükleme sırasında alt metin ekleyerek yeni eksiklerin önüne geçin; sorunların nasıl bildirileceğini açıklayan bir erişilebilirlik beyanı yayınlayın.",
+                "caption": "Görsellerde EAA uyumluluğu için pratik bir iş sırası."
+              }
+            },
+            {
+              "ol": [
+                "**Eksikleri bulun.** Önemli sayfalarınızı kontrol edin: ana sayfa, kategori sayfaları, ürün sayfaları, ödeme adımları. [AltVision tarayıcı eklentisi](/en/guides/find-missing-alt-text/) herhangi bir sayfadaki alt metni eksik görselleri vurgular.",
+                "**Şablonları düzeltin.** Temanızdaki logolar, simgeler ve düğmeler her sayfada yer alır; bu yüzden onları bir kez düzeltmek her yerde düzeltmek demektir.",
+                "**İçeriği düzeltin.** En çok ziyaret edilenlerden başlayarak ürün ve makale görsellerini sırayla ele alın. [Ürün görselleri için alt metin](/en/guides/alt-text-for-product-images/) rehberine bakın.",
+                "**Yeni eksiklerin önüne geçin.** Alt metni yayın sürecinin bir parçası yapın; böylece yeni yüklenen görseller alt metinsiz yayına girmez.",
+                "Hizmetinizin gereklilikleri nasıl karşıladığını ve insanların sorunları nasıl bildirebileceğini açıklayan **bir erişilebilirlik beyanı yayınlayın**."
+              ]
+            },
+            {
+              "p": "Alt metin, erişilebilirliğin yalnızca bir parçasıdır. Renk kontrastı, klavyeyle erişim, formlar ve videolar için altyazılar da önemlidir. AltVision eklentisi ayrıca renk kontrastını WCAG’ye göre denetler ve renk körlüğü ile az görmeyi simüle eder."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Avrupa Erişilebilirlik Yasası ne zaman yürürlüğe girdi?",
+          "a": "Gereklilikleri 28 Haziran 2025’ten beri uygulanıyor. Hâlihazırda piyasada olan bazı hizmetler için geçiş süreleri var, ancak yeni web siteleri ve uygulamalar şimdiden uyumlu olmak zorunda."
+        },
+        {
+          "q": "EAA benim web sitem için geçerli mi?",
+          "a": "AB’deki tüketicilere e-ticaret gibi kapsam dahilindeki hizmetleri satıyorsanız ve mikro işletme (10’dan az çalışan ve 2 milyon € ya da daha az yıllık ciro veya yıllık bilanço toplamı) değilseniz geçerlidir. Kendi ülkenizin uygulama mevzuatını kontrol edin ve emin değilseniz hukuki danışmanlık alın."
+        },
+        {
+          "q": "EAA hangi WCAG düzeyini gerektiriyor?",
+          "a": "EAA kendisi bir WCAG sürümü belirtmez. Uyumlaştırılmış standart EN 301 549’u karşılamak uygunluk karinesi oluşturur. Şimdiye kadar atıf yapılan sürüm olan V3.2.1, WCAG 2.1 AA düzeyini esas alır. Yeni sürüm V4.1.1 (Eylül 2026) WCAG 2.2 AA düzeyini esas alır ve AB Resmî Gazetesi’nde atıf yapıldığı anda geçerli olur. Hedefiniz WCAG 2.2 AA olsun."
+        }
+      ],
+      "category": "standards-testing"
+    }
+  ]
+}
