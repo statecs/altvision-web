@@ -5,7 +5,11 @@
     "guides": "گائیڈز",
     "allGuides": "تمام گائیڈز",
     "menu": "مینو",
-    "main": "مرکزی"
+    "main": "مرکزی",
+    "themeSystem": "سسٹم",
+    "themeLight": "لائٹ",
+    "themeDark": "ڈارک",
+    "themeLabel": "تھیم: {{current}}۔ {{next}} پر جائیں"
   },
   "home": {
     "hero": {

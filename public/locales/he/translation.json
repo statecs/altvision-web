@@ -5,7 +5,11 @@
     "guides": "מדריכים",
     "allGuides": "כל המדריכים",
     "menu": "תפריט",
-    "main": "ראשי"
+    "main": "ראשי",
+    "themeSystem": "מערכת",
+    "themeLight": "בהיר",
+    "themeDark": "כהה",
+    "themeLabel": "ערכת נושא: {{current}}. מעבר ל{{next}}"
   },
   "home": {
     "hero": {

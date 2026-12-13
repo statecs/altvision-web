@@ -5,7 +5,11 @@
     "guides": "Návody",
     "allGuides": "Všechny návody",
     "menu": "Nabídka",
-    "main": "Hlavní"
+    "main": "Hlavní",
+    "themeSystem": "Systém",
+    "themeLight": "Světlý",
+    "themeDark": "Tmavý",
+    "themeLabel": "Motiv: {{current}}. Přepnout na {{next}}"
   },
   "home": {
     "hero": {

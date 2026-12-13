@@ -5,7 +5,11 @@
     "guides": "Guider",
     "allGuides": "Alla guider",
     "menu": "Meny",
-    "main": "Huvudmeny"
+    "main": "Huvudmeny",
+    "themeSystem": "System",
+    "themeLight": "Ljust",
+    "themeDark": "Mörkt",
+    "themeLabel": "Tema: {{current}}. Byt till {{next}}"
   },
   "home": {
     "hero": {

@@ -5,7 +5,11 @@
     "guides": "Poradniki",
     "allGuides": "Wszystkie poradniki",
     "menu": "Menu",
-    "main": "Główne"
+    "main": "Główne",
+    "themeSystem": "Systemowy",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny",
+    "themeLabel": "Motyw: {{current}}. Przełącz na: {{next}}"
   },
   "home": {
     "hero": {

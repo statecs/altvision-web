@@ -6,8 +6,12 @@ the AltVision palette. Edit a figure here, then run:
 The guides reference them as figure blocks in src/content/guides.json, which
 also hold each figure's alt text, caption and size (keep the size in step
 with the height passed to svg() below).
+
+Each figure is also written as <name>-dark.svg for the dark theme: the same
+drawing with the palette swapped (DARK below). Colours outside the palette,
+such as wood and brick, stay as they are.
 """
-import os, sys
+import os, re, sys
 from xml.sax.saxutils import escape
 
 OUT = sys.argv[1]
@@ -24,6 +28,34 @@ LINE = '#C3D1E6'
 WARN = '#B3412E'
 WARN_BG = '#F8E3DF'
 OK_BG = '#DCE8F8'
+# Panels that stay dark in both themes (a console, a badge) and their text:
+# a hair off INK and PAPER, so the dark swap can tell them apart from
+# ordinary ink and text
+NIGHT = '#141D2C'
+NIGHT_TEXT = '#F5F8FC'
+
+# Dark theme counterparts, in step with the .dark colours in src/index.css
+DARK = {
+    PAPER: '#0E1522',
+    DEEP: '#182234',
+    WHITE: '#1E2A40',
+    INK: '#E4EBF5',
+    SOFT: '#98A9C0',
+    AZURE: '#8DB4EC',
+    BRIGHT: '#6F9FE6',
+    LINE: '#33425C',
+    WARN: '#F08A75',
+    WARN_BG: '#3A2228',
+    OK_BG: '#1F3150',
+    NIGHT: '#070B13',
+    NIGHT_TEXT: '#E4EBF5',
+}
+_DARK_RE = re.compile('|'.join(re.escape(c) for c in DARK), re.IGNORECASE)
+
+
+def dark(doc):
+    return _DARK_RE.sub(lambda m: DARK[m.group(0).upper()], doc)
+
 
 SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
 SERIF = "Georgia, 'Times New Roman', serif"
@@ -79,6 +111,8 @@ def svg(name, title, body, h=H):
 '''
     with open(os.path.join(OUT, f'{name}.svg'), 'w') as f:
         f.write(doc)
+    with open(os.path.join(OUT, f'{name}-dark.svg'), 'w') as f:
+        f.write(dark(doc))
 
 
 # 1. WordPress: two places to set alt text
@@ -197,8 +231,8 @@ for i, (ok, label) in enumerate([(True, 'alt="Ferry in harbour"'), (False, 'No a
         body += t(x + 100, 207, 'Missing alt', 15, 700, WHITE, 'middle')
         body += t(x, 284, label, 13, 700, WARN, family=MONO)
 body += (
-    r(40, 338, 720, 86, fill=INK, stroke=INK)
-    + t(64, 372, "> document.querySelectorAll('img:not([alt])')", 16, 400, PAPER, family=MONO)
+    r(40, 338, 720, 86, fill=NIGHT, stroke=NIGHT)
+    + t(64, 372, "> document.querySelectorAll('img:not([alt])')", 16, 400, NIGHT_TEXT, family=MONO)
     + t(64, 402, '← NodeList [img]   1 image without alt', 16, 400, BRIGHT, family=MONO)
 )
 svg('find-missing-alt-text', 'A page check that flags an image without alt text', body)
@@ -434,9 +468,9 @@ for i, ok in enumerate([True, True, False, True]):
     body += (check(140, y) if ok else cross(140, y)).replace('r="13"', 'r="20"').replace('stroke-width="2.6"', 'stroke-width="3.4"')
     body += line(180, y - 8, 380, y - 8, INK if ok else WARN, 10) + line(180, y + 16, 320 - (i % 2) * 40, y + 16, LINE, 8)
 body += (
-    f'<circle cx="590" cy="170" r="104" fill="{INK}"/>'
+    f'<circle cx="590" cy="170" r="104" fill="{NIGHT}"/>'
     + f'<circle cx="590" cy="170" r="86" fill="none" stroke="{BRIGHT}" stroke-width="4"/>'
-    + t(590, 160, 'WCAG', 26, 700, PAPER, 'middle')
+    + t(590, 160, 'WCAG', 26, 700, NIGHT_TEXT, 'middle')
     + t(590, 206, 'AA', 48, 800, BRIGHT, 'middle', SERIF)
     + f'<path d="M530 262 l-26 86 l40 -20 l22 36 l16 -84 z" fill="{AZURE}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
     + f'<path d="M650 262 l26 86 l-40 -20 l-22 36 l-16 -84 z" fill="{AZURE}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'

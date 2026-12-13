@@ -5,7 +5,11 @@
     "guides": "Посібники",
     "allGuides": "Усі посібники",
     "menu": "Меню",
-    "main": "Основне"
+    "main": "Основне",
+    "themeSystem": "Системна",
+    "themeLight": "Світла",
+    "themeDark": "Темна",
+    "themeLabel": "Тема: {{current}}. Перемкнути на: {{next}}"
   },
   "home": {
     "hero": {

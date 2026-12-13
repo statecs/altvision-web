@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Menu, X } from 'lucide-react';
+import { Menu, Monitor, Moon, Sun, X } from 'lucide-react';
 import LanguageSelector from './LanguageSelector';
 import { supportedLocales } from './LocaleRouter';
+import { ThemeChoice, useTheme } from '../lib/theme';
 import { EN_CONTENT, categoryUrl, guideLocaleFor, guidesUrl } from '../lib/guideContent';
 
 // The AltVision eye — same lockup as the Chrome extension icon
@@ -45,6 +46,34 @@ const useDismiss = (open: boolean, close: () => void, ref: React.RefObject<HTMLE
       document.removeEventListener('mousedown', onClick);
     };
   }, [open, close, ref]);
+};
+
+// One button that steps through system → light → dark; the icon shows the
+// current setting
+const NEXT_THEME: Record<ThemeChoice, ThemeChoice> = { system: 'light', light: 'dark', dark: 'system' };
+const THEME_ICON = { system: Monitor, light: Sun, dark: Moon };
+
+const ThemeToggle = () => {
+  const { t } = useTranslation();
+  const { choice, choose } = useTheme();
+  const Icon = THEME_ICON[choice];
+  const names = {
+    system: t('nav.themeSystem', 'System'),
+    light: t('nav.themeLight', 'Light'),
+    dark: t('nav.themeDark', 'Dark'),
+  };
+  const label = t('nav.themeLabel', 'Theme: {{current}}. Switch to {{next}}', { current: names[choice], next: names[NEXT_THEME[choice]] });
+  return (
+    <button
+      type="button"
+      onClick={() => choose(NEXT_THEME[choice])}
+      aria-label={label}
+      title={label}
+      className="p-1.5 rounded-md text-ink-soft hover:text-ink hover:bg-ink/5 active:scale-[0.97] transition-[color,background-color,transform] duration-150 ease-out-strong"
+    >
+      <Icon size={18} aria-hidden="true" />
+    </button>
+  );
 };
 
 const linkClass = (active = false) =>
@@ -118,7 +147,7 @@ const Navigation = () => {
               <div
                 id="guides-menu"
                 lang={guideLocale}
-                className="absolute left-0 mt-2 w-80 bg-white border border-ink/20 rounded-md shadow-[4px_4px_0_rgba(19,28,43,0.15)] enter-pop origin-top-left py-2"
+                className="absolute left-0 mt-2 w-80 bg-surface border border-ink/20 rounded-md shadow-[4px_4px_0_rgb(var(--shade)/0.15)] enter-pop origin-top-left py-2"
               >
                 <ul>
                   {topics.map((c) => (
@@ -146,6 +175,7 @@ const Navigation = () => {
           <Link to={sections[2].to} className={linkClass()}>{sections[2].label}</Link>
         </nav>
 
+        <ThemeToggle />
         <LanguageSelector />
 
         <button

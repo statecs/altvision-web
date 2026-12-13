@@ -5,7 +5,11 @@
     "guides": "Útmutatók",
     "allGuides": "Összes útmutató",
     "menu": "Menü",
-    "main": "Fő"
+    "main": "Fő",
+    "themeSystem": "Rendszer",
+    "themeLight": "Világos",
+    "themeDark": "Sötét",
+    "themeLabel": "Téma: {{current}}. Váltás erre: {{next}}"
   },
   "home": {
     "hero": {

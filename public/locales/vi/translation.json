@@ -5,7 +5,11 @@
     "guides": "Hướng dẫn",
     "allGuides": "Tất cả hướng dẫn",
     "menu": "Menu",
-    "main": "Chính"
+    "main": "Chính",
+    "themeSystem": "Hệ thống",
+    "themeLight": "Sáng",
+    "themeDark": "Tối",
+    "themeLabel": "Giao diện: {{current}}. Chuyển sang {{next}}"
   },
   "home": {
     "hero": {

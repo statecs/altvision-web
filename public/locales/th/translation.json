@@ -5,7 +5,11 @@
     "guides": "คู่มือ",
     "allGuides": "คู่มือทั้งหมด",
     "menu": "เมนู",
-    "main": "หลัก"
+    "main": "หลัก",
+    "themeSystem": "ระบบ",
+    "themeLight": "สว่าง",
+    "themeDark": "มืด",
+    "themeLabel": "ธีม: {{current}} เปลี่ยนเป็น{{next}}"
   },
   "home": {
     "hero": {

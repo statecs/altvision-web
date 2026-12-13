@@ -519,8 +519,9 @@ const guideMarkdown = (g, ui = guideUi(DEFAULT_LOCALE)) =>
 const ldScript = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
 // Minimal styling so the pre-render reads as a page, not raw HTML, for the
-// moment before the bundle runs
-const PRERENDER_STYLE = `<style>.prerender{max-width:46rem;margin:0 auto;padding:2rem 1.5rem;font-family:Archivo,system-ui,sans-serif;color:#131C2B;background:#F4F7FC;line-height:1.6}.prerender h1,.prerender h2,.prerender h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.15}.prerender a{color:#2F64B5}.prerender nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1rem;list-style:none;padding:0}.prerender pre{background:#131C2B;color:#F4F7FC;padding:1rem;overflow-x:auto}.prerender img{max-width:100%;height:auto}.prerender figcaption{font-size:.875rem;color:#5A6B84}</style>`;
+// moment before the bundle runs (in both themes: public/index.html sets
+// .dark on <html> before this paints)
+const PRERENDER_STYLE = `<style>.prerender{max-width:46rem;margin:0 auto;padding:2rem 1.5rem;font-family:Archivo,system-ui,sans-serif;color:#131C2B;background:#F4F7FC;line-height:1.6}.prerender h1,.prerender h2,.prerender h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.15}.prerender a{color:#2F64B5}.prerender nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1rem;list-style:none;padding:0}.prerender pre{background:#131C2B;color:#F4F7FC;padding:1rem;overflow-x:auto}.prerender img{max-width:100%;height:auto}.prerender figcaption{font-size:.875rem;color:#5A6B84}.dark .prerender{color:#E4EBF5;background:#0E1522}.dark .prerender a{color:#8DB4EC}.dark .prerender pre{background:#070B13}.dark .prerender figcaption{color:#98A9C0}</style>`;
 
 const hreflangLinks = () =>
   [

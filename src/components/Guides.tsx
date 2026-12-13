@@ -21,6 +21,7 @@ import {
   sectionIds,
   useGuideContent,
 } from '../lib/guideContent';
+import { themedSrc, useIsDark } from '../lib/theme';
 
 const formatDate = (iso: string, locale: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString(locale === 'en' ? 'en-GB' : locale, {
@@ -53,6 +54,13 @@ const useUntranslatedRedirect = () => {
 
 // Same height as a short page, so the footer doesn't jump while a translation loads
 const Loading = () => <div className="min-h-[70vh]" aria-busy="true" />;
+
+// An illustration in the current theme's colours
+const Illustration = (props: React.ImgHTMLAttributes<HTMLImageElement> & { src: string }) => {
+  const dark = useIsDark();
+  // eslint-disable-next-line jsx-a11y/alt-text -- alt is always passed in
+  return <img {...props} src={themedSrc(props.src, dark)} />;
+};
 
 // **bold**, `code` and [text](url) — the only inline markup the guides use
 const Inline = ({ text, locale }: { text: string; locale: string }) => {
@@ -94,14 +102,14 @@ const BlockView = ({ block, locale }: { block: Block; locale: string }) => {
     const { src, width, height, alt, caption } = block.figure;
     return (
       <figure className="my-8 -mx-2 md:-mx-8">
-        <img src={src} width={width} height={height} alt={alt} loading="lazy" className="w-full h-auto rounded-xl" />
+        <Illustration src={src} width={width} height={height} alt={alt} loading="lazy" className="w-full h-auto rounded-xl" />
         <figcaption className="mt-3 px-2 md:px-8 text-sm text-ink/60">{caption}</figcaption>
       </figure>
     );
   }
   if ('code' in block) {
     return (
-      <pre dir="ltr" className="mb-6 overflow-x-auto rounded-md bg-ink text-paper p-4 font-mono text-sm">
+      <pre dir="ltr" className="mb-6 overflow-x-auto keep-dark rounded-md bg-ink text-paper p-4 font-mono text-sm">
         <code>{block.code}</code>
       </pre>
     );
@@ -133,7 +141,7 @@ const GuideCard = ({ guide, locale, level = 2 }: { guide: Guide; locale: string;
         </div>
         {figure && (
           // Decorative here: the card's title and description say what the guide is about
-          <img
+          <Illustration
             src={figure.src}
             width={figure.width}
             height={figure.height}
@@ -152,8 +160,8 @@ const CategoryCard = ({ category, content }: { category: GuideCategory; content:
   const count = content.guides.filter((g) => g.category === category.id).length;
   return (
     <li>
-      <Link to={categoryUrl(content.locale, category.id)} className="group flex flex-col h-full rounded-xl border border-ink/15 bg-white/60 hover:border-ink/40 hover:shadow-[4px_4px_0_rgba(19,28,43,0.12)] transition-[border-color,box-shadow] duration-200 overflow-hidden">
-        <img
+      <Link to={categoryUrl(content.locale, category.id)} className="group flex flex-col h-full rounded-xl border border-ink/15 bg-surface/60 hover:border-ink/40 hover:shadow-[4px_4px_0_rgb(var(--shade)/0.12)] transition-[border-color,box-shadow] duration-200 overflow-hidden">
+        <Illustration
           src={category.image.src}
           width={category.image.width}
           height={category.image.height}
@@ -185,7 +193,7 @@ const GuideSearch = ({ query, onChange }: { query: string; onChange: (q: string)
         onChange={(e) => onChange(e.target.value)}
         placeholder={t('guides.searchPlaceholder', 'Search guides — try “WordPress”, “chart” or “WCAG”')}
         autoComplete="off"
-        className="w-full rounded-full border border-ink/25 bg-white ps-11 pe-11 py-3 text-[16px] text-ink placeholder:text-ink/40 focus:outline-none focus:border-ink focus:ring-2 focus:ring-azure-bright/40 transition-[border-color,box-shadow] [&::-webkit-search-cancel-button]:appearance-none"
+        className="w-full rounded-full border border-ink/25 bg-surface ps-11 pe-11 py-3 text-[16px] text-ink placeholder:text-ink/40 focus:outline-none focus:border-ink focus:ring-2 focus:ring-azure-bright/40 transition-[border-color,box-shadow] [&::-webkit-search-cancel-button]:appearance-none"
       />
       {query && (
         <button
@@ -277,7 +285,7 @@ const CategoryPage = ({ category, content }: { category: GuideCategory; content:
         <Breadcrumb locale={locale} />
         <h1 className="font-display text-4xl md:text-5xl font-medium tracking-tight mb-5">{category.title}</h1>
         <p className="text-lg text-ink/75 leading-relaxed mb-10">{category.intro}</p>
-        <img
+        <Illustration
           src={category.image.src}
           width={category.image.width}
           height={category.image.height}

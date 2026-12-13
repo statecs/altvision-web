@@ -17,19 +17,27 @@ module.exports = {
   			mono: ['"Spline Sans Mono"', 'ui-monospace', 'monospace']
   		},
   		colors: {
+  			// Theme colours are RGB channels set in src/index.css (light in
+  			// :root, dark under .dark), so /opacity modifiers keep working
   			paper: {
-  				DEFAULT: '#F4F7FC',
-  				deep: '#E4ECF8'
+  				DEFAULT: 'rgb(var(--paper) / <alpha-value>)',
+  				deep: 'rgb(var(--paper-deep) / <alpha-value>)'
   			},
   			ink: {
-  				DEFAULT: '#131C2B',
-  				soft: '#5A6B84'
+  				DEFAULT: 'rgb(var(--ink) / <alpha-value>)',
+  				soft: 'rgb(var(--ink-soft) / <alpha-value>)'
   			},
   			azure: {
-  				DEFAULT: '#345A85',
-  				deep: '#22405F',
-  				bright: '#5B8FDC'
+  				DEFAULT: 'rgb(var(--azure) / <alpha-value>)',
+  				deep: 'rgb(var(--azure-deep) / <alpha-value>)',
+  				bright: 'rgb(var(--azure-bright) / <alpha-value>)'
   			},
+  			// Cards, menus and fields: white on light, a raised navy on dark
+  			surface: 'rgb(var(--surface) / <alpha-value>)',
+  			// Text on an azure background
+  			'on-azure': 'rgb(var(--on-azure) / <alpha-value>)',
+  			// Offset shadows
+  			shade: 'rgb(var(--shade) / <alpha-value>)',
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',

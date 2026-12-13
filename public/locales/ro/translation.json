@@ -5,7 +5,11 @@
     "guides": "Ghiduri",
     "allGuides": "Toate ghidurile",
     "menu": "Meniu",
-    "main": "Principal"
+    "main": "Principal",
+    "themeSystem": "Sistem",
+    "themeLight": "Luminoasă",
+    "themeDark": "Întunecată",
+    "themeLabel": "Temă: {{current}}. Comută la {{next}}"
   },
   "home": {
     "hero": {

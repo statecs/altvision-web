@@ -5,7 +5,11 @@
     "guides": "Oppaat",
     "allGuides": "Kaikki oppaat",
     "menu": "Valikko",
-    "main": "Päävalikko"
+    "main": "Päävalikko",
+    "themeSystem": "Järjestelmä",
+    "themeLight": "Vaalea",
+    "themeDark": "Tumma",
+    "themeLabel": "Teema: {{current}}. Vaihda: {{next}}"
   },
   "home": {
     "hero": {

@@ -99,7 +99,7 @@ const HomePage = () => {
               <a
                 href={WORDPRESS_PLUGIN_URL}
                 rel="noopener noreferrer"
-                className="bg-ink text-paper px-6 py-3 rounded-md font-medium shadow-[4px_4px_0_#5B8FDC] hover:shadow-[2px_2px_0_#5B8FDC] hover:translate-x-[2px] hover:translate-y-[2px] active:scale-[0.97] transition-[transform,box-shadow] duration-150 ease-out-strong"
+                className="bg-ink text-paper px-6 py-3 rounded-md font-medium shadow-[4px_4px_0_rgb(var(--azure-bright))] hover:shadow-[2px_2px_0_rgb(var(--azure-bright))] hover:translate-x-[2px] hover:translate-y-[2px] active:scale-[0.97] transition-[transform,box-shadow] duration-150 ease-out-strong"
                 onClick={() => trackEvent('cta_click', { label: 'wordpress_plugin' })}
               >
                 {t('home.hero.wpButton')}
@@ -161,7 +161,7 @@ const HomePage = () => {
               width={1100}
               height={653}
               loading="lazy"
-              className="w-full rounded-lg border border-ink/10 shadow-[0_18px_40px_rgba(19,28,43,0.12)] my-6"
+              className="w-full rounded-lg border border-ink/10 shadow-[0_18px_40px_rgb(var(--shade)/0.12)] my-6"
             />
             <ul>
               {wpFeatures.map(({ icon: Icon, key }, i) => (
