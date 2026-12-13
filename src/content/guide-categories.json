@@ -1,0 +1,17 @@
+[
+  {
+    "id": "writing",
+    "title": "Writing alt text",
+    "description": "What to write for photos, decorative images, charts and captions."
+  },
+  {
+    "id": "wordpress-stores-seo",
+    "title": "WordPress, stores and SEO",
+    "description": "Adding alt text in WordPress, describing product photos, and image search."
+  },
+  {
+    "id": "standards-testing",
+    "title": "Standards and testing",
+    "description": "What WCAG and the European Accessibility Act require, and how to check a site."
+  }
+]
