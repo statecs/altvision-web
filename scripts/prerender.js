@@ -23,14 +23,20 @@ const FIREFOX_URL = storesSrc.match(/id: 'firefox',\s*url: '([^']+)'/)[1];
 const GITHUB_URL = 'https://github.com/statecs/AltVision-plugin';
 const GUIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/guides.json'), 'utf8'));
 const CATEGORIES = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/guide-categories.json'), 'utf8'));
-const categoryOf = (g) => CATEGORIES.find((c) => c.id === g.category);
-const categoryUrl = (c) => `${SITE}/${DEFAULT_LOCALE}/guides/${c.id}/`;
-// Topic pages share /en/guides/:slug with the guides
+// Translations made by scripts/translate-guides.mjs; locales.json lists the complete ones
+const GUIDE_LOCALES = [DEFAULT_LOCALE, ...JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/guides/locales.json'), 'utf8'))];
+const guideLocaleFor = (locale) => (GUIDE_LOCALES.includes(locale) ? locale : DEFAULT_LOCALE);
+const guideContent = (locale) =>
+  locale === DEFAULT_LOCALE
+    ? { guides: GUIDES, categories: CATEGORIES }
+    : JSON.parse(fs.readFileSync(path.join(ROOT, `src/content/guides/${locale}.json`), 'utf8'));
+const categoryUrl = (c, locale = DEFAULT_LOCALE) => `${SITE}/${locale}/guides/${c.id}/`;
+// Topic pages share /:locale/guides/:slug with the guides
 for (const c of CATEGORIES) {
   if (GUIDES.some((g) => g.slug === c.id)) throw new Error(`prerender: guide slug "${c.id}" clashes with a category`);
 }
 const figuresOf = (g) => g.sections.flatMap((s) => s.blocks.filter((b) => b.figure).map((b) => b.figure));
-// Same as sectionId and readingMinutes in Guides.tsx
+// Same as slugify and readingMinutes in src/lib/guideContent.ts
 const sectionId = (heading) => heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const blockText = (b) =>
   b.p || (b.ul || b.ol || []).join(' ') || b.code || (b.figure && b.figure.caption) ||
@@ -39,8 +45,16 @@ const readingMinutes = (g) =>
   Math.max(1, Math.round([g.summary, ...g.sections.flatMap((s) => [s.heading, ...s.blocks.map(blockText)]), ...g.faq.map((f) => `${f.q} ${f.a}`)]
     .join(' ').split(/\s+/).length / 220));
 const figureImage = (f) => ({ '@type': 'ImageObject', url: `${SITE}${f.src}`, width: f.width, height: f.height, caption: f.caption });
-const guideUrl = (slug) => `${SITE}/${DEFAULT_LOCALE}/guides/${slug}/`;
-const GUIDES_URL = `${SITE}/${DEFAULT_LOCALE}/guides/`;
+const guideUrl = (slug, locale = DEFAULT_LOCALE) => `${SITE}/${locale}/guides/${slug}/`;
+const guidesUrl = (locale = DEFAULT_LOCALE) => `${SITE}/${locale}/guides/`;
+const GUIDES_URL = guidesUrl();
+// Anchors and reading time come from the English, so they match in every language
+const SECTION_IDS = Object.fromEntries(GUIDES.map((g) => [g.slug, g.sections.map((s) => sectionId(s.heading))]));
+const READING_MINUTES = Object.fromEntries(GUIDES.map((g) => [g.slug, readingMinutes(g)]));
+// Links inside the guides are written as /en/...; point them at the page's language
+const localizeHref = (href, locale) => (locale === DEFAULT_LOCALE ? href : href.replace(/^\/en(?=\/|$)/, `/${locale}`));
+// {{name}} placeholders in translation strings
+const fmt = (text, vars = {}) => text.replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 
 const dropdownSrc = fs.readFileSync(path.join(ROOT, 'src/components/LanguageDropdown.tsx'), 'utf8');
 const LANGUAGES = [...dropdownSrc.matchAll(/code: '([a-z]+)', name: '([^']+)'/g)].map(([, code, name]) => ({ code, name }));
@@ -288,7 +302,15 @@ const structuredData = (locale, t, copy) => {
 // The site header with the same links as the menu in Navigation.tsx, so
 // crawlers that don't run JavaScript can follow them
 const siteHeader = (locale, t) => `<header><a href="/${locale}/"><strong>AltVision</strong></a>
-<nav aria-label="${esc(t.nav.main)}"><ul><li><a href="/${locale}/#wordpress">${esc(t.nav.wordpressPlugin)}</a></li><li><a href="/${locale}/#extension">${esc(t.nav.browserExtension)}</a></li><li><a href="/en/guides/">${esc(t.nav.guides)}</a></li><li><a href="/${locale}/#faq">${esc(t.home.faq.label)}</a></li></ul></nav></header>`;
+<nav aria-label="${esc(t.nav.main)}"><ul><li><a href="/${locale}/#wordpress">${esc(t.nav.wordpressPlugin)}</a></li><li><a href="/${locale}/#extension">${esc(t.nav.browserExtension)}</a></li><li><a href="/${guideLocaleFor(locale)}/guides/">${esc(t.nav.guides)}</a></li><li><a href="/${locale}/#faq">${esc(t.home.faq.label)}</a></li></ul></nav></header>`;
+
+// The guide list on a home page, in its language when the guides are translated
+const homeGuides = (locale) => {
+  const gl = guideLocaleFor(locale);
+  const { guides } = guideContent(gl);
+  const ui = guideUi(gl);
+  return `<section lang="${gl}"><h2>${esc(ui.title)}</h2><ul>${guides.map((g) => `<li><a href="/${gl}/guides/${g.slug}/">${esc(g.title)}</a></li>`).join('')}</ul></section>`;
+};
 
 // The text of the home page as plain semantic HTML, shown until React renders
 const staticBody = (locale, t, copy) => {
@@ -314,7 +336,7 @@ ${siteHeader(locale, t)}
     )
     .join('')}</section>
 </main>
-<section><h2>Alt text guides</h2><ul lang="en">${GUIDES.map((g) => `<li><a href="/en/guides/${g.slug}/">${esc(g.title)}</a></li>`).join('')}</ul></section>
+${homeGuides(locale)}
 <footer>
 <p><a href="/en/terms/">${esc(t.footer.termsOfUse)}</a> · <a href="/en/privacy/">${esc(t.footer.privacyPolicy)}</a> · <a href="${GITHUB_URL}">${esc(t.footer.openSource)}</a></p>
 <nav aria-label="Languages"><ul>${LANGUAGES.map((l) => `<li><a href="/${l.code}/" hreflang="${l.code}" lang="${l.code}">${esc(l.name)}</a></li>`).join('')}</ul></nav>
@@ -323,52 +345,86 @@ ${siteHeader(locale, t)}
 };
 
 // Same inline markup as Guides.tsx: **bold**, `code`, [text](url)
-const inlineHtml = (text) =>
+const inlineHtml = (text, locale = DEFAULT_LOCALE) =>
   esc(text)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, label, href) => `<a href="${localizeHref(href, locale)}">${label}</a>`);
 const inlineText = (text) => text.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1');
 
-const blockHtml = (b) => {
-  if (b.p) return `<p>${inlineHtml(b.p)}</p>`;
-  if (b.ul) return `<ul>${b.ul.map((i) => `<li>${inlineHtml(i)}</li>`).join('')}</ul>`;
-  if (b.ol) return `<ol>${b.ol.map((i) => `<li>${inlineHtml(i)}</li>`).join('')}</ol>`;
-  if (b.code) return `<pre><code>${esc(b.code)}</code></pre>`;
+const blockHtml = (b, locale, ui) => {
+  if (b.p) return `<p>${inlineHtml(b.p, locale)}</p>`;
+  if (b.ul) return `<ul>${b.ul.map((i) => `<li>${inlineHtml(i, locale)}</li>`).join('')}</ul>`;
+  if (b.ol) return `<ol>${b.ol.map((i) => `<li>${inlineHtml(i, locale)}</li>`).join('')}</ol>`;
+  if (b.code) return `<pre dir="ltr"><code>${esc(b.code)}</code></pre>`;
   if (b.figure)
     return `<figure><img src="${b.figure.src}" width="${b.figure.width}" height="${b.figure.height}" alt="${esc(b.figure.alt)}" loading="lazy"/><figcaption>${esc(b.figure.caption)}</figcaption></figure>`;
   if (b.examples)
     return b.examples
-      .map((e) => `<p><strong>${esc(e.context)}</strong><br/>Weak: <s>${esc(e.bad)}</s><br/>Better: ${esc(e.good)}</p>`)
+      .map((e) => `<p><strong>${esc(e.context)}</strong><br/>${esc(ui.weak)}: <s>${esc(e.bad)}</s><br/>${esc(ui.better)}: ${esc(e.good)}</p>`)
       .join('');
   return '';
 };
 
-const guideBody = (g) => {
-  const cat = categoryOf(g);
-  const contents = [...g.sections.map((s) => [sectionId(s.heading), s.heading]), ...(g.faq.length ? [['questions', 'Questions']] : [])];
+// Everything a guide page in one language needs
+const guideCtx = (locale) => {
+  const t = locale === DEFAULT_LOCALE ? EN : load(locale);
+  const content = guideContent(locale);
+  return {
+    locale,
+    t,
+    ui: guideUi(locale),
+    site: siteCopy(locale, t, pageCopy(t)),
+    guides: content.guides,
+    categories: content.categories,
+    categoryOf: (g) => content.categories.find((c) => c.id === g.category),
+  };
+};
+
+const crumbs = (ctx, ...extra) =>
+  `<nav aria-label="Breadcrumb"><a href="/${ctx.locale}/">AltVision</a> / <a href="/${ctx.locale}/guides/">${esc(ctx.ui.label)}</a>${extra
+    .map(([href, label]) => ` / <a href="${href}">${esc(label)}</a>`)
+    .join('')}</nav>`;
+
+const guideBody = (ctx, g) => {
+  const { locale, ui } = ctx;
+  const cat = ctx.categoryOf(g);
+  const ids = SECTION_IDS[g.slug];
+  const contents = [...g.sections.map((s, i) => [ids[i], s.heading]), ...(g.faq.length ? [['questions', ui.questions]] : [])];
   return `<div class="prerender">
-${siteHeader(DEFAULT_LOCALE, EN)}
-<nav aria-label="Breadcrumb"><a href="/en/">AltVision</a> / <a href="/en/guides/">Guides</a> / <a href="/en/guides/${cat.id}/">${esc(cat.title)}</a></nav>
+${siteHeader(locale, ctx.t)}
+${crumbs(ctx, [`/${locale}/guides/${cat.id}/`, cat.title])}
 <article>
 <h1>${esc(g.title)}</h1>
-<p>Updated <time datetime="${g.updated}">${g.updated}</time> · ${readingMinutes(g)} min read</p>
-<p><strong>${inlineHtml(g.summary)}</strong></p>
-<nav aria-label="On this page"><h2>On this page</h2><ol>${contents.map(([id, label]) => `<li><a href="#${id}">${esc(label)}</a></li>`).join('')}</ol></nav>
-${g.sections.map((s) => `<section id="${sectionId(s.heading)}"><h2>${esc(s.heading)}</h2>${s.blocks.map(blockHtml).join('')}</section>`).join('\n')}
-${g.faq.length ? `<section id="questions"><h2>Questions</h2>${g.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}</section>` : ''}
+<p>${esc(ui.updated)} <time datetime="${g.updated}">${g.updated}</time> · ${esc(fmt(ui.minRead, { count: READING_MINUTES[g.slug] }))}</p>
+${locale === DEFAULT_LOCALE ? '' : `<p>${esc(ui.translatedNotice)} <a href="/en/guides/${g.slug}/" hreflang="en">${esc(ui.readOriginal)}</a></p>`}
+<p><strong>${inlineHtml(g.summary, locale)}</strong></p>
+<nav aria-label="${esc(ui.onThisPage)}"><h2>${esc(ui.onThisPage)}</h2><ol>${contents.map(([id, label]) => `<li><a href="#${id}">${esc(label)}</a></li>`).join('')}</ol></nav>
+${g.sections.map((s, i) => `<section id="${ids[i]}"><h2>${esc(s.heading)}</h2>${s.blocks.map((b) => blockHtml(b, locale, ui)).join('')}</section>`).join('\n')}
+${g.faq.length ? `<section id="questions"><h2>${esc(ui.questions)}</h2>${g.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}</section>` : ''}
 </article>
-<aside><h2>More guides</h2><ul>${GUIDES.filter((o) => o.slug !== g.slug).map((o) => `<li><a href="/en/guides/${o.slug}/">${esc(o.title)}</a></li>`).join('')}</ul></aside>
+<aside><h2>${esc(ui.otherGuides)}</h2><ul>${ctx.guides.filter((o) => o.slug !== g.slug).map((o) => `<li><a href="/${locale}/guides/${o.slug}/">${esc(o.title)}</a></li>`).join('')}</ul></aside>
 <footer><p><a href="${WORDPRESS_URL}">AltVision for WordPress</a> · <a href="${CHROME_URL}">Chrome</a> · <a href="${FIREFOX_URL}">Firefox</a></p></footer>
 </div>`;
 };
 
-const guideIndexBody = () => `<div class="prerender">
-${siteHeader(DEFAULT_LOCALE, EN)}
-<main><h1>Alt text guides</h1><p>Practical guides to writing, checking and generating alt text — for WordPress sites, WCAG compliance and everyday web work.</p>
-<ul>${CATEGORIES.map((c) => `<li><a href="/en/guides/${c.id}/"><img src="${c.image.src}" width="${c.image.width}" height="${c.image.height}" alt=""/><h2>${esc(c.title)}</h2></a><p>${esc(c.description)}</p><ul>${GUIDES.filter((g) => g.category === c.id)
-  .map((g) => `<li><a href="/en/guides/${g.slug}/">${esc(g.title)}</a></li>`).join('')}</ul></li>`).join('')}</ul></main>
+const guideIndexBody = (ctx) => `<div class="prerender">
+${siteHeader(ctx.locale, ctx.t)}
+<main><h1>${esc(ctx.ui.title)}</h1><p>${esc(ctx.ui.intro)}</p>
+<ul>${ctx.categories.map((c) => `<li><a href="/${ctx.locale}/guides/${c.id}/"><img src="${c.image.src}" width="${c.image.width}" height="${c.image.height}" alt=""/><h2>${esc(c.title)}</h2></a><p>${esc(c.description)}</p><ul>${ctx.guides.filter((g) => g.category === c.id)
+  .map((g) => `<li><a href="/${ctx.locale}/guides/${g.slug}/">${esc(g.title)}</a></li>`).join('')}</ul></li>`).join('')}</ul></main>
 </div>`;
+
+const categoryBody = (ctx, c) => {
+  const list = ctx.guides.filter((g) => g.category === c.id);
+  return `<div class="prerender">
+${siteHeader(ctx.locale, ctx.t)}
+${crumbs(ctx)}
+<main><h1>${esc(c.title)}</h1><p>${esc(c.intro)}</p><img src="${c.image.src}" width="${c.image.width}" height="${c.image.height}" alt=""/>
+<ul>${list.map((g) => `<li><h2><a href="/${ctx.locale}/guides/${g.slug}/">${esc(g.title)}</a></h2><p>${esc(g.description)}</p></li>`).join('')}</ul>
+<aside><h2>${esc(ctx.ui.otherTopics)}</h2><ul>${ctx.categories.filter((o) => o.id !== c.id).map((o) => `<li><a href="/${ctx.locale}/guides/${o.id}/">${esc(o.title)}</a></li>`).join('')}</ul></aside></main>
+</div>`;
+};
 
 const breadcrumbs = (id, items) => ({
   '@type': 'BreadcrumbList',
@@ -381,19 +437,21 @@ let EN_SITE = {};
 // English translations, for the header on English-only pages
 let EN = {};
 
-const guideData = (g) => {
-  const url = guideUrl(g.slug);
+const guideData = (ctx, g) => {
+  const { locale, ui } = ctx;
+  const url = guideUrl(g.slug, locale);
+  const cat = ctx.categoryOf(g);
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      ...siteGraph(EN_SITE),
+      ...siteGraph(ctx.site),
       {
         '@type': 'WebPage',
         '@id': `${url}#webpage`,
         url,
         name: g.title,
         description: g.description,
-        inLanguage: 'en',
+        inLanguage: locale,
         isPartOf: { '@id': `${SITE}/#website` },
         breadcrumb: { '@id': `${url}#breadcrumb` },
         primaryImageOfPage: OG_IMAGE,
@@ -410,23 +468,28 @@ const guideData = (g) => {
         mainEntityOfPage: { '@id': `${url}#webpage` },
         datePublished: g.published,
         dateModified: g.updated,
-        inLanguage: 'en',
+        inLanguage: locale,
         image: [OG_IMAGE, ...figuresOf(g).map(figureImage)],
-        articleSection: categoryOf(g).title,
-        timeRequired: `PT${readingMinutes(g)}M`,
+        articleSection: cat.title,
+        timeRequired: `PT${READING_MINUTES[g.slug]}M`,
         about: [{ '@type': 'Thing', name: 'Alt text' }, { '@type': 'Thing', name: 'Web accessibility' }],
         mentions: [{ '@id': WP_ID }, { '@id': EXT_ID }],
-        wordCount: guideMarkdown(g).split(/\s+/).length,
+        wordCount: guideMarkdown(g, ui).split(/\s+/).length,
         author: { '@id': AUTHOR_ID },
         publisher: { '@id': ORG_ID },
-        isPartOf: { '@type': 'CollectionPage', '@id': `${categoryUrl(categoryOf(g))}#webpage`, url: categoryUrl(categoryOf(g)), name: categoryOf(g).title },
+        isPartOf: { '@type': 'CollectionPage', '@id': `${categoryUrl(cat, locale)}#webpage`, url: categoryUrl(cat, locale), name: cat.title },
+        ...(locale === DEFAULT_LOCALE
+          ? GUIDE_LOCALES.length > 1
+            ? { workTranslation: GUIDE_LOCALES.slice(1).map((l) => ({ '@id': `${guideUrl(g.slug, l)}#article` })) }
+            : {}
+          : { translationOfWork: { '@id': `${guideUrl(g.slug)}#article` } }),
       },
-      breadcrumbs(url, [['AltVision', homeUrl(DEFAULT_LOCALE)], ['Guides', GUIDES_URL], [categoryOf(g).title, categoryUrl(categoryOf(g))], [g.title, url]]),
+      breadcrumbs(url, [['AltVision', homeUrl(locale)], [ui.label, guidesUrl(locale)], [cat.title, categoryUrl(cat, locale)], [g.title, url]]),
       ...(g.faq.length
         ? [{
             '@type': 'FAQPage',
             '@id': `${url}#faq`,
-            inLanguage: 'en',
+            inLanguage: locale,
             mainEntity: g.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
           }]
         : []),
@@ -435,22 +498,22 @@ const guideData = (g) => {
 };
 
 // A guide as Markdown, for llms-full.txt
-const blockMarkdown = (b) => {
+const blockMarkdown = (b, ui) => {
   if (b.p) return b.p;
   if (b.ul) return b.ul.map((i) => `- ${i}`).join('\n');
   if (b.ol) return b.ol.map((i, n) => `${n + 1}. ${i}`).join('\n');
   if (b.code) return '```\n' + b.code + '\n```';
   if (b.figure) return `![${b.figure.alt}](${SITE}${b.figure.src})\n\n_${b.figure.caption}_`;
-  if (b.examples) return b.examples.map((e) => `- ${e.context}\n  - Weak: ${e.bad}\n  - Better: ${e.good}`).join('\n');
+  if (b.examples) return b.examples.map((e) => `- ${e.context}\n  - ${ui.weak}: ${e.bad}\n  - ${ui.better}: ${e.good}`).join('\n');
   return '';
 };
-const guideMarkdown = (g) =>
+const guideMarkdown = (g, ui = guideUi(DEFAULT_LOCALE)) =>
   [
     `# ${g.title}`,
-    `Updated ${g.updated}`,
+    `${ui.updated} ${g.updated}`,
     g.summary,
-    ...g.sections.map((sec) => `## ${sec.heading}\n\n${sec.blocks.map(blockMarkdown).join('\n\n')}`),
-    ...(g.faq.length ? [`## Questions\n\n${g.faq.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}`] : []),
+    ...g.sections.map((sec) => `## ${sec.heading}\n\n${sec.blocks.map((b) => blockMarkdown(b, ui)).join('\n\n')}`),
+    ...(g.faq.length ? [`## ${ui.questions}\n\n${g.faq.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}`] : []),
   ].join('\n\n');
 
 const ldScript = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
@@ -464,6 +527,23 @@ const hreflangLinks = () =>
     ...LOCALES.map((l) => `<link rel="alternate" hreflang="${l}" href="${homeUrl(l)}"/>`),
     `<link rel="alternate" hreflang="x-default" href="${homeUrl(DEFAULT_LOCALE)}"/>`,
   ].join('');
+
+// The language versions of one guide page (only once a translation exists)
+const guideAlternates = (urlFor) =>
+  GUIDE_LOCALES.length > 1
+    ? [
+        ...GUIDE_LOCALES.map((l) => `<link rel="alternate" hreflang="${l}" href="${urlFor(l)}"/>`),
+        `<link rel="alternate" hreflang="x-default" href="${urlFor(DEFAULT_LOCALE)}"/>`,
+      ].join('')
+    : '';
+const sitemapAlternates = (links) =>
+  links.replace(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g, '\n    <xhtml:link rel="alternate" hreflang="$1" href="$2"/>');
+
+// The guides UI strings for a locale, English where a string is missing
+const guideUi = (locale) => {
+  const own = locale === DEFAULT_LOCALE ? {} : load(locale).guides || {};
+  return { ...load(DEFAULT_LOCALE).guides, ...own };
+};
 
 const ogLocaleAlternates = (locale) =>
   LOCALES.filter((l) => l !== locale).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALES[l]}"/>`).join('');
@@ -561,96 +641,95 @@ for (const page of ['terms', 'privacy']) {
   write(page, fs.readFileSync(path.join(BUILD, DEFAULT_LOCALE, page, 'index.html'), 'utf8'));
 }
 
-// Guides are English-only
-write(
-  `${DEFAULT_LOCALE}/guides`,
-  renderHead(template, {
-    locale: DEFAULT_LOCALE,
-    title: 'Alt text guides – AltVision',
-    description: 'Practical guides to writing, checking and generating alt text for WordPress, WCAG compliance and everyday web work.',
-    canonical: GUIDES_URL,
-    extraHead: PRERENDER_STYLE + ldScript({
-      '@context': 'https://schema.org',
-      '@graph': [
-        ...siteGraph(EN_SITE),
-        {
-          '@type': 'CollectionPage',
-          '@id': `${GUIDES_URL}#webpage`,
-          url: GUIDES_URL,
-          name: 'Alt text guides',
-          description: 'Practical guides to writing, checking and generating alt text for WordPress, WCAG compliance and everyday web work.',
-          inLanguage: 'en',
-          isPartOf: { '@id': `${SITE}/#website` },
-          publisher: { '@id': ORG_ID },
-          breadcrumb: { '@id': `${GUIDES_URL}#breadcrumb` },
-          hasPart: CATEGORIES.map((c) => ({ '@type': 'CollectionPage', '@id': `${categoryUrl(c)}#webpage`, url: categoryUrl(c), name: c.title })),
-          mainEntity: {
-            '@type': 'ItemList',
-            itemListElement: CATEGORIES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: categoryUrl(c), name: c.title })),
+// Guides, in English and every complete translation
+for (const locale of GUIDE_LOCALES) {
+  const ctx = guideCtx(locale);
+  const { ui } = ctx;
+  const hubUrl = guidesUrl(locale);
+  write(
+    `${locale}/guides`,
+    renderHead(template, {
+      locale,
+      title: `${ui.title} – AltVision`,
+      description: ui.metaDescription,
+      canonical: hubUrl,
+      extraHead: guideAlternates((l) => guidesUrl(l)) + PRERENDER_STYLE + ldScript({
+        '@context': 'https://schema.org',
+        '@graph': [
+          ...siteGraph(ctx.site),
+          {
+            '@type': 'CollectionPage',
+            '@id': `${hubUrl}#webpage`,
+            url: hubUrl,
+            name: ui.title,
+            description: ui.metaDescription,
+            inLanguage: locale,
+            isPartOf: { '@id': `${SITE}/#website` },
+            publisher: { '@id': ORG_ID },
+            breadcrumb: { '@id': `${hubUrl}#breadcrumb` },
+            hasPart: ctx.categories.map((c) => ({ '@type': 'CollectionPage', '@id': `${categoryUrl(c, locale)}#webpage`, url: categoryUrl(c, locale), name: c.title })),
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: ctx.categories.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: categoryUrl(c, locale), name: c.title })),
+            },
           },
-        },
-        breadcrumbs(GUIDES_URL, [['AltVision', homeUrl(DEFAULT_LOCALE)], ['Guides', GUIDES_URL]]),
-      ],
-    }),
-  }).replace('<div id="root"></div>', `<div id="root">${guideIndexBody()}</div>`)
-);
-// Topic pages, one per category
-for (const c of CATEGORIES) {
-  const url = categoryUrl(c);
-  const list = GUIDES.filter((g) => g.category === c.id);
-  const body = `<div class="prerender">
-${siteHeader(DEFAULT_LOCALE, EN)}
-<nav aria-label="Breadcrumb"><a href="/en/">AltVision</a> / <a href="/en/guides/">Guides</a></nav>
-<main><h1>${esc(c.title)}</h1><p>${esc(c.intro)}</p><img src="${c.image.src}" width="${c.image.width}" height="${c.image.height}" alt=""/>
-<ul>${list.map((g) => `<li><h2><a href="/en/guides/${g.slug}/">${esc(g.title)}</a></h2><p>${esc(g.description)}</p></li>`).join('')}</ul>
-<aside><h2>Other topics</h2><ul>${CATEGORIES.filter((o) => o.id !== c.id).map((o) => `<li><a href="/en/guides/${o.id}/">${esc(o.title)}</a></li>`).join('')}</ul></aside></main>
-</div>`;
-  const html = renderHead(template, {
-    locale: DEFAULT_LOCALE,
-    title: `${c.title} – Alt text guides – AltVision`,
-    description: `${c.description} ${list.length} practical guides from AltVision.`,
-    canonical: url,
-    extraHead: PRERENDER_STYLE + ldScript({
-      '@context': 'https://schema.org',
-      '@graph': [
-        ...siteGraph(EN_SITE),
-        {
-          '@type': 'CollectionPage',
-          '@id': `${url}#webpage`,
-          url,
-          name: c.title,
-          description: c.intro,
-          inLanguage: 'en',
-          isPartOf: { '@id': `${GUIDES_URL}#webpage` },
-          publisher: { '@id': ORG_ID },
-          breadcrumb: { '@id': `${url}#breadcrumb` },
-          primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${c.image.src}`, width: c.image.width, height: c.image.height },
-          hasPart: list.map((g) => ({ '@type': 'Article', '@id': `${guideUrl(g.slug)}#article`, url: guideUrl(g.slug), headline: g.title })),
-          mainEntity: {
-            '@type': 'ItemList',
-            itemListElement: list.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: guideUrl(g.slug), name: g.title })),
-          },
-        },
-        breadcrumbs(url, [['AltVision', homeUrl(DEFAULT_LOCALE)], ['Guides', GUIDES_URL], [c.title, url]]),
-      ],
-    }),
-  });
-  write(`${DEFAULT_LOCALE}/guides/${c.id}`, html.replace('<div id="root"></div>', `<div id="root">${body}</div>`));
-}
+          breadcrumbs(hubUrl, [['AltVision', homeUrl(locale)], [ui.label, hubUrl]]),
+        ],
+      }),
+    }).replace('<div id="root"></div>', `<div id="root">${guideIndexBody(ctx)}</div>`)
+  );
 
-for (const g of GUIDES) {
-  let html = renderHead(template, {
-    locale: DEFAULT_LOCALE,
-    title: `${g.title} – AltVision`,
-    description: g.description,
-    canonical: guideUrl(g.slug),
-    extraHead: PRERENDER_STYLE + ldScript(guideData(g)),
-  });
-  html = setMeta(html, 'property', 'og:type', 'article');
-  html = setMeta(html, 'property', 'article:published_time', g.published);
-  html = setMeta(html, 'property', 'article:modified_time', g.updated);
-  html = setMeta(html, 'property', 'article:author', 'https://cstate.se');
-  write(`${DEFAULT_LOCALE}/guides/${g.slug}`, html.replace('<div id="root"></div>', `<div id="root">${guideBody(g)}</div>`));
+  // Topic pages, one per category
+  for (const c of ctx.categories) {
+    const url = categoryUrl(c, locale);
+    const list = ctx.guides.filter((g) => g.category === c.id);
+    const html = renderHead(template, {
+      locale,
+      title: `${c.title} – ${ui.title} – AltVision`,
+      description: fmt(ui.categoryMetaDescription, { description: c.description }),
+      canonical: url,
+      extraHead: guideAlternates((l) => categoryUrl(c, l)) + PRERENDER_STYLE + ldScript({
+        '@context': 'https://schema.org',
+        '@graph': [
+          ...siteGraph(ctx.site),
+          {
+            '@type': 'CollectionPage',
+            '@id': `${url}#webpage`,
+            url,
+            name: c.title,
+            description: c.intro,
+            inLanguage: locale,
+            isPartOf: { '@id': `${hubUrl}#webpage` },
+            publisher: { '@id': ORG_ID },
+            breadcrumb: { '@id': `${url}#breadcrumb` },
+            primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${c.image.src}`, width: c.image.width, height: c.image.height },
+            hasPart: list.map((g) => ({ '@type': 'Article', '@id': `${guideUrl(g.slug, locale)}#article`, url: guideUrl(g.slug, locale), headline: g.title })),
+            mainEntity: {
+              '@type': 'ItemList',
+              itemListElement: list.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: guideUrl(g.slug, locale), name: g.title })),
+            },
+          },
+          breadcrumbs(url, [['AltVision', homeUrl(locale)], [ui.label, hubUrl], [c.title, url]]),
+        ],
+      }),
+    });
+    write(`${locale}/guides/${c.id}`, html.replace('<div id="root"></div>', `<div id="root">${categoryBody(ctx, c)}</div>`));
+  }
+
+  for (const g of ctx.guides) {
+    let html = renderHead(template, {
+      locale,
+      title: `${g.title} – AltVision`,
+      description: g.description,
+      canonical: guideUrl(g.slug, locale),
+      extraHead: guideAlternates((l) => guideUrl(g.slug, l)) + PRERENDER_STYLE + ldScript(guideData(ctx, g)),
+    });
+    html = setMeta(html, 'property', 'og:type', 'article');
+    html = setMeta(html, 'property', 'article:published_time', g.published);
+    html = setMeta(html, 'property', 'article:modified_time', g.updated);
+    html = setMeta(html, 'property', 'article:author', 'https://cstate.se');
+    write(`${locale}/guides/${g.slug}`, html.replace('<div id="root"></div>', `<div id="root">${guideBody(ctx, g)}</div>`));
+  }
 }
 
 // The root shell (also nginx's fallback for unknown paths) carries English
@@ -677,18 +756,23 @@ const urls = [
   ...LOCALES.map(
     (l) => `  <url>\n    <loc>${homeUrl(l)}</loc>\n    <lastmod>${lastmod(`public/locales/${l}`, 'src')}</lastmod>${alternates}${homeImages}\n  </url>`
   ),
-  `  <url>\n    <loc>${GUIDES_URL}</loc>\n    <lastmod>${GUIDES.map((g) => g.updated).sort().pop()}</lastmod>\n  </url>`,
-  ...CATEGORIES.map(
-    (c) =>
-      `  <url>\n    <loc>${categoryUrl(c)}</loc>\n    <lastmod>${GUIDES.filter((g) => g.category === c.id).map((g) => g.updated).sort().pop()}</lastmod>` +
-      `\n    <image:image><image:loc>${SITE}${c.image.src}</image:loc></image:image>\n  </url>`
-  ),
-  ...GUIDES.map(
-    (g) =>
-      `  <url>\n    <loc>${guideUrl(g.slug)}</loc>\n    <lastmod>${g.updated}</lastmod>` +
-      figuresOf(g).map((f) => `\n    <image:image><image:loc>${SITE}${f.src}</image:loc></image:image>`).join('') +
-      `\n  </url>`
-  ),
+  ...GUIDE_LOCALES.flatMap((l) => [
+    `  <url>\n    <loc>${guidesUrl(l)}</loc>\n    <lastmod>${GUIDES.map((g) => g.updated).sort().pop()}</lastmod>` +
+      `${sitemapAlternates(guideAlternates((x) => guidesUrl(x)))}\n  </url>`,
+    ...CATEGORIES.map(
+      (c) =>
+        `  <url>\n    <loc>${categoryUrl(c, l)}</loc>\n    <lastmod>${GUIDES.filter((g) => g.category === c.id).map((g) => g.updated).sort().pop()}</lastmod>` +
+        `${sitemapAlternates(guideAlternates((x) => categoryUrl(c, x)))}` +
+        `\n    <image:image><image:loc>${SITE}${c.image.src}</image:loc></image:image>\n  </url>`
+    ),
+    ...GUIDES.map(
+      (g) =>
+        `  <url>\n    <loc>${guideUrl(g.slug, l)}</loc>\n    <lastmod>${g.updated}</lastmod>` +
+        `${sitemapAlternates(guideAlternates((x) => guideUrl(g.slug, x)))}` +
+        figuresOf(g).map((f) => `\n    <image:image><image:loc>${SITE}${f.src}</image:loc></image:image>`).join('') +
+        `\n  </url>`
+    ),
+  ]),
   `  <url>\n    <loc>${SITE}/en/terms/</loc>\n    <lastmod>${lastmod('src/components/TermsOfUse.tsx')}</lastmod>\n  </url>`,
   `  <url>\n    <loc>${SITE}/en/privacy/</loc>\n    <lastmod>${lastmod('src/components/PrivacyPolicy.tsx')}</lastmod>\n  </url>`,
 ];
@@ -747,7 +831,7 @@ ${GUIDES.map((g) => `- [${g.title}](${guideUrl(g.slug)}): ${inlineText(g.summary
 ## Pages
 
 - [Home (English)](${homeUrl('en')})
-- [Alt text guides](${GUIDES_URL})
+- [Alt text guides](${GUIDES_URL})${GUIDE_LOCALES.length > 1 ? `, also in ${GUIDE_LOCALES.length - 1} other languages at /<language>/guides/` : ''}
 ${CATEGORIES.map((c) => `- [${c.title}](${categoryUrl(c)}): ${c.description}`).join('\n')}
 - [Terms of use](${SITE}/en/terms/)
 - [Privacy policy](${SITE}/en/privacy/)
@@ -769,7 +853,7 @@ fs.writeFileSync(
 );
 
 console.log(
-  `prerender: ${LOCALES.length} locales, ${GUIDES.length} guides, sitemap.xml (${urls.length} URLs), llms.txt, llms-full.txt` +
+  `prerender: ${LOCALES.length} locales, ${GUIDES.length} guides in ${GUIDE_LOCALES.length} languages, sitemap.xml (${urls.length} URLs), llms.txt, llms-full.txt` +
     ` · WordPress ${STORE_INFO.wp.softwareVersion || '?'}, extension ${STORE_INFO.ext.softwareVersion || '?'}`
 );
 };

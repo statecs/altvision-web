@@ -158,5 +158,46 @@
     "error": "Lỗi",
     "retry": "Thử lại",
     "readMore": "đọc thêm"
+  },
+  "guides": {
+    "label": "Hướng dẫn",
+    "title": "Hướng dẫn về alt text",
+    "intro": "Hướng dẫn thực tế về cách viết, kiểm tra và tạo alt text (văn bản thay thế) — cho trang WordPress, việc tuân thủ WCAG và công việc web hằng ngày.",
+    "metaDescription": "Hướng dẫn thực tế về cách viết, kiểm tra và tạo alt text cho WordPress, việc tuân thủ WCAG và công việc web hằng ngày.",
+    "searchLabel": "Tìm trong các hướng dẫn",
+    "searchPlaceholder": "Tìm hướng dẫn — thử “WordPress”, “biểu đồ” hoặc “WCAG”",
+    "clearSearch": "Xóa tìm kiếm",
+    "resultCount": "Kết quả cho “{{query}}”: {{count}}",
+    "noResults": "Không có hướng dẫn nào khớp với “{{query}}”. Hãy thử từ khóa rộng hơn, hoặc",
+    "browseTopics": "xem theo chủ đề",
+    "guideCount": "Số hướng dẫn: {{count}}",
+    "otherTopics": "Chủ đề khác",
+    "updated": "Cập nhật",
+    "minRead": "Đọc trong {{count}} phút",
+    "onThisPage": "Trong trang này",
+    "questions": "Câu hỏi",
+    "moreIn": "Thêm trong mục {{category}}",
+    "otherGuides": "Hướng dẫn khác",
+    "notFound": "Không tìm thấy hướng dẫn",
+    "seeAll": "Xem tất cả hướng dẫn",
+    "weak": "Chưa tốt",
+    "better": "Tốt hơn",
+    "categoryMetaDescription": "{{description}} Hướng dẫn thực tế từ AltVision.",
+    "translatedNotice": "Hướng dẫn này được dịch từ tiếng Anh với sự hỗ trợ của AI.",
+    "readOriginal": "Đọc bản gốc",
+    "topics": {
+      "writing": {
+        "title": "Viết alt text",
+        "description": "Nên viết gì cho ảnh chụp, hình ảnh trang trí, biểu đồ và chú thích."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, cửa hàng và SEO",
+        "description": "Thêm alt text trong WordPress, mô tả ảnh sản phẩm và tìm kiếm hình ảnh."
+      },
+      "standards-testing": {
+        "title": "Tiêu chuẩn và kiểm tra",
+        "description": "WCAG và Đạo luật Hỗ trợ Tiếp cận Châu Âu yêu cầu gì, và cách kiểm tra một trang web."
+      }
+    }
   }
 }

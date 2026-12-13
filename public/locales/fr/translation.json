@@ -158,5 +158,46 @@
     "error": "Erreur",
     "retry": "Réessayer",
     "readMore": "lire la suite"
+  },
+  "guides": {
+    "label": "Guides",
+    "title": "Guides sur le texte alternatif",
+    "intro": "Des guides pratiques pour rédiger, vérifier et générer du texte alternatif — pour les sites WordPress, la conformité WCAG et le travail quotidien sur le web.",
+    "metaDescription": "Des guides pratiques pour rédiger, vérifier et générer du texte alternatif pour WordPress, la conformité WCAG et le travail quotidien sur le web.",
+    "searchLabel": "Rechercher dans les guides",
+    "searchPlaceholder": "Rechercher un guide — essayez « WordPress », « graphique » ou « WCAG »",
+    "clearSearch": "Effacer la recherche",
+    "resultCount": "Résultats pour « {{query}} » : {{count}}",
+    "noResults": "Aucun guide ne correspond à « {{query}} ». Essayez un terme plus général, ou",
+    "browseTopics": "parcourez les thèmes",
+    "guideCount": "Guides : {{count}}",
+    "otherTopics": "Autres thèmes",
+    "updated": "Mis à jour",
+    "minRead": "Lecture : {{count}} min",
+    "onThisPage": "Sur cette page",
+    "questions": "Questions",
+    "moreIn": "Plus de guides : {{category}}",
+    "otherGuides": "Autres guides",
+    "notFound": "Guide introuvable",
+    "seeAll": "Voir tous les guides",
+    "weak": "Insuffisant",
+    "better": "Mieux",
+    "categoryMetaDescription": "{{description}} Des guides pratiques par AltVision.",
+    "translatedNotice": "Ce guide a été traduit de l'anglais avec l'aide de l'IA.",
+    "readOriginal": "Lire la version originale",
+    "topics": {
+      "writing": {
+        "title": "Rédiger le texte alternatif",
+        "description": "Ce qu'il faut écrire pour les photos, les images décoratives, les graphiques et les légendes."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, boutiques en ligne et SEO",
+        "description": "Ajouter du texte alternatif dans WordPress, décrire des photos de produits et apparaître dans la recherche d'images."
+      },
+      "standards-testing": {
+        "title": "Normes et vérification",
+        "description": "Ce qu'exigent les WCAG et l'European Accessibility Act, et comment vérifier un site."
+      }
+    }
   }
 }

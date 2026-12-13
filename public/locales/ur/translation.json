@@ -158,5 +158,46 @@
     "error": "خرابی",
     "retry": "دوبارہ کوشش کریں",
     "readMore": "مزید پڑھیں"
+  },
+  "guides": {
+    "label": "گائیڈز",
+    "title": "آلٹ ٹیکسٹ گائیڈز",
+    "intro": "آلٹ ٹیکسٹ لکھنے، جانچنے اور تیار کرنے کے لیے عملی گائیڈز — WordPress سائٹس، WCAG کی تعمیل اور روزمرہ ویب کام کے لیے۔",
+    "metaDescription": "WordPress، WCAG کی تعمیل اور روزمرہ ویب کام کے لیے آلٹ ٹیکسٹ لکھنے، جانچنے اور تیار کرنے کی عملی گائیڈز۔",
+    "searchLabel": "گائیڈز میں تلاش کریں",
+    "searchPlaceholder": "گائیڈز تلاش کریں — مثلاً “WordPress”، “چارٹ” یا “WCAG”",
+    "clearSearch": "تلاش صاف کریں",
+    "resultCount": "“{{query}}” کے نتائج: {{count}}",
+    "noResults": "“{{query}}” سے کوئی گائیڈ نہیں ملتی۔ کوئی عام لفظ آزمائیں، یا",
+    "browseTopics": "موضوعات دیکھیں",
+    "guideCount": "گائیڈز: {{count}}",
+    "otherTopics": "دیگر موضوعات",
+    "updated": "تازہ کاری",
+    "minRead": "مطالعے کا وقت: {{count}} منٹ",
+    "onThisPage": "اس صفحے پر",
+    "questions": "سوالات",
+    "moreIn": "{{category}} میں مزید",
+    "otherGuides": "دیگر گائیڈز",
+    "notFound": "گائیڈ نہیں ملی",
+    "seeAll": "تمام گائیڈز دیکھیں",
+    "weak": "کمزور",
+    "better": "بہتر",
+    "categoryMetaDescription": "{{description}} AltVision کی عملی گائیڈز۔",
+    "translatedNotice": "یہ گائیڈ AI کی مدد سے انگریزی سے ترجمہ کی گئی ہے۔",
+    "readOriginal": "اصل انگریزی متن پڑھیں",
+    "topics": {
+      "writing": {
+        "title": "آلٹ ٹیکسٹ لکھنا",
+        "description": "تصاویر، آرائشی تصاویر، چارٹس اور کیپشنز کے لیے کیا لکھیں۔"
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress، آن لائن اسٹورز اور SEO",
+        "description": "WordPress میں آلٹ ٹیکسٹ شامل کرنا، پروڈکٹ کی تصاویر کی وضاحت، اور امیج سرچ۔"
+      },
+      "standards-testing": {
+        "title": "معیارات اور جانچ",
+        "description": "WCAG اور European Accessibility Act کیا تقاضا کرتے ہیں، اور کسی سائٹ کو کیسے جانچیں۔"
+      }
+    }
   }
 }

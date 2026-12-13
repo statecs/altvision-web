@@ -158,5 +158,46 @@
     "error": "エラー",
     "retry": "再試行",
     "readMore": "続きを読む"
+  },
+  "guides": {
+    "label": "ガイド",
+    "title": "代替テキスト（alt テキスト）ガイド",
+    "intro": "代替テキストの書き方、チェック方法、生成方法をまとめた実践ガイドです。WordPress サイト、WCAG への準拠、日々の Web 制作に役立ちます。",
+    "metaDescription": "WordPress、WCAG への準拠、日々の Web 制作のために、代替テキストを書く・チェックする・生成するための実践ガイド。",
+    "searchLabel": "ガイドを検索",
+    "searchPlaceholder": "ガイドを検索（例：「WordPress」「グラフ」「WCAG」）",
+    "clearSearch": "検索をクリア",
+    "resultCount": "「{{query}}」の検索結果：{{count}}件",
+    "noResults": "「{{query}}」に一致するガイドは見つかりませんでした。もっと幅広い語句で検索するか、",
+    "browseTopics": "トピックから探してください",
+    "guideCount": "ガイド：{{count}}件",
+    "otherTopics": "その他のトピック",
+    "updated": "更新日",
+    "minRead": "約{{count}}分で読めます",
+    "onThisPage": "このページの内容",
+    "questions": "よくある質問",
+    "moreIn": "「{{category}}」のその他のガイド",
+    "otherGuides": "その他のガイド",
+    "notFound": "ガイドが見つかりません",
+    "seeAll": "すべてのガイドを見る",
+    "weak": "改善が必要",
+    "better": "より良い例",
+    "categoryMetaDescription": "{{description}} AltVision による実践ガイド。",
+    "translatedNotice": "このガイドは AI の支援を受けて英語から翻訳されました。",
+    "readOriginal": "原文（英語）を読む",
+    "topics": {
+      "writing": {
+        "title": "代替テキストの書き方",
+        "description": "写真、装飾画像、グラフ、キャプションに何を書くか。"
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress、オンラインストア、SEO",
+        "description": "WordPress での代替テキストの追加、商品写真の説明、画像検索。"
+      },
+      "standards-testing": {
+        "title": "基準とチェック",
+        "description": "WCAG と欧州アクセシビリティ法が求めること、そしてサイトのチェック方法。"
+      }
+    }
   }
 }

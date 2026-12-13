@@ -158,5 +158,46 @@
     "error": "Feil",
     "retry": "Prøv igjen",
     "readMore": "les mer"
+  },
+  "guides": {
+    "label": "Veiledninger",
+    "title": "Veiledninger om alt-tekst",
+    "intro": "Praktiske veiledninger for å skrive, kontrollere og generere alt-tekst – for WordPress-nettsteder, WCAG-samsvar og vanlig nettarbeid.",
+    "metaDescription": "Praktiske veiledninger for å skrive, kontrollere og generere alt-tekst for WordPress, WCAG-samsvar og vanlig nettarbeid.",
+    "searchLabel": "Søk i veiledningene",
+    "searchPlaceholder": "Søk i veiledningene – prøv «WordPress», «diagram» eller «WCAG»",
+    "clearSearch": "Tøm søket",
+    "resultCount": "Treff for «{{query}}»: {{count}}",
+    "noResults": "Ingen veiledninger samsvarer med «{{query}}». Prøv et bredere søkeord, eller",
+    "browseTopics": "bla gjennom emnene",
+    "guideCount": "Veiledninger: {{count}}",
+    "otherTopics": "Andre emner",
+    "updated": "Oppdatert",
+    "minRead": "Lesetid: {{count}} min",
+    "onThisPage": "På denne siden",
+    "questions": "Spørsmål",
+    "moreIn": "Mer i {{category}}",
+    "otherGuides": "Andre veiledninger",
+    "notFound": "Fant ikke veiledningen",
+    "seeAll": "Se alle veiledningene",
+    "weak": "Svak",
+    "better": "Bedre",
+    "categoryMetaDescription": "{{description}} Praktiske veiledninger fra AltVision.",
+    "translatedNotice": "Denne veiledningen er oversatt fra engelsk ved hjelp av KI.",
+    "readOriginal": "Les originalen",
+    "topics": {
+      "writing": {
+        "title": "Skrive alt-tekst",
+        "description": "Hva du skal skrive for fotografier, dekorative bilder, diagrammer og bildetekster."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, nettbutikker og SEO",
+        "description": "Legge til alt-tekst i WordPress, beskrive produktbilder og bildesøk."
+      },
+      "standards-testing": {
+        "title": "Standarder og testing",
+        "description": "Hva WCAG og European Accessibility Act krever, og hvordan du kontrollerer et nettsted."
+      }
+    }
   }
 }

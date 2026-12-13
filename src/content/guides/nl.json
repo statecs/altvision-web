@@ -1,0 +1,988 @@
+{
+  "source": {
+    "shared": "be39e0720ea4d2e7",
+    "how-to-add-alt-text-in-wordpress": "cb2eff85ea0dfa42",
+    "wcag-alt-text-requirements": "a977e6fdd405143a",
+    "how-to-write-good-alt-text": "7b858294ff7af31d",
+    "find-missing-alt-text": "ee28bd32016edc37",
+    "decorative-images-empty-alt-text": "fcda37a53017ba09",
+    "alt-text-for-seo": "af4c31a9fdae6fe7",
+    "alt-text-for-product-images": "3475f1ccc24c7a41",
+    "alt-text-for-charts-and-graphs": "736d8dd9b51acdc9",
+    "alt-text-vs-caption-vs-title": "cdf48546274121fd",
+    "european-accessibility-act-images": "375fa0a81b4f595e"
+  },
+  "categories": [
+    {
+      "id": "writing",
+      "title": "Alt-tekst schrijven",
+      "description": "Wat je schrijft bij foto's, decoratieve afbeeldingen, grafieken en bijschriften.",
+      "image": {
+        "src": "/illustrations/category-writing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Goede alt-tekst zegt wat een afbeelding betekent op de pagina waar ze staat. Deze handleidingen behandelen de alledaagse gevallen: foto's, decoratieve afbeeldingen die overgeslagen moeten worden, grafieken en infographics, en het verschil tussen alt-tekst, bijschriften en titels."
+    },
+    {
+      "id": "wordpress-stores-seo",
+      "title": "WordPress, webshops en SEO",
+      "description": "Alt-tekst toevoegen in WordPress, productfoto's beschrijven en gevonden worden in afbeeldingen zoeken.",
+      "image": {
+        "src": "/illustrations/category-wordpress-stores-seo.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "De meeste afbeeldingen staan in een CMS of een webshop. Deze handleidingen laten zien waar je alt-tekst invult in WordPress, hoe je productfoto's in een hele catalogus beschrijft en hoe alt-tekst helpt om afbeeldingen in zoekresultaten te laten verschijnen."
+    },
+    {
+      "id": "standards-testing",
+      "title": "Normen en testen",
+      "description": "Wat WCAG en de European Accessibility Act vereisen, en hoe je een site controleert.",
+      "image": {
+        "src": "/illustrations/category-standards-testing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Wat de regels vragen en hoe je controleert of je eraan voldoet: WCAG-succescriterium 1.1.1, de European Accessibility Act en snelle manieren om afbeeldingen zonder alt-tekst te vinden."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "how-to-add-alt-text-in-wordpress",
+      "title": "Zo voeg je alt-tekst toe aan afbeeldingen in WordPress",
+      "description": "Voeg alt-tekst handmatig toe in de WordPress-mediabibliotheek en de blokeditor, of genereer die automatisch voor nieuwe en bestaande afbeeldingen met de AltVision-plugin.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "In WordPress stel je alt-tekst in via het veld Alternatieve tekst van een afbeelding — in de mediabibliotheek of in de zijbalk van het Afbeelding-blok. De gratis AltVision-plugin voegt op beide plekken een knop Generate Alt Text toe, schrijft beschrijvingen op basis van de afbeelding en de tekst eromheen, en toont alle afbeeldingen zonder alt-tekst op één plek.",
+      "sections": [
+        {
+          "heading": "Alt-tekst handmatig toevoegen",
+          "blocks": [
+            {
+              "p": "WordPress slaat alt-tekst per afbeelding op. Je kunt die op twee plekken instellen:"
+            },
+            {
+              "ol": [
+                "**Mediabibliotheek:** ga naar Media → Bibliotheek, klik op een afbeelding en vul het veld Alternatieve tekst in bij de bijlagedetails. Dit wordt de standaardwaarde telkens als de afbeelding wordt ingevoegd.",
+                "**Blokeditor:** selecteer een Afbeelding-blok, open de zijbalk met blokinstellingen en bewerk het veld Alternatieve tekst. Dit geldt alleen voor die ene plek waar de afbeelding staat."
+              ]
+            },
+            {
+              "p": "De twee staan los van elkaar: een Afbeelding-blok houdt de alt-tekst die het had toen de afbeelding werd ingevoegd. Pas je een afbeelding later aan in de mediabibliotheek, controleer dan de berichten die haar al gebruiken."
+            },
+            {
+              "p": "Laat het veld alleen leeg bij puur decoratieve afbeeldingen — WordPress voert dan `alt=\"\"` uit en schermlezers slaan de afbeelding over. Zie [WCAG-eisen voor alt-tekst](/en/guides/wcag-alt-text-requirements/) voor wanneer dat correct is."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/wordpress-alt-text-fields.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Twee WordPress-schermen. Links: de bijlagedetails van bridge.jpg in de mediabibliotheek, met het veld Alternatieve tekst ingevuld als \"Hardlopers steken een brug over\". Rechts: een Afbeelding-blok in de editor, met dezelfde alt-tekst in de zijbalk van het blok.",
+                "caption": "De mediabibliotheek bepaalt de standaard-alt-tekst; het Afbeelding-blok bepaalt die voor één plek."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Alt-tekst genereren met de AltVision-plugin",
+          "blocks": [
+            {
+              "p": "[AltVision – AI Alt Text Generator](https://wordpress.org/plugins/altvision-ai-alt-text-generator/) is een gratis plugin uit de pluginmap van WordPress.org. De plugin kijkt naar de afbeelding en naar de koppen, alinea's en bijschriften in de buurt op de pagina, zodat de beschrijving past bij de rol van de afbeelding in de inhoud."
+            },
+            {
+              "ol": [
+                "Ga in je dashboard naar Plugins → Nieuwe plugin, zoek naar **AltVision**, installeer en activeer de plugin. Voor de gratis versie is geen API-sleutel nodig.",
+                "Open **Instellingen → AltVision** om de standaardtaal voor gegenereerde alt-tekst te kiezen (31 talen worden ondersteund) en om in te stellen of omringende paginatekst als context wordt gebruikt.",
+                "Open in de mediabibliotheek een afbeelding en klik op **Generate Alt Text** (alt-tekst genereren). Selecteer in de blokeditor een Afbeelding-blok en gebruik **Generate alternative text** in het paneel Alt Text Generator in de zijbalk.",
+                "Lees het voorstel en pas het zo nodig aan — het wordt opgeslagen in het veld Alternatieve tekst van de afbeelding, net als alt-tekst die je zelf typt."
+              ]
+            },
+            {
+              "p": "De plugin werkt ook in de Elementor-editor en met afbeeldingen die via een CDN worden geleverd, zolang de URL van de afbeelding openbaar toegankelijk is. Hij ondersteunt JPG, PNG, WebP, GIF en AVIF."
+            }
+          ]
+        },
+        {
+          "heading": "Alt-tekst in de hele mediabibliotheek herstellen",
+          "blocks": [
+            {
+              "p": "AltVision voegt een item **Alt Text Manager** toe aan het beheermenu. Dat toont elke afbeelding met de huidige alt-tekst en een voorstel, met tellingen voor alle bestanden, de bestanden met alt-tekst en de bestanden zonder."
+            },
+            {
+              "ul": [
+                "Klik op **No Alt Text** om precies te zien welke afbeeldingen werk nodig hebben.",
+                "Selecteer afbeeldingen, genereer voorgestelde alt-tekst, beoordeel die in de tabel en pas de voorstellen toe die je accepteert.",
+                "Premiumabonnementen verwerken veel afbeeldingen tegelijk, inclusief de hele bibliotheek, en kunnen automatisch alt-tekst genereren bij het uploaden van een afbeelding."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Limieten van gratis en premium",
+          "blocks": [
+            {
+              "p": "De gratis plugin genereert alt-tekst voor 10 afbeeldingen per dag, één tegelijk. Premium verhoogt dat naar 500 afbeeldingen per dag en voegt bulkverwerking, genereren bij uploaden en een eigen schrijfstijl toe. Je kunt ook credits kopen zonder abonnement."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Waar staat het veld voor alt-tekst in WordPress?",
+          "a": "Open in de mediabibliotheek een afbeelding en gebruik het veld Alternatieve tekst bij de bijlagedetails. Selecteer in de blokeditor het Afbeelding-blok en zoek Alternatieve tekst in de zijbalk met blokinstellingen."
+        },
+        {
+          "q": "Worden bestaande berichten bijgewerkt als ik de alt-tekst in de mediabibliotheek wijzig?",
+          "a": "Nee. Een Afbeelding-blok houdt de alt-tekst die het had toen de afbeelding werd ingevoegd. Werk het blok in elk bericht bij, of voeg de afbeelding opnieuw in."
+        },
+        {
+          "q": "Kan WordPress automatisch alt-tekst genereren?",
+          "a": "Niet uit zichzelf. Een plugin zoals AltVision genereert alt-tekst op basis van de afbeelding en de omringende inhoud, per afbeelding of, met een premiumabonnement, automatisch bij het uploaden en in bulk."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "wcag-alt-text-requirements",
+      "title": "WCAG-eisen voor alt-tekst uitgelegd",
+      "description": "Wat WCAG-succescriterium 1.1.1 vereist voor alt-tekst bij afbeeldingen: informatieve, decoratieve, functionele, tekst- en complexe afbeeldingen, met voorbeelden en veelgemaakte fouten.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "WCAG-succescriterium 1.1.1 Niet-tekstuele content (niveau A) vereist dat elke afbeelding die informatie overbrengt een tekstalternatief heeft dat hetzelfde doel dient. Decoratieve afbeeldingen moeten met een leeg alt-attribuut (alt=\"\") worden verborgen voor hulptechnologie. De regel is hetzelfde in WCAG 2.1 en 2.2.",
+      "sections": [
+        {
+          "heading": "Wat succescriterium 1.1.1 zegt",
+          "blocks": [
+            {
+              "p": "1.1.1 Niet-tekstuele content is een criterium op niveau A, het meest basale niveau van WCAG-conformiteit. Alle niet-tekstuele content die aan de gebruiker wordt getoond, heeft een tekstalternatief nodig dat een gelijkwaardig doel dient, met een paar uitzonderingen zoals decoratie, CAPTCHA's en toetsen. Voor afbeeldingen op het web is het tekstalternatief bijna altijd het `alt`-attribuut."
+            },
+            {
+              "p": "Toegankelijkheidswetten en -normen die verwijzen naar WCAG 2.1 of 2.2 niveau AA — zoals EN 301 549 onder de European Accessibility Act en de ADA Title II-regel van het Amerikaanse ministerie van Justitie — omvatten 1.1.1, omdat niveau AA alle criteria van niveau A bevat."
+            }
+          ]
+        },
+        {
+          "heading": "Wat je schrijft per soort afbeelding",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/wcag-image-types.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Vijf soorten afbeeldingen en wat WCAG 1.1.1 voor elk vraagt. Informatief: beschrijf wat ze laat zien. Decoratief: lege alt. Functioneel, zoals een zoekknop: zeg wat ze doet. Tekst in een afbeelding, zoals een uitverkoopbanner: herhaal de tekst. Complex, zoals een grafiek: korte alt plus de gegevens in de pagina.",
+                "caption": "Wat je per soort afbeelding schrijft volgens WCAG 1.1.1."
+              }
+            },
+            {
+              "ul": [
+                "**Informatieve afbeeldingen** (foto's, illustraties die betekenis toevoegen): beschrijf wat de afbeelding in de context overbrengt. `alt=\"Vrijwilligers planten bomen langs de rivieroever\"`",
+                "**Decoratieve afbeeldingen** (scheidingslijnen, sierelementen op de achtergrond, afbeeldingen waarvan de inhoud al in de tekst ernaast staat): gebruik een lege alt, `alt=\"\"`. Laat het attribuut niet weg.",
+                "**Functionele afbeeldingen** (een afbeelding die een link of knop is): beschrijf de actie of bestemming, niet het beeld. Een knop met een vergrootglas krijgt `alt=\"Zoeken\"`; een logo dat naar de homepage linkt krijgt `alt=\"AltVision homepage\"`.",
+                "**Afbeeldingen van tekst**: de alt-tekst bevat dezelfde woorden. Gebruik waar mogelijk echte tekst — 1.4.5 Afbeeldingen van tekst (AA) vraagt dat van je.",
+                "**Complexe afbeeldingen** (grafieken, diagrammen, kaarten): geef een korte alt die zegt wat de afbeelding is en wat de kern is, en zet de volledige gegevens of uitleg in tekst of een tabel in de buurt."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Veelgemaakte fouten",
+          "blocks": [
+            {
+              "ul": [
+                "**Ontbrekend alt-attribuut.** Schermlezers vallen dan vaak terug op het voorlezen van de bestandsnaam, zoals \"IMG underscore 4021 punt JPEG\".",
+                "**Alt-tekst die niet bij het doel past,** zoals de kleuren van een logo beschrijven in plaats van de naam van het bedrijf waar het naartoe linkt.",
+                "**Bestandsnamen of zoekwoorden als alt-tekst**, zoals `alt=\"hero-banner-final-v2\"` of een lijst SEO-termen.",
+                "**Overbodige formuleringen** zoals \"afbeelding van\" of \"foto van\" — schermlezers melden al dat het om een afbeelding gaat.",
+                "**Het bijschrift letterlijk herhalen** in de alt, zodat schermlezergebruikers het twee keer horen."
+              ]
+            },
+            {
+              "p": "WCAG stelt geen maximale lengte. Houd alt-tekst to the point — meestal één zin — en verplaats langere uitleg naar de pagina."
+            }
+          ]
+        },
+        {
+          "heading": "Zo controleer je een pagina op 1.1.1",
+          "blocks": [
+            {
+              "p": "Automatische checkers kunnen afbeeldingen zonder alt-attribuut vinden, maar alleen een mens kan beoordelen of de alt-tekst hetzelfde doel dient als de afbeelding. Een praktische werkwijze is om de ontbrekende automatisch te vinden en daarna elke afbeelding in haar context te beoordelen. [Zo vind je ontbrekende alt-tekst op een website](/en/guides/find-missing-alt-text/) behandelt beide."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is alt-tekst verplicht volgens WCAG?",
+          "a": "Ja. Succescriterium 1.1.1 Niet-tekstuele content (niveau A) vereist een tekstalternatief voor elke afbeelding die informatie overbrengt, en een lege alt (alt=\"\") voor decoratieve afbeeldingen."
+        },
+        {
+          "q": "Moeten decoratieve afbeeldingen alt-tekst hebben?",
+          "a": "Ze moeten een leeg alt-attribuut hebben, alt=\"\", zodat schermlezers ze overslaan. Het attribuut helemaal weglaten is een fout, omdat veel schermlezers dan de bestandsnaam voorlezen."
+        },
+        {
+          "q": "Hoe lang moet alt-tekst zijn volgens WCAG?",
+          "a": "WCAG stelt geen tekenlimiet. Schrijf de kortste tekst die hetzelfde doel dient als de afbeelding, meestal één zin, en zet langere beschrijvingen van complexe afbeeldingen in de pagina zelf."
+        },
+        {
+          "q": "Heeft WCAG 2.2 de regels voor alt-tekst veranderd?",
+          "a": "Nee. Succescriterium 1.1.1 is niet veranderd tussen WCAG 2.0, 2.1 en 2.2."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "how-to-write-good-alt-text",
+      "title": "Zo schrijf je goede alt-tekst, met voorbeelden",
+      "description": "Praktische regels voor alt-tekst die schermlezergebruikers en afbeeldingen zoeken helpt: begin met wat telt, gebruik de context en laat 'afbeelding van' weg. Met voorbeelden van voor en na.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Goede alt-tekst zegt wat de afbeelding op die pagina betekent, niet alles wat erop staat. Begin met het belangrijkste detail, houd het bij ongeveer één zin, laat de omringende inhoud bepalen wat telt en laat \"afbeelding van\" weg. Dezelfde foto kan op verschillende pagina's een andere alt-tekst nodig hebben.",
+      "sections": [
+        {
+          "heading": "Zes regels voor de meeste afbeeldingen",
+          "blocks": [
+            {
+              "ol": [
+                "**Beschrijf het doel, niet de pixels.** Vraag je af: wat mist de lezer als de afbeelding er niet was?",
+                "**Gebruik de context.** Een foto van een rode bank heeft op een productpagina van een meubelzaak een andere alt-tekst nodig dan in een artikel over verlichting in huis.",
+                "**Begin met wat telt.** Schermlezergebruikers kunnen niet scannen, dus zet het belangrijkste onderwerp vooraan.",
+                "**Houd het kort.** Meestal één zin. Lange uitleg hoort in de pagina zelf.",
+                "**Laat \"afbeelding van\" en \"foto van\" weg.** Zeg alleen \"Screenshot\", \"Illustratie\" of \"Grafiek\" als de vorm zelf ertoe doet.",
+                "**Neem tekst uit de afbeelding over.** Staan er woorden in de afbeelding die mensen nodig hebben, zet ze dan in de alt."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/same-image-different-alt.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Eén foto van een rode bank met twee verschillende alt-teksten. Op een productpagina van een meubelzaak: \"Rode fluwelen driezitsbank met ronde armleuningen\". In een artikel over verlichting: \"Middagzon valt door een hoog raam over de bank\".",
+                "caption": "De pagina rond een afbeelding bepaalt wat de alt-tekst moet zeggen."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Voor en na",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Productpagina van een regenjas",
+                  "bad": "IMG_4021.jpg",
+                  "good": "Donkerblauwe regenjas met opgezette capuchon, van opzij gezien zodat de waterdichte rits zichtbaar is"
+                },
+                {
+                  "context": "Nieuwsartikel over een stadsmarathon",
+                  "bad": "Afbeelding van mensen die rennen",
+                  "good": "Hardlopers steken de Västerbron-brug over tijdens de marathon van Stockholm"
+                },
+                {
+                  "context": "Logo in de header, met een link naar de homepage",
+                  "bad": "Logo met blauwe cirkel",
+                  "good": "AltVision homepage"
+                },
+                {
+                  "context": "Staafdiagram in een kwartaalrapport",
+                  "bad": "Grafiek",
+                  "good": "Staafdiagram: het aantal aanmeldingen groeide in Q3 elke maand, van 1.200 in juli tot 2.050 in september"
+                },
+                {
+                  "context": "Decoratieve golfvormige scheidingslijn tussen secties",
+                  "bad": "Blauwe golfafbeelding",
+                  "good": "(leeg) alt=\"\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Alt-tekst en SEO",
+          "blocks": [
+            {
+              "p": "Zoekmachines gebruiken alt-tekst om afbeeldingen te begrijpen, dus nauwkeurige alt-tekst helpt ook bij afbeeldingen zoeken. Beschrijf de afbeelding op een natuurlijke manier en neem een relevante term op als die echt past — lijstjes met zoekwoorden zijn vervelend voor schermlezergebruikers en helpen je ranking niet."
+            },
+            {
+              "p": "Met AltVision kun je vooraf eigen SEO-zoekwoorden opgeven. Die worden alleen in de beschrijving verwerkt waar ze natuurlijk lezen."
+            }
+          ]
+        },
+        {
+          "heading": "Alt-tekst op grote schaal schrijven",
+          "blocks": [
+            {
+              "p": "Op een echte site is de hoeveelheid het lastige deel. AltVision leest elke afbeelding samen met de koppen, alinea's en bijschriften eromheen — precies de context die deze regels je vragen te gebruiken — en schrijft een eerste versie in elk van 31 talen. Controleer de voorstellen: het doel is binnen enkele seconden een goede eerste versie, waarbij een mens beslist wat er online gaat."
+            },
+            {
+              "p": "Lees [hoe je alt-tekst toevoegt in WordPress](/en/guides/how-to-add-alt-text-in-wordpress/), of probeer de generator op de [homepage van AltVision](/en/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wat maakt alt-tekst goed?",
+          "a": "Goede alt-tekst brengt over wat de afbeelding op die pagina betekent, begint met het belangrijkste detail, is ongeveer een zin lang en begint niet met \"afbeelding van\"."
+        },
+        {
+          "q": "Moet alt-tekst zoekwoorden bevatten voor SEO?",
+          "a": "Alleen als een zoekwoord de afbeelding op een natuurlijke manier beschrijft. Alt-tekst is in de eerste plaats voor mensen; zoekwoorden erin proppen maakt het slechter voor schermlezergebruikers en helpt niet bij zoeken."
+        },
+        {
+          "q": "Kan AI alt-tekst schrijven?",
+          "a": "Ja. Tools zoals AltVision analyseren de afbeelding en de omringende tekst om een alt-tekst te schrijven die bij de context past. Een mens moet die wel nog controleren, vooral bij afbeeldingen waarvan het doel niet voor de hand ligt."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "find-missing-alt-text",
+      "title": "Zo vind je ontbrekende alt-tekst op een website",
+      "description": "Vind afbeeldingen zonder alt-tekst op elke webpagina met een gratis browserextensie of een controle van één regel in de console, en genereer en controleer daarna vervangende teksten.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Om afbeeldingen zonder alt-tekst te vinden, voer je een snelle controle uit in de browserconsole, of installeer je de gratis AltVision-extensie voor Chrome of Firefox. Die toont bij elke afbeelding op de pagina de alt-tekst en markeert de afbeeldingen die er geen hebben. Klik je op een gemarkeerde afbeelding, dan wordt er een beschrijving voorgesteld.",
+      "sections": [
+        {
+          "heading": "Snelle controle in de browserconsole",
+          "blocks": [
+            {
+              "p": "Open de pagina, druk op F12 (of Cmd+Option+I op een Mac) om de ontwikkelaarstools te openen, en voer dit uit in de Console:"
+            },
+            {
+              "code": "document.querySelectorAll('img:not([alt])')"
+            },
+            {
+              "p": "Dit toont elke `<img>` zonder alt-attribuut. Afbeeldingen met `alt=\"\"` staan er niet bij, omdat een lege alt correct is voor decoratieve afbeeldingen — die controleer je op het oog."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/find-missing-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Een blogpagina met drie afbeeldingen. Twee zijn in orde: één heeft een beschrijvende alt-tekst en één heeft een lege alt omdat ze decoratief is. De middelste afbeelding heeft geen alt-attribuut en is gemarkeerd met \"Missing alt\". Daaronder voert de browserconsole de controle uit en vindt 1 afbeelding zonder alt.",
+                "caption": "De consolecontrole toont afbeeldingen zonder alt-attribuut, maar geen decoratieve afbeeldingen met een lege alt."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Controleer elke pagina met de AltVision-extensie",
+          "blocks": [
+            {
+              "ol": [
+                "Installeer AltVision via de [Chrome Web Store](https://chromewebstore.google.com/detail/altvision-ai-alt-text-acc/iogpbgncdhijknmmhkllijfaioecfcoa) of [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/alt-vision/).",
+                "Open de pagina die je wilt controleren en klik op de AltVision-knop in de werkbalk.",
+                "Zet **Enable alt text tooltips** aan (tooltips met alt-tekst inschakelen). Elke afbeelding toont haar alt-tekst; afbeeldingen zonder tonen **No alt text – click to generate**.",
+                "Klik op een gemarkeerde afbeelding om een voorstel te genereren op basis van de afbeelding en de tekst ernaast, en kopieer het daarna naar je CMS. Voor genereren heb je een premiumlicentie, credits of je eigen API-sleutel van OpenAI of Claude nodig; de controles zelf zijn gratis."
+              ]
+            },
+            {
+              "p": "De extensie verandert alleen wat jij in je eigen browser ziet; de site zelf blijft onaangeroerd. Er wordt niets verstuurd totdat je klikt om alt-tekst voor een afbeelding te genereren."
+            },
+            {
+              "p": "De **Batch Alt Text Manager** toont de afbeeldingen op de pagina, zodat je ze kunt selecteren, er in één keer alt-tekst voor kunt genereren en de resultaten naast elkaar kunt beoordelen. De gratis versie toont de eerste vijf afbeeldingen; premium toont ze allemaal."
+            }
+          ]
+        },
+        {
+          "heading": "Controleer meteen de rest",
+          "blocks": [
+            {
+              "p": "Ontbrekende alt-tekst komt zelden alleen. Dezelfde extensie heeft tools voor de andere gangbare controles:"
+            },
+            {
+              "ul": [
+                "**Show ARIA attributes** om de labels te zien die schermlezers voor knoppen en links voorlezen.",
+                "**Highlight Headers** om te controleren of de kopstructuur logisch is.",
+                "**Focus Finder** en **Tab order** om de toetsenbordnavigatie door de pagina te volgen.",
+                "**Vision Simulator** om de pagina te bekijken zoals iemand met protanopie, deuteranopie, tritanopie, achromatopsie, wazig zicht of slechtziendheid haar ziet.",
+                "**Contrast Ratio Checker** met een pipet, beoordeeld volgens WCAG AA en AAA voor normale en grote tekst."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Herstel het bij de bron",
+          "blocks": [
+            {
+              "p": "Draait de site op WordPress, herstel de alt-tekst dan waar die is opgeslagen in plaats van pagina voor pagina — zie [hoe je alt-tekst toevoegt in WordPress](/en/guides/how-to-add-alt-text-in-wordpress/). Wat elke afbeelding moet zeggen, lees je in [hoe je goede alt-tekst schrijft](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hoe vind ik afbeeldingen zonder alt-tekst?",
+          "a": "Voer document.querySelectorAll('img:not([alt])') uit in de browserconsole, of installeer de AltVision-extensie en zet de alt-tekst-tooltips aan; die markeren elke afbeelding zonder alt-tekst."
+        },
+        {
+          "q": "Is een leeg alt-attribuut hetzelfde als ontbrekende alt-tekst?",
+          "a": "Nee. alt=\"\" markeert een afbeelding bewust als decoratief, zodat schermlezers haar overslaan. Een ontbrekend alt-attribuut is een fout, en schermlezers lezen dan mogelijk de bestandsnaam voor."
+        },
+        {
+          "q": "Is de AltVision-extensie gratis?",
+          "a": "Ja, de controletools — alt-tekst-tooltips, ARIA-attributen, koppen, focus en tabvolgorde, de vision simulator en de contrastchecker — zijn gratis. Voor het genereren van alt-tekst gebruik je een premiumlicentie, vooraf gekochte credits of je eigen API-sleutel van OpenAI of Claude."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "decorative-images-empty-alt-text",
+      "title": "Decoratieve afbeeldingen: wanneer gebruik je een lege alt-tekst?",
+      "description": "Wanneer een afbeelding alt=\"\" krijgt in plaats van een beschrijving, hoe je decoratieve en informatieve afbeeldingen uit elkaar houdt, en hoe je ze markeert in HTML en WordPress.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Een afbeelding is decoratief als er zonder haar geen informatie verloren gaat. Geef haar een leeg alt-attribuut (`alt=\"\"`), zodat schermlezers haar overslaan. Laat het attribuut nooit weg: zonder alt lezen veel schermlezers in plaats daarvan de bestandsnaam voor.",
+      "sections": [
+        {
+          "heading": "Decoratief of informatief?",
+          "blocks": [
+            {
+              "p": "Stel één vraag: **zou de lezer iets missen als deze afbeelding er niet was?** Zo niet, dan is ze decoratief. Voegt ze informatie toe, leidt ze de tekst in of doet ze iets als je erop klikt, dan heeft ze een beschrijving nodig."
+            },
+            {
+              "ul": [
+                "**Decoratief:** achtergrondstructuren, scheidingslijnen en sierelementen, stockfoto's die alleen sfeer toevoegen, iconen naast een tekstlabel dat al hetzelfde zegt.",
+                "**Informatief:** productfoto's, grafieken, screenshots die een stap laten zien, foto's die het onderwerp van het artikel zijn, elke afbeelding met tekst die mensen nodig hebben.",
+                "**Functioneel:** een afbeelding die de enige inhoud van een link of knop is. De alt-tekst beschrijft waar de link naartoe gaat of wat de knop doet. Heeft de link of knop ook zichtbare tekst die hetzelfde zegt, dan voegt de afbeelding niets toe en kan ze `alt=\"\"` krijgen."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/decorative-decision-tree.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Beslisboom. Is de afbeelding de enige inhoud van een link of knop? Zo ja, beschrijf waar die naartoe gaat of wat die doet. Zo nee: zou een lezer iets missen als de afbeelding er niet was? Zo ja, beschrijf wat ze laat zien. Zo nee, dan is ze decoratief: gebruik alt=\"\".",
+                "caption": "Twee vragen bepalen of een afbeelding een beschrijving nodig heeft of een lege alt."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Lege alt of ontbrekende alt",
+          "blocks": [
+            {
+              "p": "Ze lijken op elkaar, maar werken heel anders:"
+            },
+            {
+              "code": "<!-- Decoratief: schermlezers slaan haar over -->\n<img src=\"wave.svg\" alt=\"\">\n\n<!-- Ontbreekt: veel schermlezers lezen \"wave punt s v g\" voor -->\n<img src=\"wave.svg\">"
+            },
+            {
+              "p": "Een lege alt is een bewuste keuze. Een ontbrekende alt is een fout die automatische checkers markeren onder WCAG-succescriterium 1.1.1."
+            },
+            {
+              "p": "Pure CSS-achtergronden worden al genegeerd door hulptechnologie en hebben dus helemaal geen alt nodig. Voeg bij inline SVG's die als decoratie dienen `aria-hidden=\"true\"` toe."
+            }
+          ]
+        },
+        {
+          "heading": "De lastige gevallen",
+          "blocks": [
+            {
+              "ul": [
+                "**Icoon met een tekstlabel** (een telefoonicoon naast \"Bel ons\"): decoratief, `alt=\"\"`. Als je het beschrijft, zeggen schermlezers twee keer hetzelfde.",
+                "**Knop met alleen een icoon** (een vergrootglas dat de zoekopdracht verstuurt): functioneel. Gebruik `alt=\"Zoeken\"`, niet \"vergrootglas\".",
+                "**Grote openingsfoto bij een blogpost:** vaak decoratief. Laat de foto iets zien waar het artikel over gaat, beschrijf dat dan.",
+                "**Afbeelding met een bijschrift dat haar al beschrijft:** als het bijschrift alles zegt wat de afbeelding laat zien, voorkomt `alt=\"\"` dat hetzelfde twee keer wordt voorgelezen. Laat de afbeelding meer zien dan het bijschrift zegt, schrijf dan alt-tekst voor wat het bijschrift weglaat."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Afbeeldingen als decoratief markeren in WordPress",
+          "blocks": [
+            {
+              "p": "Als je in WordPress het veld **Alternatieve tekst** leeg laat in de mediabibliotheek of het Afbeelding-blok, wordt `alt=\"\"` uitgevoerd. Dat is correct voor decoratieve afbeeldingen. Het risico is dat een leeg veld er hetzelfde uitziet, of iemand nu besloot dat de afbeelding decoratief is of het gewoon vergat."
+            },
+            {
+              "p": "De [WordPress-plugin van AltVision](/en/guides/how-to-add-alt-text-in-wordpress/) toont alle afbeeldingen zonder alt-tekst, zodat je ze één keer kunt doorlopen: de informatieve beschrijf je, de decoratieve laat je bewust leeg."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Welke alt-tekst krijgt een decoratieve afbeelding?",
+          "a": "Een leeg alt-attribuut: alt=\"\". Dat vertelt schermlezers dat ze de afbeelding moeten overslaan. Verwijder het attribuut niet en zet er geen \"decoratief\" of \"spacer\" in."
+        },
+        {
+          "q": "Is een lege alt-tekst slecht voor SEO?",
+          "a": "Nee. Decoratieve afbeeldingen hebben geen betekenis, dus zoekmachines winnen niets bij een beschrijving. Steek je moeite in de afbeeldingen die ertoe doen."
+        },
+        {
+          "q": "Is een afbeelding in een link ooit decoratief?",
+          "a": "Alleen als de link ook tekst bevat die zegt waar hij naartoe gaat. Is de afbeelding de enige inhoud van de link, dan moet de alt-tekst de bestemming van de link beschrijven."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-for-seo",
+      "title": "Alt-tekst voor SEO: wat echt helpt bij afbeeldingen zoeken",
+      "description": "Hoe zoekmachines alt-tekst gebruiken, hoe je zoekwoorden opneemt zonder keyword stuffing, en waarom alt-tekst die voor mensen is geschreven ook goed scoort in afbeeldingen zoeken.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Google gebruikt alt-tekst, samen met de pagina rond de afbeelding, om te begrijpen wat een afbeelding laat zien. Nauwkeurige, specifieke alt-tekst helpt afbeeldingen te scoren in afbeeldingen zoeken en kan de pagina helpen. Lijstjes met zoekwoorden helpen niet en maken de pagina slechter voor schermlezergebruikers.",
+      "sections": [
+        {
+          "heading": "Hoe zoekmachines alt-tekst gebruiken",
+          "blocks": [
+            {
+              "p": "Volgens de richtlijnen van Google voor afbeeldingen gebruikt Google alt-tekst, samen met computer vision en de inhoud van de pagina, om een afbeelding te begrijpen. Alt-tekst is een van de sterkste tekstsignalen die aan één afbeelding gekoppeld zijn. Dat telt het zwaarst wanneer de afbeelding zelf is waar mensen naar zoeken: producten, recepten, plaatsen, schema's."
+            },
+            {
+              "p": "Alt-tekst is geen snelle route naar een hogere ranking voor de pagina als geheel. Ze helpt als ze de pagina duidelijker maakt, en werkt het best op een pagina waarvan de tekst al over hetzelfde onderwerp gaat."
+            }
+          ]
+        },
+        {
+          "heading": "Zoekwoorden zonder keyword stuffing",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/seo-keywords-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Twee alt-teksten bij een foto van chocoladetaart. Gemarkeerd als fout: een lijst met zoekwoorden, \"vegan taart, chocoladetaart, beste recept vegan chocoladetaart, makkelijke taart\". Gemarkeerd als goed: \"Punt vegan chocoladetaart met donkere ganache en verse frambozen\", met de woorden \"vegan chocoladetaart\" gemarkeerd.",
+                "caption": "Het zoekwoord past natuurlijk omdat het beschrijft wat er op de foto staat."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Receptpagina voor vegan chocoladetaart",
+                  "bad": "vegan taart, chocoladetaart, beste recept vegan chocoladetaart, makkelijke taart",
+                  "good": "Punt vegan chocoladetaart met donkere ganache en verse frambozen"
+                },
+                {
+                  "context": "Productpagina voor trailrunschoenen",
+                  "bad": "schoenen",
+                  "good": "Oranje trailrunschoen met diepe rubberen noppen, zijaanzicht"
+                },
+                {
+                  "context": "Blogpost over de oude binnenstad van Stockholm",
+                  "bad": "Stockholm reizen Stockholm hotels Gamla Stan",
+                  "good": "Smal straatje met kinderkopjes in Gamla Stan, Stockholm, met okerkleurige gebouwen aan weerszijden"
+                }
+              ]
+            },
+            {
+              "p": "De betere versies gebruiken de woorden die iemand zou intypen (\"vegan chocoladetaart\", \"trailrunschoen\", \"Gamla Stan\"), omdat ze de afbeelding echt beschrijven. Dat is de toets: **een zoekwoord hoort alleen in de alt-tekst als het klopt voor de afbeelding.**"
+            }
+          ]
+        },
+        {
+          "heading": "De rest van SEO voor afbeeldingen",
+          "blocks": [
+            {
+              "ul": [
+                "**Beschrijvende bestandsnamen:** `orange-trail-running-shoe.webp`, niet `IMG_4021.webp`.",
+                "**Plaats afbeeldingen bij relevante tekst:** koppen en bijschriften naast een afbeelding worden ook gebruikt om haar te begrijpen.",
+                "**Gebruik echte `<img>`-elementen** voor inhoudelijke afbeeldingen. CSS-achtergrondafbeeldingen worden niet als afbeelding geïndexeerd.",
+                "**Lever moderne formaten in redelijke afmetingen** (WebP of AVIF), en stel breedte en hoogte in zodat de pagina niet verspringt tijdens het laden.",
+                "**Neem belangrijke afbeeldingen op in je sitemap**, of zorg dat ze bereikbaar zijn vanaf pagina's die gecrawld kunnen worden."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Zoekwoorden toevoegen met AltVision",
+          "blocks": [
+            {
+              "p": "Met AltVision kun je eigen SEO-zoekwoorden opgeven voordat de alt-tekst wordt gegenereerd. Ze worden alleen in de beschrijving verwerkt waar ze bij de afbeelding passen, zodat je alt-tekst krijgt die natuurlijk leest voor schermlezergebruikers en toch de termen gebruikt die voor jou belangrijk zijn. Zie [hoe je goede alt-tekst schrijft](/en/guides/how-to-write-good-alt-text/) voor de regels die AltVision volgt."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Helpt alt-tekst voor SEO?",
+          "a": "Ja, vooral bij afbeeldingen zoeken. Google gebruikt alt-tekst samen met de omringende inhoud van de pagina om afbeeldingen te begrijpen. Het helpt het meest op pagina's waar afbeeldingen zijn waar mensen naar zoeken, zoals producten en recepten."
+        },
+        {
+          "q": "Hoe lang moet alt-tekst zijn voor SEO?",
+          "a": "Zo lang als nodig is om de afbeelding nauwkeurig te beschrijven, meestal één zin van ongeveer 125 tekens of minder. Langere tekst wordt niet beloond en is vermoeiend om naar te luisteren."
+        },
+        {
+          "q": "Wordt keyword stuffing in alt-tekst afgestraft?",
+          "a": "Het spambeleid van Google noemt keyword stuffing, en de richtlijnen voor afbeeldingen waarschuwen tegen alt-attributen vol zoekwoorden. In het beste geval wordt het genegeerd; in het slechtste geval schaadt het hoe de pagina wordt beoordeeld, en schermlezergebruikers zijn er altijd de dupe van."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-product-images",
+      "title": "Alt-tekst voor productfoto's in webshops",
+      "description": "Zo schrijf je alt-tekst voor productfoto's in e-commerce en WooCommerce: wat je erin zet, hoe je omgaat met galerijen en varianten, en hoe je een hele catalogus aanpakt.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "De alt-tekst van een productfoto vertelt een klant die de foto niet kan zien wat die eruit zou halen: wat het product is, en de details die de foto toont, zoals kleur, materiaal, hoek of het product in gebruik. Elke foto in een galerij zegt wat er anders is aan die opname.",
+      "sections": [
+        {
+          "heading": "Wat je erin zet",
+          "blocks": [
+            {
+              "ol": [
+                "**Het type product en de naam,** kort: \"Linnen overhemd\", niet de volledige catalogustitel met artikelnummer.",
+                "**Wat deze foto laat zien** en de andere niet: achterkant, close-up van de stiksels, gedragen door een model, naast een laptop om de grootte te tonen.",
+                "**Zichtbare kenmerken waar een koper op let:** kleur, patroon, materiaal, afwerking.",
+                "**Tekst op het product** die ertoe doet, zoals een opgedrukte slogan of een label."
+              ]
+            },
+            {
+              "p": "Laat de prijs, \"nu kopen\" en alles wat niet op de foto staat weg. Dat hoort in de tekst van de pagina."
+            }
+          ]
+        },
+        {
+          "heading": "Galerijen en varianten",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/product-gallery-alt-text.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Vier galerijfoto's van een eikenhouten eettafel, elk met een eigen alt-tekst: vooraanzicht, \"Massief eikenhouten eettafel, vooraanzicht, biedt plaats aan zes personen\"; close-up, \"Geolied eikenhouten blad met de natuurlijke nerf\"; formaat, \"Tafel met een laptop erop, om de grootte te tonen\"; in gebruik, \"Gedekte tafel met vier mensen aan het diner\".",
+                "caption": "Elke galerijfoto beschrijft wat die opname toevoegt."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Galerijfoto 1 van 4, vooraanzicht",
+                  "bad": "Eikenhouten eettafel",
+                  "good": "Massief eikenhouten eettafel met taps toelopende poten, vooraanzicht, biedt plaats aan zes personen"
+                },
+                {
+                  "context": "Galerijfoto 2 van 4, close-up",
+                  "bad": "Eikenhouten eettafel",
+                  "good": "Close-up van het geoliede eikenhouten tafelblad met de natuurlijke nerf"
+                },
+                {
+                  "context": "Kleurstaal van een variant",
+                  "bad": "Kleurstaal",
+                  "good": "Saliegroen"
+                },
+                {
+                  "context": "Sfeerfoto",
+                  "bad": "Gelukkig gezin",
+                  "good": "Eikenhouten eettafel gedekt voor het diner in een lichte keuken, met vier mensen aan tafel"
+                }
+              ]
+            },
+            {
+              "p": "Dezelfde alt-tekst bij elke galerijfoto is een van de meest voorkomende problemen op productpagina's. Een schermlezergebruiker hoort vier keer dezelfde zin en leert niets nieuws."
+            }
+          ]
+        },
+        {
+          "heading": "Een hele catalogus aanpakken",
+          "blocks": [
+            {
+              "p": "Webshops hebben vaak duizenden afbeeldingen, waarvan veel door leveranciers zijn geüpload zonder enige alt-tekst. Werk in deze volgorde:"
+            },
+            {
+              "ol": [
+                "Hoofdfoto's van je bestverkopende producten.",
+                "De rest van de hoofdfoto's.",
+                "Galerijfoto's, te beginnen met de hoeken die details laten zien die de productbeschrijving niet noemt.",
+                "Categoriebanners en marketingbeelden."
+              ]
+            },
+            {
+              "p": "In WooCommerce zijn productfoto's gewone afbeeldingen in de WordPress-mediabibliotheek, dus de [WordPress-plugin van AltVision](/en/guides/how-to-add-alt-text-in-wordpress/) kan de foto's zonder alt-tekst vinden en er beschrijvingen voor opstellen. De plugin leest de context rond elke afbeelding, zodat een productfoto alt-tekst krijgt die bij het product past. Premium voegt bulkverwerking toe voor grote bibliotheken. Controleer de voorstellen voordat je ze publiceert."
+            }
+          ]
+        },
+        {
+          "heading": "Waarom het ertoe doet voor een webshop",
+          "blocks": [
+            {
+              "p": "Toegankelijke productpagina's zijn voor veel webshops in de EU nu wettelijk verplicht onder de [European Accessibility Act](/en/guides/european-accessibility-act-images/). Beschrijvende alt-tekst bij producten helpt die foto's bovendien in afbeeldingen zoeken te verschijnen, waar klanten vaak beginnen."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Moet de alt-tekst van een product het merk en model bevatten?",
+          "a": "Neem ze op als ze helpen om te herkennen wat er op de foto staat, maar houd het kort. De volledige producttitel staat al op de pagina, dus de alt-tekst hoeft die niet helemaal te herhalen."
+        },
+        {
+          "q": "Hebben miniaturen alt-tekst nodig?",
+          "a": "Is een miniatuur een link of knop die een grotere afbeelding opent, dan zegt de alt-tekst welke foto er opent, bijvoorbeeld \"Achteraanzicht\". Staat dezelfde afbeelding er met alt-tekst naast, dan kan de miniatuur alleen het verschil beschrijven."
+        },
+        {
+          "q": "Kan ik de producttitel als alt-tekst voor elke afbeelding gebruiken?",
+          "a": "Het is beter dan niets, maar dan klinkt elke galerijfoto hetzelfde. Voeg toe wat elke foto anders laat zien."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-charts-and-graphs",
+      "title": "Alt-tekst voor grafieken, diagrammen en infographics",
+      "description": "Zo beschrijf je grafieken, diagrammen en infographics voor schermlezergebruikers: een korte alt-tekst met de kern, plus een langere beschrijving of een datatabel.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "De alt-tekst van een grafiek geeft de kern weer en leest niet elk getal voor. Zeg wat voor grafiek het is, wat die meet en wat die laat zien. Zet de volledige gegevens vervolgens op een plek waar iedereen ze kan bereiken, zoals een tabel of een alinea naast de grafiek.",
+      "sections": [
+        {
+          "heading": "Twee lagen: korte alt en lange beschrijving",
+          "blocks": [
+            {
+              "p": "Complexe afbeeldingen hebben twee dingen nodig:"
+            },
+            {
+              "ol": [
+                "**Een korte alt-tekst** die de kern in een of twee zinnen weergeeft.",
+                "**Alle details** in de pagina zelf, als datatabel, lijst of alinea. Dat helpt ook ziende lezers die de exacte cijfers willen."
+              ]
+            },
+            {
+              "p": "Verbind de twee als ze ver uit elkaar staan. Met `aria-describedby` kun je de afbeelding naar de lange beschrijving laten verwijzen, maar zichtbare tekst op de pagina werkt voor iedereen, dus die heeft de voorkeur."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/chart-alt-text-layers.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Een staafdiagram van aanmeldingen in Q3 naast de twee tekstlagen. Korte alt-tekst: \"Staafdiagram: het aantal aanmeldingen groeide in Q3 elke maand, van 1.200 in juli tot 2.050 in september\". De gegevens in de pagina, als tabel: juli 1.200, augustus 1.600, september 2.050.",
+                "caption": "De korte alt-tekst geeft de kern; een tabel in de pagina geeft de cijfers."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Voorbeelden per type grafiek",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Lijngrafiek in een jaarverslag",
+                  "bad": "Lijngrafiek van de omzet",
+                  "good": "Lijngrafiek: de omzet steeg elk jaar van 2021 tot 2025, van € 1,2 mln tot € 3,4 mln, met de grootste sprong in 2024"
+                },
+                {
+                  "context": "Cirkeldiagram met antwoorden uit een enquête",
+                  "bad": "Cirkeldiagram met resultaten",
+                  "good": "Cirkeldiagram: 62% van de respondenten gebruikt dagelijks een schermlezer, 23% wekelijks en 15% zelden"
+                },
+                {
+                  "context": "Processchema",
+                  "bad": "Diagram",
+                  "good": "Schema van het publicatieproces: concept, review, toegankelijkheidscontrole en dan publiceren. De volledige stappen staan hieronder beschreven."
+                },
+                {
+                  "context": "Infographic met veel statistieken",
+                  "bad": "Infographic over toegankelijkheid",
+                  "good": "Infographic: de belangrijkste feiten over digitale toegankelijkheid. De tekstversie staat onder de afbeelding."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Checklist voor elke grafiek",
+          "blocks": [
+            {
+              "ul": [
+                "Zeg wat voor grafiek het is als het type helpt: lijn, staaf, cirkel, kaart.",
+                "Noem wat er gemeten wordt en over welke periode.",
+                "Geef de conclusie die de grafiek moet onderbouwen.",
+                "Noem uitschieters of omslagpunten waar de tekst naar verwijst.",
+                "Vertrouw niet alleen op kleur, in de grafiek noch in de beschrijving. \"De rode lijn\" zegt niets tegen iemand die hem niet kan zien."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Grafieken als afbeelding of als echte HTML",
+          "blocks": [
+            {
+              "p": "Een grafiek die met HTML of SVG is gemaakt, met de tekst in de opmaakcode, kunnen schermlezers rechtstreeks lezen. Een screenshot van een grafiek niet, dus dan moeten de alt-tekst en de beschrijving ernaast al het werk doen. Grafieken die uit spreadsheets en presentaties zijn geëxporteerd, zijn bijna altijd screenshots."
+            },
+            {
+              "p": "AltVision leest een afbeelding samen met de tekst eromheen en kan dus een korte beschrijving van een grafiek opstellen die aansluit bij het punt dat het artikel maakt. Controleer de cijfers die erin staan aan de hand van de brongegevens. Voor de algemene regels, zie [hoe je goede alt-tekst schrijft](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hoe lang mag de alt-tekst van een grafiek zijn?",
+          "a": "Houd de alt zelf bij een of twee zinnen met de kern. Zet de details in de pagina, als tabel of alinea, in plaats van in een heel lang alt-attribuut dat je niet kunt scannen of kopiëren."
+        },
+        {
+          "q": "En longdesc dan?",
+          "a": "Het longdesc-attribuut is verouderd in HTML en wordt slecht ondersteund. Gebruik in plaats daarvan zichtbare tekst op de pagina, een link naar een tekstversie of aria-describedby."
+        },
+        {
+          "q": "Vallen grafieken onder WCAG 1.1.1?",
+          "a": "Ja. Een grafiek is niet-tekstuele content en heeft dus een tekstalternatief nodig dat hetzelfde doel dient. Bij grafieken betekent dat meestal een korte samenvatting plus de gegevens."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-vs-caption-vs-title",
+      "title": "Alt-tekst, bijschrift en title-attribuut: het verschil",
+      "description": "Het verschil tussen alt-tekst, bijschriften bij afbeeldingen en het title-attribuut, wie elk ervan ziet, en welke je gebruikt voor toegankelijkheid en SEO.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Alt-tekst vervangt de afbeelding voor mensen die haar niet kunnen zien. Een bijschrift is zichtbare tekst die voor iedereen iets aan de afbeelding toevoegt. Het title-attribuut is een tooltip bij hoveren die de meeste mensen nooit zien. Gebruik alt-tekst bij elke betekenisvolle afbeelding, voeg een bijschrift toe als iedereen de context nodig heeft, en vertrouw niet op title.",
+      "sections": [
+        {
+          "heading": "Naast elkaar",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/alt-caption-title.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Een foto met een bijschrift eronder en een tooltip bij hoveren. Labels leggen elk onderdeel uit: de alt wordt voorgelezen door schermlezers en vervangt de afbeelding; het bijschrift is voor iedereen zichtbaar; de title-tooltip verschijnt alleen als je met de muis over de afbeelding beweegt, niet op touchscreens of met een toetsenbord.",
+                "caption": "Alt-tekst, bijschriften en title-attributen bereiken verschillende mensen."
+              }
+            },
+            {
+              "ul": [
+                "**Alt-tekst (`alt`)** — voorgelezen door schermlezers, getoond als de afbeelding niet laadt, gebruikt door zoekmachines. Doel: wat de afbeelding laat zien of doet.",
+                "**Bijschrift (`<figcaption>`)** — zichtbaar voor iedereen en voorgelezen door schermlezers. Doel: extra context, een bronvermelding of een opmerking bij de afbeelding.",
+                "**Title-attribuut (`title`)** — een tooltip bij muishover. Niet zichtbaar op touchscreens of voor toetsenbordgebruikers, en wisselend voorgelezen door schermlezers. Doel: zelden het juiste hulpmiddel."
+              ]
+            },
+            {
+              "code": "<figure>\n  <img src=\"bridge.jpg\"\n       alt=\"Hardlopers steken de Västerbron-brug over tijdens de marathon van Stockholm\">\n  <figcaption>Dit jaar deden ongeveer 20.000 lopers mee. Foto: A. Larsson</figcaption>\n</figure>"
+            }
+          ]
+        },
+        {
+          "heading": "Herhaal niet twee keer dezelfde tekst",
+          "blocks": [
+            {
+              "p": "Als alt-tekst en bijschrift hetzelfde zeggen, horen schermlezergebruikers het twee keer. Laat elk zijn eigen werk doen: de alt beschrijft het beeld, en het bijschrift voegt toe wat het beeld niet kan laten zien, zoals een naam, datum, bron of waarom het ertoe doet."
+            },
+            {
+              "p": "Beschrijft het bijschrift de afbeelding volledig, dan kun je `alt=\"\"` gebruiken zodat schermlezergebruikers niet twee keer dezelfde beschrijving horen: het bijschrift geeft hun de informatie al. Laat de afbeelding iets zien wat het bijschrift niet noemt, zoals hoe iemand eruitziet of wat een grafiek toont, beschrijf dat dan in de alt-tekst."
+            }
+          ]
+        },
+        {
+          "heading": "In WordPress",
+          "blocks": [
+            {
+              "p": "De mediabibliotheek heeft aparte velden voor **Alternatieve tekst**, **Bijschrift**, **Titel** en **Beschrijving**. Alleen Alternatieve tekst wordt het `alt`-attribuut. Het veld Titel wordt vooral binnen het beheergedeelte gebruikt en vervangt geen alt-tekst. Het Bijschrift verschijnt onder de afbeelding als het thema of blok het toont."
+            },
+            {
+              "p": "Vul Alternatieve tekst in bij elke betekenisvolle afbeelding; dat is ook het veld waarin AltVision schrijft. Zie [hoe je alt-tekst toevoegt in WordPress](/en/guides/how-to-add-alt-text-in-wordpress/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is de titel van een afbeelding hetzelfde als alt-tekst?",
+          "a": "Nee. Het title-attribuut is een tooltip, en het WordPress-veld Titel is een intern label. Geen van beide vervangt alt-tekst, en schermlezers en zoekmachines vertrouwen op de alt."
+        },
+        {
+          "q": "Vervangt een bijschrift de alt-tekst?",
+          "a": "Alleen als het bijschrift de afbeelding volledig beschrijft. Dan voorkomt een lege alt dat het herhaald wordt. Laat de afbeelding meer zien dan het bijschrift zegt, dan heeft ze daarvoor nog steeds alt-tekst nodig, en die moet het bijschrift niet herhalen."
+        },
+        {
+          "q": "Wat telt voor SEO: alt, bijschrift of title?",
+          "a": "Alt-tekst is het belangrijkste signaal voor afbeeldingen, en een bijschrift bij de afbeelding helpt zoekmachines ook om haar te begrijpen. Het title-attribuut heeft weinig of geen effect."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "european-accessibility-act-images",
+      "title": "De European Accessibility Act en alt-tekst bij afbeeldingen",
+      "description": "Wat de European Accessibility Act (EAA) betekent voor afbeeldingen op websites en in webshops: voor wie de wet geldt, welke WCAG-norm erachter zit, en hoe je je alt-tekst op orde krijgt.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "De European Accessibility Act geldt sinds 28 juni 2025. De wet omvat veel consumentendiensten die in de EU worden verkocht, waaronder e-commerce. Websites die voldoen aan de geharmoniseerde norm EN 301 549 worden geacht aan de webeisen van de wet te voldoen. Die norm is gebaseerd op WCAG niveau AA, dus afbeeldingen hebben goede tekstalternatieven nodig. Micro-ondernemingen die diensten verlenen, zijn vrijgesteld.",
+      "sections": [
+        {
+          "heading": "Voor wie de EAA geldt",
+          "blocks": [
+            {
+              "p": "De EAA (Richtlijn (EU) 2019/882) stelt toegankelijkheidseisen aan producten en diensten die aan consumenten in de EU worden verkocht. Onder de diensten die eronder vallen:"
+            },
+            {
+              "ul": [
+                "e-commerce: webshops en de websites en apps waarmee aan consumenten wordt verkocht",
+                "bancaire diensten voor consumenten",
+                "e-books en de software om ze te lezen",
+                "elektronische communicatie, en onderdelen van personenvervoer zoals websites, apps en ticketverkoop"
+              ]
+            },
+            {
+              "p": "De wet geldt ook voor bedrijven buiten de EU als ze deze diensten aan consumenten in de EU verkopen. Micro-ondernemingen die diensten verlenen, dat wil zeggen met minder dan 10 werknemers en een jaaromzet of balanstotaal van € 2 miljoen of minder, zijn vrijgesteld van de eisen voor diensten. Elk EU-land heeft de richtlijn in eigen wetgeving omgezet en bepaalt zelf hoe die wordt gehandhaafd en welke sancties gelden."
+            }
+          ]
+        },
+        {
+          "heading": "Wat het betekent voor afbeeldingen",
+          "blocks": [
+            {
+              "p": "De EAA zelf is in algemene termen geschreven: informatie moet waarneembaar zijn, en niet-tekstuele content moet een tekstalternatief hebben. Volgens artikel 15 worden producten en diensten die voldoen aan een geharmoniseerde norm waarvan de referentie in het Publicatieblad van de Europese Unie is bekendgemaakt, geacht te voldoen aan de eisen die die norm dekt. Voor websites is dat EN 301 549. De vermelde versie, V3.2.1, gebruikt WCAG 2.1 niveau AA. Een nieuwe versie, V4.1.1, is in september 2026 gepubliceerd en stapt over op WCAG 2.2 niveau AA. Die vervangt V3.2.1 zodra ze in het Publicatieblad is vermeld, dus WCAG 2.2 AA is het veiligere doel voor nieuw werk. De norm is de gebruikelijke manier om aan te tonen dat je voldoet, niet de enige. Voor afbeeldingen is de belangrijkste eis in beide versies [WCAG-succescriterium 1.1.1](/en/guides/wcag-alt-text-requirements/):"
+            },
+            {
+              "ul": [
+                "Informatieve afbeeldingen, waaronder productfoto's, hebben alt-tekst nodig die dezelfde informatie overbrengt.",
+                "Afbeeldingen in links en knoppen hebben alt-tekst nodig die de actie beschrijft.",
+                "[Decoratieve afbeeldingen](/en/guides/decorative-images-empty-alt-text/) hebben een lege alt nodig, zodat ze worden overgeslagen.",
+                "[Grafieken en infographics](/en/guides/alt-text-for-charts-and-graphs/) hebben een kort alternatief nodig plus de gegevens in tekst."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Een praktisch plan",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/eaa-plan.svg",
+                "width": 800,
+                "height": 410,
+                "alt": "Vijf stappen, op volgorde, om afbeeldingen klaar te maken voor de European Accessibility Act, die sinds 28 juni 2025 geldt: vind de gaten op belangrijke pagina's; herstel templates zoals logo's, iconen en knoppen; herstel content zoals producten en artikelen; voorkom nieuwe gaten met alt-tekst bij het uploaden; publiceer een toegankelijkheidsverklaring die zegt hoe je problemen kunt melden.",
+                "caption": "Een praktische werkvolgorde om afbeeldingen aan de EAA te laten voldoen."
+              }
+            },
+            {
+              "ol": [
+                "**Vind de gaten.** Controleer je belangrijkste pagina's: homepage, categoriepagina's, productpagina's, afrekenen. De [browserextensie van AltVision](/en/guides/find-missing-alt-text/) markeert op elke pagina afbeeldingen zonder alt-tekst.",
+                "**Herstel de templates.** Logo's, iconen en knoppen in je thema staan op elke pagina, dus als je ze één keer herstelt, zijn ze overal hersteld.",
+                "**Herstel de content.** Werk de afbeeldingen bij producten en artikelen door, te beginnen met de meest bezochte. Zie [alt-tekst voor productfoto's](/en/guides/alt-text-for-product-images/).",
+                "**Voorkom nieuwe gaten.** Maak alt-tekst onderdeel van het publiceren, zodat nieuwe uploads niet zonder online gaan.",
+                "**Publiceer een toegankelijkheidsverklaring** waarin staat hoe je dienst aan de eisen voldoet en hoe mensen problemen kunnen melden."
+              ]
+            },
+            {
+              "p": "Alt-tekst is maar één onderdeel van toegankelijkheid. Kleurcontrast, bediening met het toetsenbord, formulieren en ondertiteling bij video tellen ook mee. De AltVision-extensie controleert ook kleurcontrast volgens WCAG en simuleert kleurenblindheid en slechtziendheid."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wanneer is de European Accessibility Act ingegaan?",
+          "a": "De eisen gelden sinds 28 juni 2025. Voor sommige diensten die al op de markt waren, gelden overgangstermijnen, maar nieuwe websites en apps moeten nu voldoen."
+        },
+        {
+          "q": "Geldt de EAA voor mijn website?",
+          "a": "Ze geldt als je diensten verkoopt die eronder vallen, zoals e-commerce, aan consumenten in de EU en je geen micro-onderneming bent (minder dan 10 werknemers, en een jaaromzet of jaarlijks balanstotaal van € 2 miljoen of minder). Bekijk de uitvoeringswet in je eigen land en vraag juridisch advies als je twijfelt."
+        },
+        {
+          "q": "Welk WCAG-niveau vereist de EAA?",
+          "a": "De EAA noemt zelf geen WCAG-versie. Wie voldoet aan de geharmoniseerde norm EN 301 549, wordt vermoed te voldoen aan de eisen (vermoeden van conformiteit). De tot nu toe vermelde versie, V3.2.1, gebruikt WCAG 2.1 niveau AA. De nieuwe versie, V4.1.1 (september 2026), gebruikt WCAG 2.2 niveau AA en geldt zodra ze in het Publicatieblad van de Europese Unie is vermeld. Mik op WCAG 2.2 AA."
+        }
+      ],
+      "category": "standards-testing"
+    }
+  ]
+}

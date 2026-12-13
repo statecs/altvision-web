@@ -158,5 +158,46 @@
     "error": "त्रुटि",
     "retry": "पुनः प्रयास करें",
     "readMore": "और पढ़ें"
+  },
+  "guides": {
+    "label": "गाइड",
+    "title": "ऑल्ट टेक्स्ट गाइड",
+    "intro": "ऑल्ट टेक्स्ट लिखने, जाँचने और जनरेट करने के लिए व्यावहारिक गाइड — WordPress साइटों, WCAG अनुपालन और रोज़मर्रा के वेब काम के लिए।",
+    "metaDescription": "WordPress, WCAG अनुपालन और रोज़मर्रा के वेब काम के लिए ऑल्ट टेक्स्ट लिखने, जाँचने और जनरेट करने की व्यावहारिक गाइड।",
+    "searchLabel": "गाइड में खोजें",
+    "searchPlaceholder": "गाइड खोजें — जैसे “WordPress”, “चार्ट” या “WCAG”",
+    "clearSearch": "खोज साफ़ करें",
+    "resultCount": "“{{query}}” के नतीजे: {{count}}",
+    "noResults": "“{{query}}” से मेल खाती कोई गाइड नहीं मिली। कोई ज़्यादा सामान्य शब्द आज़माएँ, या",
+    "browseTopics": "विषय देखें",
+    "guideCount": "गाइड: {{count}}",
+    "otherTopics": "अन्य विषय",
+    "updated": "अपडेट किया गया",
+    "minRead": "पढ़ने का समय: {{count}} मिनट",
+    "onThisPage": "इस पेज पर",
+    "questions": "सवाल",
+    "moreIn": "{{category}} में और",
+    "otherGuides": "अन्य गाइड",
+    "notFound": "गाइड नहीं मिली",
+    "seeAll": "सभी गाइड देखें",
+    "weak": "कमज़ोर",
+    "better": "बेहतर",
+    "categoryMetaDescription": "{{description}} AltVision की व्यावहारिक गाइड।",
+    "translatedNotice": "इस गाइड का अंग्रेज़ी से अनुवाद AI की मदद से किया गया है।",
+    "readOriginal": "मूल गाइड पढ़ें",
+    "topics": {
+      "writing": {
+        "title": "ऑल्ट टेक्स्ट लिखना",
+        "description": "फ़ोटो, सजावटी इमेज, चार्ट और कैप्शन के लिए क्या लिखें।"
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, ऑनलाइन स्टोर और SEO",
+        "description": "WordPress में ऑल्ट टेक्स्ट जोड़ना, प्रोडक्ट फ़ोटो का वर्णन करना और इमेज सर्च।"
+      },
+      "standards-testing": {
+        "title": "मानक और जाँच",
+        "description": "WCAG और European Accessibility Act क्या माँगते हैं, और किसी साइट की जाँच कैसे करें।"
+      }
+    }
   }
 }

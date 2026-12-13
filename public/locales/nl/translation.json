@@ -158,5 +158,46 @@
     "error": "Fout",
     "retry": "Opnieuw proberen",
     "readMore": "lees meer"
+  },
+  "guides": {
+    "label": "Handleidingen",
+    "title": "Handleidingen over alt-tekst",
+    "intro": "Praktische handleidingen voor het schrijven, controleren en genereren van alt-tekst — voor WordPress-sites, WCAG-conformiteit en het dagelijkse webwerk.",
+    "metaDescription": "Praktische handleidingen voor het schrijven, controleren en genereren van alt-tekst voor WordPress, WCAG-conformiteit en het dagelijkse webwerk.",
+    "searchLabel": "Zoek in de handleidingen",
+    "searchPlaceholder": "Zoek in de handleidingen — probeer “WordPress”, “grafiek” of “WCAG”",
+    "clearSearch": "Zoekopdracht wissen",
+    "resultCount": "Resultaten voor “{{query}}”: {{count}}",
+    "noResults": "Geen handleidingen gevonden voor “{{query}}”. Probeer een algemener woord, of",
+    "browseTopics": "blader door de onderwerpen",
+    "guideCount": "Handleidingen: {{count}}",
+    "otherTopics": "Andere onderwerpen",
+    "updated": "Bijgewerkt",
+    "minRead": "Leestijd: {{count}} min",
+    "onThisPage": "Op deze pagina",
+    "questions": "Vragen",
+    "moreIn": "Meer in {{category}}",
+    "otherGuides": "Andere handleidingen",
+    "notFound": "Handleiding niet gevonden",
+    "seeAll": "Alle handleidingen bekijken",
+    "weak": "Zwak",
+    "better": "Beter",
+    "categoryMetaDescription": "{{description}} Praktische handleidingen van AltVision.",
+    "translatedNotice": "Deze handleiding is met hulp van AI uit het Engels vertaald.",
+    "readOriginal": "Lees het origineel",
+    "topics": {
+      "writing": {
+        "title": "Alt-tekst schrijven",
+        "description": "Wat je schrijft bij foto's, decoratieve afbeeldingen, grafieken en bijschriften."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, webshops en SEO",
+        "description": "Alt-tekst toevoegen in WordPress, productfoto's beschrijven en gevonden worden in afbeeldingen zoeken."
+      },
+      "standards-testing": {
+        "title": "Normen en testen",
+        "description": "Wat WCAG en de European Accessibility Act vereisen, en hoe je een site controleert."
+      }
+    }
   }
 }

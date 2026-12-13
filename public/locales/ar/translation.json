@@ -158,5 +158,46 @@
     "error": "خطأ",
     "retry": "إعادة المحاولة",
     "readMore": "اقرأ المزيد"
+  },
+  "guides": {
+    "label": "الأدلة",
+    "title": "أدلة النص البديل",
+    "intro": "أدلة عملية لكتابة النص البديل (alt text) ومراجعته وإنشائه، لمواقع WordPress والامتثال لمعايير WCAG والعمل اليومي على الويب.",
+    "metaDescription": "أدلة عملية لكتابة النص البديل ومراجعته وإنشائه في WordPress، وللامتثال لمعايير WCAG، وللعمل اليومي على الويب.",
+    "searchLabel": "ابحث في الأدلة",
+    "searchPlaceholder": "ابحث في الأدلة، جرّب «WordPress» أو «رسم بياني» أو «WCAG»",
+    "clearSearch": "مسح البحث",
+    "resultCount": "نتائج البحث عن «{{query}}»: {{count}}",
+    "noResults": "لا توجد أدلة تطابق «{{query}}». جرّب كلمة أعمّ، أو",
+    "browseTopics": "تصفّح الموضوعات",
+    "guideCount": "عدد الأدلة: {{count}}",
+    "otherTopics": "موضوعات أخرى",
+    "updated": "آخر تحديث",
+    "minRead": "مدة القراءة بالدقائق: {{count}}",
+    "onThisPage": "في هذه الصفحة",
+    "questions": "أسئلة شائعة",
+    "moreIn": "المزيد في {{category}}",
+    "otherGuides": "أدلة أخرى",
+    "notFound": "لم يُعثر على الدليل",
+    "seeAll": "عرض جميع الأدلة",
+    "weak": "ضعيف",
+    "better": "أفضل",
+    "categoryMetaDescription": "{{description}} أدلة عملية من AltVision.",
+    "translatedNotice": "تُرجم هذا الدليل من الإنجليزية بمساعدة الذكاء الاصطناعي.",
+    "readOriginal": "اقرأ النص الأصلي",
+    "topics": {
+      "writing": {
+        "title": "كتابة النص البديل",
+        "description": "ماذا تكتب للصور الفوتوغرافية والصور الزخرفية والرسوم البيانية والتعليقات التوضيحية."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress والمتاجر وتحسين محركات البحث",
+        "description": "إضافة النص البديل في WordPress، ووصف صور المنتجات، والبحث عن الصور."
+      },
+      "standards-testing": {
+        "title": "المعايير والاختبار",
+        "description": "ما تشترطه معايير WCAG وقانون إمكانية الوصول الأوروبي، وكيف تفحص موقعك."
+      }
+    }
   }
 }

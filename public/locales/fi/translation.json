@@ -158,5 +158,46 @@
     "error": "Virhe",
     "retry": "Yritä uudelleen",
     "readMore": "lue lisää"
+  },
+  "guides": {
+    "label": "Oppaat",
+    "title": "Alt-tekstioppaat",
+    "intro": "Käytännön oppaita alt-tekstien kirjoittamiseen, tarkistamiseen ja luomiseen – WordPress-sivustoille, WCAG-vaatimusten täyttämiseen ja verkkotyön arkeen.",
+    "metaDescription": "Käytännön oppaita alt-tekstien kirjoittamiseen, tarkistamiseen ja luomiseen WordPressissä, WCAG-vaatimusten täyttämiseen ja verkkotyön arkeen.",
+    "searchLabel": "Hae oppaista",
+    "searchPlaceholder": "Hae oppaista – kokeile ”WordPress”, ”kaavio” tai ”WCAG”",
+    "clearSearch": "Tyhjennä haku",
+    "resultCount": "Tuloksia haulle ”{{query}}”: {{count}}",
+    "noResults": "Haulla ”{{query}}” ei löytynyt oppaita. Kokeile yleisempää sanaa tai",
+    "browseTopics": "selaa aiheita",
+    "guideCount": "Oppaita: {{count}}",
+    "otherTopics": "Muut aiheet",
+    "updated": "Päivitetty",
+    "minRead": "Lukuaika: {{count}} min",
+    "onThisPage": "Tällä sivulla",
+    "questions": "Kysymyksiä",
+    "moreIn": "Lisää aiheesta: {{category}}",
+    "otherGuides": "Muut oppaat",
+    "notFound": "Opasta ei löytynyt",
+    "seeAll": "Näytä kaikki oppaat",
+    "weak": "Heikko",
+    "better": "Parempi",
+    "categoryMetaDescription": "{{description}} Käytännön oppaita AltVisionilta.",
+    "translatedNotice": "Tämä opas on käännetty englannista tekoälyn avulla.",
+    "readOriginal": "Lue alkuperäinen",
+    "topics": {
+      "writing": {
+        "title": "Alt-tekstin kirjoittaminen",
+        "description": "Mitä kirjoittaa valokuviin, koristekuviin, kaavioihin ja kuvateksteihin."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, verkkokaupat ja hakukoneoptimointi",
+        "description": "Alt-tekstien lisääminen WordPressissä, tuotekuvien kuvaaminen ja kuvahaku."
+      },
+      "standards-testing": {
+        "title": "Standardit ja testaus",
+        "description": "Mitä WCAG ja Euroopan esteettömyyssäädös vaativat ja miten sivuston voi tarkistaa."
+      }
+    }
   }
 }

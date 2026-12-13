@@ -158,5 +158,46 @@
     "error": "Chyba",
     "retry": "Zkusit znovu",
     "readMore": "číst dále"
+  },
+  "guides": {
+    "label": "Návody",
+    "title": "Návody k alternativnímu textu",
+    "intro": "Praktické návody, jak psát, kontrolovat a generovat alternativní text (alt text) – pro weby na WordPressu, splnění WCAG i běžnou práci na webu.",
+    "metaDescription": "Praktické návody, jak psát, kontrolovat a generovat alternativní text pro WordPress, splnění WCAG i běžnou práci na webu.",
+    "searchLabel": "Hledat v návodech",
+    "searchPlaceholder": "Hledat v návodech – zkuste „WordPress“, „graf“ nebo „WCAG“",
+    "clearSearch": "Vymazat hledání",
+    "resultCount": "Výsledky pro „{{query}}“: {{count}}",
+    "noResults": "Hledání „{{query}}“ neodpovídá žádný návod. Zkuste obecnější slovo, nebo",
+    "browseTopics": "procházejte témata",
+    "guideCount": "Návody: {{count}}",
+    "otherTopics": "Další témata",
+    "updated": "Aktualizováno",
+    "minRead": "Doba čtení: {{count}} min",
+    "onThisPage": "Na této stránce",
+    "questions": "Otázky",
+    "moreIn": "Další v kategorii {{category}}",
+    "otherGuides": "Další návody",
+    "notFound": "Návod nebyl nalezen",
+    "seeAll": "Zobrazit všechny návody",
+    "weak": "Slabé",
+    "better": "Lepší",
+    "categoryMetaDescription": "{{description}} Praktické návody od AltVision.",
+    "translatedNotice": "Tento návod byl přeložen z angličtiny s pomocí AI.",
+    "readOriginal": "Přečíst originál",
+    "topics": {
+      "writing": {
+        "title": "Psaní alternativního textu",
+        "description": "Co psát u fotografií, dekorativních obrázků, grafů a popisků."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, e-shopy a SEO",
+        "description": "Přidávání alternativního textu ve WordPressu, popisy produktových fotografií a vyhledávání obrázků."
+      },
+      "standards-testing": {
+        "title": "Standardy a testování",
+        "description": "Co vyžadují WCAG a Evropský akt o přístupnosti a jak zkontrolovat web."
+      }
+    }
   }
 }

@@ -160,5 +160,46 @@
     "error": "Fel",
     "retry": "Försök igen",
     "readMore": "läs mer"
+  },
+  "guides": {
+    "label": "Guider",
+    "title": "Guider om alt-text",
+    "intro": "Praktiska guider om att skriva, granska och generera alt-texter (alternativtexter) – för WordPress-webbplatser, WCAG-efterlevnad och det dagliga webbarbetet.",
+    "metaDescription": "Praktiska guider om att skriva, granska och generera alt-texter för WordPress, WCAG-efterlevnad och det dagliga webbarbetet.",
+    "searchLabel": "Sök i guiderna",
+    "searchPlaceholder": "Sök i guiderna – testa ”WordPress”, ”diagram” eller ”WCAG”",
+    "clearSearch": "Rensa sökningen",
+    "resultCount": "Resultat för ”{{query}}”: {{count}}",
+    "noResults": "Inga guider matchar ”{{query}}”. Prova ett bredare ord, eller",
+    "browseTopics": "bläddra bland ämnena",
+    "guideCount": "Guider: {{count}}",
+    "otherTopics": "Andra ämnen",
+    "updated": "Uppdaterad",
+    "minRead": "Lästid: {{count}} min",
+    "onThisPage": "På den här sidan",
+    "questions": "Frågor",
+    "moreIn": "Mer inom {{category}}",
+    "otherGuides": "Andra guider",
+    "notFound": "Guiden hittades inte",
+    "seeAll": "Visa alla guider",
+    "weak": "Sämre",
+    "better": "Bättre",
+    "categoryMetaDescription": "{{description}} Praktiska guider från AltVision.",
+    "translatedNotice": "Den här guiden har översatts från engelska med hjälp av AI.",
+    "readOriginal": "Läs originalet",
+    "topics": {
+      "writing": {
+        "title": "Skriva alt-text",
+        "description": "Vad du ska skriva för foton, dekorativa bilder, diagram och bildtexter."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, e-handel och SEO",
+        "description": "Lägga till alt-text i WordPress, beskriva produktbilder och synas i bildsök."
+      },
+      "standards-testing": {
+        "title": "Standarder och granskning",
+        "description": "Vad WCAG och tillgänglighetsdirektivet (European Accessibility Act) kräver, och hur du granskar en webbplats."
+      }
+    }
   }
 }

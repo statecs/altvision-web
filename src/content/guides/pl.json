@@ -1,0 +1,988 @@
+{
+  "source": {
+    "shared": "be39e0720ea4d2e7",
+    "how-to-add-alt-text-in-wordpress": "cb2eff85ea0dfa42",
+    "wcag-alt-text-requirements": "a977e6fdd405143a",
+    "how-to-write-good-alt-text": "7b858294ff7af31d",
+    "find-missing-alt-text": "ee28bd32016edc37",
+    "decorative-images-empty-alt-text": "fcda37a53017ba09",
+    "alt-text-for-seo": "af4c31a9fdae6fe7",
+    "alt-text-for-product-images": "3475f1ccc24c7a41",
+    "alt-text-for-charts-and-graphs": "736d8dd9b51acdc9",
+    "alt-text-vs-caption-vs-title": "cdf48546274121fd",
+    "european-accessibility-act-images": "375fa0a81b4f595e"
+  },
+  "categories": [
+    {
+      "id": "writing",
+      "title": "Pisanie tekstów alternatywnych",
+      "description": "Co napisać przy zdjęciach, obrazach dekoracyjnych, wykresach i podpisach.",
+      "image": {
+        "src": "/illustrations/category-writing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Dobry tekst alternatywny mówi, co obraz znaczy na danej stronie. Te przewodniki omawiają codzienne sytuacje: zdjęcia, obrazy dekoracyjne, które należy pominąć, wykresy i infografiki oraz to, czym tekst alternatywny różni się od podpisów i tytułów."
+    },
+    {
+      "id": "wordpress-stores-seo",
+      "title": "WordPress, sklepy i SEO",
+      "description": "Dodawanie tekstów alternatywnych w WordPressie, opisywanie zdjęć produktów i wyszukiwanie grafik.",
+      "image": {
+        "src": "/illustrations/category-wordpress-stores-seo.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Większość obrazów trafia do CMS-a albo sklepu internetowego. Te przewodniki pokazują, gdzie w WordPressie wpisuje się tekst alternatywny, jak opisać zdjęcia produktów w całym katalogu i jak tekst alternatywny pomaga obrazom pojawiać się w wynikach wyszukiwania."
+    },
+    {
+      "id": "standards-testing",
+      "title": "Standardy i testowanie",
+      "description": "Czego wymagają WCAG i Europejski akt w sprawie dostępności oraz jak sprawdzić stronę.",
+      "image": {
+        "src": "/illustrations/category-standards-testing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Czego wymagają przepisy i jak sprawdzić, czy je spełniasz: kryterium sukcesu WCAG 1.1.1, Europejski akt w sprawie dostępności (European Accessibility Act) i szybkie sposoby na znalezienie obrazów bez tekstu alternatywnego."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "how-to-add-alt-text-in-wordpress",
+      "title": "Jak dodać tekst alternatywny do obrazów w WordPressie",
+      "description": "Dodawaj teksty alternatywne ręcznie w bibliotece mediów i edytorze blokowym WordPressa albo generuj je automatycznie dla nowych i istniejących obrazów za pomocą wtyczki AltVision.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "W WordPressie tekst alternatywny ustawia się w polu Tekst alternatywny obrazu – w bibliotece mediów lub na pasku bocznym bloku Obrazek. Darmowa wtyczka AltVision dodaje w obu miejscach przycisk Generate Alt Text (Generuj tekst alternatywny), tworzy opisy na podstawie obrazu i otaczającego go tekstu oraz zbiera w jednym miejscu wszystkie obrazy bez tekstu alternatywnego.",
+      "sections": [
+        {
+          "heading": "Ręczne dodawanie tekstu alternatywnego",
+          "blocks": [
+            {
+              "p": "WordPress zapisuje tekst alternatywny przy każdym obrazie. Można go ustawić w dwóch miejscach:"
+            },
+            {
+              "ol": [
+                "**Biblioteka mediów:** przejdź do Media → Biblioteka, kliknij obraz i wypełnij pole Tekst alternatywny w szczegółach załącznika. Ten tekst będzie domyślnie używany przy każdym wstawieniu obrazu.",
+                "**Edytor blokowy:** zaznacz blok Obrazek, otwórz pasek boczny z ustawieniami bloku i zmień pole Tekst alternatywny. Zmiana dotyczy tylko tego jednego miejsca, w którym obraz został użyty."
+              ]
+            },
+            {
+              "p": "Te dwa ustawienia są od siebie niezależne: blok Obrazek zachowuje tekst alternatywny, który obraz miał w chwili wstawienia. Jeśli później zmienisz obraz w bibliotece mediów, sprawdź wpisy, w których już go użyto."
+            },
+            {
+              "p": "Zostaw pole puste tylko przy obrazach czysto dekoracyjnych – WordPress wstawi wtedy `alt=\"\"`, a czytniki ekranu pominą obraz. Kiedy to poprawne, wyjaśnia przewodnik [wymagania WCAG dotyczące tekstów alternatywnych](/en/guides/wcag-alt-text-requirements/)."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/wordpress-alt-text-fields.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Dwa ekrany WordPressa. Po lewej: szczegóły załącznika bridge.jpg w bibliotece mediów, z polem Tekst alternatywny wypełnionym tekstem „Biegacze na moście”. Po prawej: blok Obrazek w edytorze, z tym samym tekstem alternatywnym na pasku bocznym bloku.",
+                "caption": "Biblioteka mediów ustawia domyślny tekst alternatywny, a blok Obrazek – tekst dla jednego miejsca użycia."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Generowanie tekstu alternatywnego wtyczką AltVision",
+          "blocks": [
+            {
+              "p": "[AltVision – AI Alt Text Generator](https://wordpress.org/plugins/altvision-ai-alt-text-generator/) to darmowa wtyczka z katalogu WordPress.org. Analizuje obraz oraz nagłówki, akapity i podpisy w jego pobliżu na stronie, dzięki czemu opis pasuje do roli, jaką obraz pełni w treści."
+            },
+            {
+              "ol": [
+                "W kokpicie przejdź do Wtyczki → Dodaj wtyczkę, wyszukaj **AltVision**, a następnie zainstaluj i włącz wtyczkę. Darmowa wersja nie wymaga klucza API.",
+                "Otwórz **Ustawienia → AltVision**, żeby wybrać domyślny język generowanych tekstów alternatywnych (obsługiwanych jest 31 języków) i zdecydować, czy otaczający tekst strony ma być używany jako kontekst.",
+                "W bibliotece mediów otwórz obraz i kliknij **Generate Alt Text**. W edytorze blokowym zaznacz blok Obrazek i użyj opcji **Generate alternative text** w panelu Alt Text Generator na pasku bocznym.",
+                "Przeczytaj propozycję i w razie potrzeby ją popraw – zostanie zapisana w polu Tekst alternatywny obrazu tak samo jak tekst wpisany ręcznie."
+              ]
+            },
+            {
+              "p": "Wtyczka działa też w edytorze Elementor oraz z obrazami serwowanymi z CDN, o ile adres URL obrazu jest publicznie dostępny. Obsługuje formaty JPG, PNG, WebP, GIF i AVIF."
+            }
+          ]
+        },
+        {
+          "heading": "Poprawianie tekstów alternatywnych w całej bibliotece mediów",
+          "blocks": [
+            {
+              "p": "AltVision dodaje do menu administracyjnego pozycję **Alt Text Manager**. Wyświetla ona każdy obraz z jego obecnym tekstem alternatywnym i propozycją nowego, a także liczbę wszystkich plików, plików z tekstem alternatywnym i plików bez niego."
+            },
+            {
+              "ul": [
+                "Kliknij **No Alt Text**, żeby zobaczyć, które dokładnie obrazy wymagają pracy.",
+                "Zaznacz obrazy, wygeneruj propozycje tekstów alternatywnych, przejrzyj je w tabeli i zastosuj te, które akceptujesz.",
+                "Plany premium przetwarzają wiele obrazów naraz, łącznie z całą biblioteką, i mogą automatycznie generować tekst alternatywny podczas przesyłania obrazu."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Limity wersji darmowej i premium",
+          "blocks": [
+            {
+              "p": "Darmowa wtyczka generuje teksty alternatywne dla 10 obrazów dziennie, po jednym naraz. Wersja premium podnosi ten limit do 500 obrazów dziennie i dodaje przetwarzanie zbiorcze, generowanie podczas przesyłania oraz własny styl opisów. Możesz też kupić kredyty bez subskrypcji."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Gdzie jest pole tekstu alternatywnego w WordPressie?",
+          "a": "W bibliotece mediów otwórz obraz i skorzystaj z pola Tekst alternatywny w szczegółach załącznika. W edytorze blokowym zaznacz blok Obrazek i znajdź pole Tekst alternatywny na pasku bocznym z ustawieniami bloku."
+        },
+        {
+          "q": "Czy zmiana tekstu alternatywnego w bibliotece mediów aktualizuje istniejące wpisy?",
+          "a": "Nie. Blok Obrazek zachowuje tekst alternatywny, który obraz miał w chwili wstawienia. Zaktualizuj blok w każdym wpisie albo wstaw obraz ponownie."
+        },
+        {
+          "q": "Czy WordPress potrafi automatycznie generować teksty alternatywne?",
+          "a": "Sam z siebie nie. Wtyczka taka jak AltVision generuje tekst alternatywny na podstawie obrazu i otaczającej go treści – dla pojedynczych obrazów albo, w planach premium, automatycznie podczas przesyłania i zbiorczo."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "wcag-alt-text-requirements",
+      "title": "Wymagania WCAG dotyczące tekstów alternatywnych – wyjaśnienie",
+      "description": "Czego kryterium sukcesu WCAG 1.1.1 wymaga od tekstów alternatywnych obrazów: obrazy informacyjne, dekoracyjne, funkcjonalne, obrazy tekstu i obrazy złożone – z przykładami i najczęstszymi błędami.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Kryterium sukcesu WCAG 1.1.1 Treść nietekstowa (poziom A) wymaga, aby każdy obraz przekazujący informacje miał alternatywę tekstową, która służy temu samemu celowi. Obrazy dekoracyjne muszą być ukryte przed technologiami wspomagającymi za pomocą pustego atrybutu alt (alt=\"\"). Zasada jest taka sama w WCAG 2.1 i 2.2.",
+      "sections": [
+        {
+          "heading": "Co mówi kryterium sukcesu 1.1.1",
+          "blocks": [
+            {
+              "p": "1.1.1 Treść nietekstowa to kryterium poziomu A, czyli najbardziej podstawowego poziomu zgodności z WCAG. Każda treść nietekstowa prezentowana użytkownikowi potrzebuje alternatywy tekstowej, która służy równoważnemu celowi, z kilkoma wyjątkami, takimi jak dekoracje, CAPTCHA i testy. W przypadku obrazów w internecie alternatywą tekstową jest prawie zawsze atrybut `alt`."
+            },
+            {
+              "p": "Przepisy i normy dotyczące dostępności, które odwołują się do WCAG 2.1 lub 2.2 na poziomie AA – takie jak norma EN 301 549 w ramach Europejskiego aktu w sprawie dostępności czy rozporządzenie Departamentu Sprawiedliwości USA do tytułu II ustawy ADA – obejmują kryterium 1.1.1, ponieważ poziom AA zawiera wszystkie kryteria poziomu A."
+            }
+          ]
+        },
+        {
+          "heading": "Co napisać dla każdego rodzaju obrazu",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/wcag-image-types.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Pięć rodzajów obrazów i to, czego WCAG 1.1.1 wymaga dla każdego z nich. Informacyjny: opisz, co przedstawia. Dekoracyjny: pusty alt. Funkcjonalny, na przykład przycisk wyszukiwania: powiedz, co robi. Tekst na obrazie, na przykład baner z wyprzedażą: powtórz tekst. Złożony, na przykład wykres: krótki alt plus dane w treści strony.",
+                "caption": "Co napisać dla każdego rodzaju obrazu zgodnie z WCAG 1.1.1."
+              }
+            },
+            {
+              "ul": [
+                "**Obrazy informacyjne** (zdjęcia, ilustracje wnoszące znaczenie): opisz, co obraz przekazuje w danym kontekście. `alt=\"Wolontariusze sadzący drzewa wzdłuż brzegu rzeki\"`",
+                "**Obrazy dekoracyjne** (separatory, ozdobniki w tle, obrazy, których treść jest już w tekście obok): użyj pustego atrybutu alt, `alt=\"\"`. Nie pomijaj samego atrybutu.",
+                "**Obrazy funkcjonalne** (obraz, który jest linkiem lub przyciskiem): opisz działanie lub cel, a nie wygląd. Przycisk z lupą dostaje `alt=\"Szukaj\"`; logo prowadzące do strony głównej dostaje `alt=\"AltVision – strona główna\"`.",
+                "**Obrazy tekstu**: tekst alternatywny zawiera te same słowa. Tam, gdzie to możliwe, używaj prawdziwego tekstu – wymaga tego kryterium 1.4.5 Obrazy tekstu (AA).",
+                "**Obrazy złożone** (wykresy, diagramy, mapy): podaj krótki alt, który mówi, czym jest obraz i jaki jest jego główny wniosek, a pełne dane lub wyjaśnienie umieść w pobliskim tekście lub w tabeli."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Najczęstsze błędy",
+          "blocks": [
+            {
+              "ul": [
+                "**Brak atrybutu alt.** Czytniki ekranu często odczytują wtedy nazwę pliku, na przykład „IMG podkreślnik 4021 kropka JPEG”.",
+                "**Tekst alternatywny niezgodny z celem obrazu,** na przykład opis kolorów logo zamiast nazwy firmy, do której strony prowadzi link.",
+                "**Nazwy plików lub słowa kluczowe jako tekst alternatywny**, na przykład `alt=\"hero-banner-final-v2\"` albo lista fraz SEO.",
+                "**Zbędne sformułowania** w rodzaju „obraz przedstawiający” albo „zdjęcie przedstawiające” – czytniki ekranu i tak informują, że to obraz.",
+                "**Powtarzanie podpisu** słowo w słowo w atrybucie alt, przez co użytkownicy czytników ekranu słyszą go dwa razy."
+              ]
+            },
+            {
+              "p": "WCAG nie określa maksymalnej długości. Pisz teksty alternatywne zwięźle – zwykle w jednym zdaniu – a dłuższe wyjaśnienia przenieś do treści strony."
+            }
+          ]
+        },
+        {
+          "heading": "Jak sprawdzić stronę pod kątem kryterium 1.1.1",
+          "blocks": [
+            {
+              "p": "Automatyczne narzędzia potrafią znaleźć obrazy bez atrybutu alt, ale tylko człowiek może ocenić, czy tekst alternatywny służy temu samemu celowi co obraz. W praktyce warto najpierw automatycznie znaleźć brakujące teksty, a potem przejrzeć każdy obraz w kontekście. Oba kroki omawia przewodnik [Jak znaleźć brakujące teksty alternatywne na stronie internetowej](/en/guides/find-missing-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Czy WCAG wymaga tekstów alternatywnych?",
+          "a": "Tak. Kryterium sukcesu 1.1.1 Treść nietekstowa (poziom A) wymaga alternatywy tekstowej dla każdego obrazu przekazującego informacje oraz pustego atrybutu alt (alt=\"\") dla obrazów dekoracyjnych."
+        },
+        {
+          "q": "Czy obrazy dekoracyjne powinny mieć tekst alternatywny?",
+          "a": "Powinny mieć pusty atrybut alt, alt=\"\", żeby czytniki ekranu je pomijały. Całkowite pominięcie atrybutu jest błędem, bo wiele czytników ekranu odczytuje wtedy nazwę pliku."
+        },
+        {
+          "q": "Jak długi powinien być tekst alternatywny według WCAG?",
+          "a": "WCAG nie określa limitu znaków. Napisz najkrótszy tekst, który służy temu samemu celowi co obraz – zwykle jedno zdanie – a dłuższe opisy obrazów złożonych umieść w treści strony."
+        },
+        {
+          "q": "Czy WCAG 2.2 zmieniło zasady dotyczące tekstów alternatywnych?",
+          "a": "Nie. Kryterium sukcesu 1.1.1 jest takie samo w WCAG 2.0, 2.1 i 2.2."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "how-to-write-good-alt-text",
+      "title": "Jak pisać dobre teksty alternatywne – z przykładami",
+      "description": "Praktyczne zasady pisania tekstów alternatywnych (alt text), które pomagają użytkownikom czytników ekranu i wyszukiwarce grafik: zacznij od najważniejszego, wykorzystaj kontekst, pomiń „obraz przedstawiający” – z przykładami przed i po.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Dobry tekst alternatywny mówi, co obraz znaczy na danej stronie, a nie wylicza wszystkiego, co na nim widać. Zacznij od najważniejszego szczegółu, zmieść się mniej więcej w jednym zdaniu, na podstawie otaczających treści zdecyduj, co jest istotne, i pomiń „obraz przedstawiający”. To samo zdjęcie może wymagać innego tekstu alternatywnego na różnych stronach.",
+      "sections": [
+        {
+          "heading": "Sześć zasad, które sprawdzają się przy większości obrazów",
+          "blocks": [
+            {
+              "ol": [
+                "**Opisuj cel, a nie piksele.** Zadaj sobie pytanie: czego zabrakłoby czytelnikowi, gdyby obraz zniknął?",
+                "**Korzystaj z kontekstu.** Zdjęcie czerwonej sofy wymaga innego tekstu alternatywnego na stronie produktu w sklepie meblowym, a innego w artykule o oświetleniu wnętrz.",
+                "**Zaczynaj od tego, co najważniejsze.** Użytkownicy czytników ekranu nie mogą przebiec tekstu wzrokiem, więc kluczowy temat umieść na początku.",
+                "**Pisz krótko.** Zwykle wystarczy jedno zdanie. Dłuższe wyjaśnienia umieść w treści strony.",
+                "**Pomijaj „obraz przedstawiający” i „zdjęcie przedstawiające”.** Pisz „Zrzut ekranu”, „Ilustracja” albo „Wykres” tylko wtedy, gdy sam format ma znaczenie.",
+                "**Przepisuj tekst widoczny na obrazie.** Jeśli obraz zawiera słowa, których ludzie potrzebują, umieść je w tekście alternatywnym."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/same-image-different-alt.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Jedno zdjęcie czerwonej sofy z dwoma różnymi tekstami alternatywnymi. Na stronie produktu w sklepie meblowym: „Czerwona welurowa sofa trzyosobowa z zaokrąglonymi podłokietnikami”. W artykule o oświetleniu: „Popołudniowe słońce z wysokiego okna pada na sofę”.",
+                "caption": "To strona wokół obrazu decyduje, co powinien mówić jego tekst alternatywny."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Przed i po",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Strona produktu – kurtka przeciwdeszczowa",
+                  "bad": "IMG_4021.jpg",
+                  "good": "Granatowa kurtka przeciwdeszczowa z założonym kapturem, widok z boku pokazujący uszczelniony zamek"
+                },
+                {
+                  "context": "Artykuł informacyjny o maratonie miejskim",
+                  "bad": "Obraz biegnących ludzi",
+                  "good": "Biegacze na moście Västerbron podczas Maratonu Sztokholmskiego"
+                },
+                {
+                  "context": "Logo w nagłówku, prowadzące do strony głównej",
+                  "bad": "Logo z niebieskim kołem",
+                  "good": "AltVision – strona główna"
+                },
+                {
+                  "context": "Wykres słupkowy w raporcie kwartalnym",
+                  "bad": "Wykres",
+                  "good": "Wykres słupkowy: liczba rejestracji rosła co miesiąc w III kwartale, z 1200 w lipcu do 2050 we wrześniu"
+                },
+                {
+                  "context": "Dekoracyjna fala oddzielająca sekcje",
+                  "bad": "Niebieska grafika z falą",
+                  "good": "(pusty) alt=\"\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Teksty alternatywne a SEO",
+          "blocks": [
+            {
+              "p": "Wyszukiwarki korzystają z tekstów alternatywnych, żeby zrozumieć obrazy, więc trafny tekst alternatywny pomaga też w wyszukiwarce grafik. Opisz obraz naturalnie i dodaj odpowiednie słowo kluczowe, jeśli naprawdę pasuje – listy słów kluczowych szkodzą użytkownikom czytników ekranu i nie poprawiają pozycji w wynikach."
+            },
+            {
+              "p": "AltVision pozwala dodać własne słowa kluczowe SEO przed generowaniem i wplata je w opis tylko tam, gdzie brzmią naturalnie."
+            }
+          ]
+        },
+        {
+          "heading": "Pisanie tekstów alternatywnych na dużą skalę",
+          "blocks": [
+            {
+              "p": "Na prawdziwej stronie najtrudniejsza jest liczba obrazów. AltVision analizuje każdy obraz razem z otaczającymi go nagłówkami, akapitami i podpisami – czyli z tym samym kontekstem, z którego według tych zasad warto korzystać – i pisze pierwszą wersję w dowolnym z 31 języków. Przejrzyj propozycje – celem jest dobra pierwsza wersja w kilka sekund, a o tym, co trafi na stronę, decyduje człowiek."
+            },
+            {
+              "p": "Zobacz, [jak dodać tekst alternatywny w WordPressie](/en/guides/how-to-add-alt-text-in-wordpress/), albo wypróbuj generator na [stronie głównej AltVision](/en/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Co sprawia, że tekst alternatywny jest dobry?",
+          "a": "Przekazuje, co obraz znaczy na danej stronie, zaczyna się od najważniejszego szczegółu, ma mniej więcej jedno zdanie i nie zaczyna się od „obraz przedstawiający”."
+        },
+        {
+          "q": "Czy tekst alternatywny powinien zawierać słowa kluczowe dla SEO?",
+          "a": "Tylko wtedy, gdy słowo kluczowe w naturalny sposób opisuje obraz. Tekst alternatywny jest przede wszystkim dla ludzi; upychanie słów kluczowych pogarsza go dla użytkowników czytników ekranu i nie pomaga w wyszukiwaniu."
+        },
+        {
+          "q": "Czy AI może pisać teksty alternatywne?",
+          "a": "Tak. Narzędzia takie jak AltVision analizują obraz i otaczający go tekst, żeby przygotować tekst alternatywny dopasowany do kontekstu. Nadal powinien go jednak przejrzeć człowiek, zwłaszcza przy obrazach, których cel nie jest oczywisty."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "find-missing-alt-text",
+      "title": "Jak znaleźć brakujące teksty alternatywne na stronie internetowej",
+      "description": "Znajdź obrazy bez tekstu alternatywnego na dowolnej stronie za pomocą darmowego rozszerzenia przeglądarki albo jednego polecenia w konsoli, a następnie wygeneruj i przejrzyj brakujące opisy.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Aby znaleźć obrazy bez tekstu alternatywnego, wykonaj szybkie sprawdzenie w konsoli przeglądarki albo zainstaluj darmowe rozszerzenie AltVision dla Chrome’a lub Firefoksa. Oznacza ono każdy obraz na stronie jego tekstem alternatywnym i wyróżnia te, które go nie mają. Kliknięcie wyróżnionego obrazu generuje propozycję opisu.",
+      "sections": [
+        {
+          "heading": "Szybkie sprawdzenie w konsoli przeglądarki",
+          "blocks": [
+            {
+              "p": "Otwórz stronę, naciśnij F12 (lub Cmd+Option+I na Macu), żeby otworzyć narzędzia deweloperskie, i uruchom w zakładce Console (Konsola) to polecenie:"
+            },
+            {
+              "code": "document.querySelectorAll('img:not([alt])')"
+            },
+            {
+              "p": "Zwraca ono listę wszystkich elementów `<img>` bez atrybutu alt. Obrazy z `alt=\"\"` nie są wymienione, bo pusty alt jest poprawny w przypadku obrazów dekoracyjnych – te sprawdź wzrokowo."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/find-missing-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Strona bloga z trzema obrazami. Dwa przechodzą test: jeden ma opisowy tekst alternatywny, a drugi pusty alt, bo jest dekoracyjny. Środkowy obraz nie ma atrybutu alt i jest oznaczony etykietą „Brak alt”. Poniżej konsola przeglądarki wykonuje sprawdzenie i znajduje 1 obraz bez atrybutu alt.",
+                "caption": "Sprawdzenie w konsoli wyświetla obrazy bez atrybutu alt, ale pomija obrazy dekoracyjne z pustym atrybutem alt."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Sprawdź dowolną stronę rozszerzeniem AltVision",
+          "blocks": [
+            {
+              "ol": [
+                "Zainstaluj AltVision z [Chrome Web Store](https://chromewebstore.google.com/detail/altvision-ai-alt-text-acc/iogpbgncdhijknmmhkllijfaioecfcoa) lub z [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/alt-vision/).",
+                "Otwórz stronę, którą chcesz sprawdzić, i kliknij przycisk AltVision na pasku narzędzi.",
+                "Włącz opcję **Enable alt text tooltips** (dymki z tekstem alternatywnym). Każdy obraz pokazuje swój tekst alternatywny, a obrazy bez niego – komunikat **No alt text – click to generate**.",
+                "Kliknij wyróżniony obraz, żeby wygenerować propozycję na podstawie obrazu i tekstu obok niego, a następnie skopiuj ją do swojego CMS-a. Generowanie wymaga licencji premium, kredytów albo własnego klucza API OpenAI lub Claude; samo sprawdzanie jest bezpłatne."
+              ]
+            },
+            {
+              "p": "Rozszerzenie zmienia tylko to, co widzisz we własnej przeglądarce – sama strona pozostaje nietknięta. Nic nie jest nigdzie wysyłane, dopóki nie klikniesz, żeby wygenerować tekst alternatywny dla obrazu."
+            },
+            {
+              "p": "**Batch Alt Text Manager** (menedżer zbiorczy) wyświetla obrazy na stronie, dzięki czemu możesz je zaznaczyć, wygenerować dla nich teksty alternatywne naraz i porównać wyniki obok siebie. Darmowa wersja pokazuje pierwsze pięć obrazów, a premium – wszystkie."
+            }
+          ]
+        },
+        {
+          "heading": "Przy okazji sprawdź resztę",
+          "blocks": [
+            {
+              "p": "Brakujące teksty alternatywne rzadko są jedynym problemem. To samo rozszerzenie zawiera narzędzia do innych typowych testów:"
+            },
+            {
+              "ul": [
+                "**Show ARIA attributes** – pokazuje etykiety, które czytniki ekranu odczytują dla przycisków i linków.",
+                "**Highlight Headers** – pozwala sprawdzić, czy struktura nagłówków ma sens.",
+                "**Focus Finder** i **Tab order** – pozwalają prześledzić nawigację klawiaturą po stronie.",
+                "**Vision Simulator** – pokazuje podgląd strony przy protanopii, deuteranopii, tritanopii, achromatopsji, nieostrym widzeniu lub słabowzroczności.",
+                "**Contrast Ratio Checker** z pipetą – ocenia kontrast według poziomów WCAG AA i AAA dla zwykłego i dużego tekstu."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Naprawa u źródła",
+          "blocks": [
+            {
+              "p": "Jeśli strona działa na WordPressie, poprawiaj teksty alternatywne tam, gdzie są zapisane, a nie strona po stronie – zobacz, [jak dodać tekst alternatywny w WordPressie](/en/guides/how-to-add-alt-text-in-wordpress/). Co powinien mówić każdy obraz, wyjaśnia przewodnik [jak pisać dobre teksty alternatywne](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Jak znaleźć obrazy bez tekstu alternatywnego?",
+          "a": "Uruchom document.querySelectorAll('img:not([alt])') w konsoli przeglądarki albo zainstaluj rozszerzenie AltVision i włącz dymki z tekstem alternatywnym, które wyróżniają każdy obraz bez niego."
+        },
+        {
+          "q": "Czy pusty atrybut alt to to samo co brak tekstu alternatywnego?",
+          "a": "Nie. alt=\"\" celowo oznacza obraz jako dekoracyjny, żeby czytniki ekranu go pominęły. Brak atrybutu alt to błąd, a czytniki ekranu mogą wtedy odczytać zamiast niego nazwę pliku."
+        },
+        {
+          "q": "Czy rozszerzenie AltVision jest darmowe?",
+          "a": "Tak, narzędzia do sprawdzania – dymki z tekstem alternatywnym, atrybuty ARIA, nagłówki, fokus i kolejność tabulacji, symulator widzenia i narzędzie do sprawdzania kontrastu – są darmowe. Generowanie tekstów alternatywnych wymaga licencji premium, przedpłaconych kredytów albo własnego klucza API OpenAI lub Claude."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "decorative-images-empty-alt-text",
+      "title": "Obrazy dekoracyjne: kiedy używać pustego tekstu alternatywnego",
+      "description": "Kiedy obraz powinien mieć alt=\"\" zamiast opisu, jak odróżnić obrazy dekoracyjne od informacyjnych i jak oznaczyć je w HTML-u i w WordPressie.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Obraz jest dekoracyjny, jeśli po jego usunięciu nie stracimy żadnej informacji. Nadaj mu pusty atrybut alt (`alt=\"\"`), żeby czytniki ekranu go pominęły. Nigdy nie pomijaj samego atrybutu: gdy alt w ogóle nie ma, wiele czytników ekranu odczytuje zamiast niego nazwę pliku.",
+      "sections": [
+        {
+          "heading": "Dekoracyjny czy informacyjny?",
+          "blocks": [
+            {
+              "p": "Zadaj jedno pytanie: **czy czytelnikowi czegoś by zabrakło, gdyby tego obrazu nie było?** Jeśli nie, obraz jest dekoracyjny. Jeśli dodaje informacje, wprowadza do tekstu albo coś robi po kliknięciu, potrzebuje opisu."
+            },
+            {
+              "ul": [
+                "**Dekoracyjne:** tekstury tła, separatory i ozdobniki, zdjęcia stockowe budujące jedynie nastrój, ikony obok etykiety tekstowej, która mówi to samo.",
+                "**Informacyjne:** zdjęcia produktów, wykresy, zrzuty ekranu pokazujące kolejny krok, zdjęcia będące tematem artykułu i każdy obraz zawierający tekst, którego ludzie potrzebują.",
+                "**Funkcjonalne:** obraz, który jest jedyną zawartością linku lub przycisku. Jego tekst alternatywny opisuje, dokąd prowadzi link albo co robi przycisk. Jeśli link lub przycisk ma też widoczny tekst, który mówi to samo, obraz niczego nie wnosi i może mieć `alt=\"\"`."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/decorative-decision-tree.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Drzewo decyzyjne. Czy obraz jest jedyną zawartością linku lub przycisku? Jeśli tak, opisz, dokąd prowadzi albo co robi. Jeśli nie: czy czytelnikowi czegoś by zabrakło, gdyby obrazu nie było? Jeśli tak, opisz, co przedstawia. Jeśli nie, jest dekoracyjny: użyj alt=\"\".",
+                "caption": "Dwa pytania rozstrzygają, czy obraz potrzebuje opisu, czy pustego atrybutu alt."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Pusty alt a brak atrybutu alt",
+          "blocks": [
+            {
+              "p": "Wyglądają podobnie, ale działają zupełnie inaczej:"
+            },
+            {
+              "code": "<!-- Dekoracyjny: czytniki ekranu go pomijają -->\n<img src=\"wave.svg\" alt=\"\">\n\n<!-- Brak atrybutu: wiele czytników ekranu odczyta „wave kropka s v g” -->\n<img src=\"wave.svg\">"
+            },
+            {
+              "p": "Pusty alt to świadoma decyzja. Brak atrybutu alt to błąd, który automatyczne narzędzia do testowania zgłaszają w ramach kryterium sukcesu WCAG 1.1.1."
+            },
+            {
+              "p": "Tła ustawione wyłącznie w CSS są i tak ignorowane przez technologie wspomagające, więc nie potrzebują żadnego atrybutu alt. Do osadzonych bezpośrednio w kodzie (inline) grafik SVG pełniących funkcję dekoracyjną dodaj `aria-hidden=\"true\"`."
+            }
+          ]
+        },
+        {
+          "heading": "Trudne przypadki",
+          "blocks": [
+            {
+              "ul": [
+                "**Ikona z etykietą tekstową** (ikona telefonu obok napisu „Zadzwoń do nas”): dekoracyjna, `alt=\"\"`. Gdyby ją opisać, czytniki ekranu powiedziałyby to samo dwa razy.",
+                "**Przycisk z samą ikoną** (lupa, która uruchamia wyszukiwanie): funkcjonalny. Użyj `alt=\"Szukaj\"`, a nie „lupa”.",
+                "**Główne zdjęcie we wpisie na blogu:** często dekoracyjne. Jeśli pokazuje coś, o czym mowa w artykule, opisz to.",
+                "**Obraz z podpisem, który już go opisuje:** jeśli podpis mówi wszystko, co pokazuje obraz, `alt=\"\"` pozwala uniknąć dwukrotnego odczytywania tego samego. Jeśli obraz pokazuje więcej, niż mówi podpis, napisz tekst alternatywny o tym, co podpis pomija."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Oznaczanie obrazów jako dekoracyjnych w WordPressie",
+          "blocks": [
+            {
+              "p": "Jeśli w WordPressie zostawisz puste pole **Tekst alternatywny** w bibliotece mediów lub w bloku Obrazek, na stronie pojawi się `alt=\"\"`, co jest poprawne dla obrazów dekoracyjnych. Problem w tym, że puste pole wygląda tak samo niezależnie od tego, czy ktoś uznał obraz za dekoracyjny, czy po prostu zapomniał go opisać."
+            },
+            {
+              "p": "[Wtyczka AltVision dla WordPressa](/en/guides/how-to-add-alt-text-in-wordpress/) wyświetla listę wszystkich obrazów bez tekstu alternatywnego, dzięki czemu możesz przejrzeć je jeden raz, opisać informacyjne, a dekoracyjne celowo zostawić puste."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Jaki tekst alternatywny powinien mieć obraz dekoracyjny?",
+          "a": "Pusty atrybut alt: alt=\"\". To sygnał dla czytników ekranu, żeby pominęły obraz. Nie usuwaj atrybutu i nie wpisuj w nim „dekoracja” ani „odstęp”."
+        },
+        {
+          "q": "Czy pusty tekst alternatywny szkodzi SEO?",
+          "a": "Nie. Obrazy dekoracyjne nie niosą znaczenia, więc wyszukiwarki nic nie zyskują na ich opisywaniu. Wysiłek włóż w opisywanie obrazów, które mają znaczenie."
+        },
+        {
+          "q": "Czy obraz w linku może być dekoracyjny?",
+          "a": "Tylko jeśli link zawiera też tekst, który mówi, dokąd prowadzi. Jeśli obraz jest jedyną zawartością linku, jego tekst alternatywny musi opisywać cel linku."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-for-seo",
+      "title": "Teksty alternatywne a SEO: co naprawdę pomaga w wyszukiwarce grafik",
+      "description": "Jak wyszukiwarki korzystają z tekstów alternatywnych, jak używać słów kluczowych bez ich upychania i dlaczego tekst alternatywny pisany dla ludzi jest też tym, który dobrze się pozycjonuje w wyszukiwarce grafik.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Google korzysta z tekstu alternatywnego razem z treścią strony wokół obrazu, żeby zrozumieć, co obraz przedstawia. Trafny, konkretny tekst alternatywny pomaga obrazom zajmować wysokie pozycje w wyszukiwarce grafik i może pomóc całej stronie. Listy słów kluczowych nie pomagają, a do tego pogarszają stronę dla użytkowników czytników ekranu.",
+      "sections": [
+        {
+          "heading": "Jak wyszukiwarki korzystają z tekstów alternatywnych",
+          "blocks": [
+            {
+              "p": "Według wytycznych Google dotyczących obrazów wyszukiwarka korzysta z tekstu alternatywnego, a także z rozpoznawania obrazu (computer vision) i treści strony, żeby zrozumieć obraz. Tekst alternatywny to jeden z najsilniejszych sygnałów tekstowych powiązanych z pojedynczym obrazem. Ma to największe znaczenie, gdy to właśnie obrazu ludzie szukają: produktów, przepisów, miejsc, diagramów."
+            },
+            {
+              "p": "Tekst alternatywny nie jest drogą na skróty do lepszej pozycji całej strony. Pomaga wtedy, gdy czyni stronę bardziej zrozumiałą, i działa najlepiej na stronie, której tekst już porusza ten sam temat."
+            }
+          ]
+        },
+        {
+          "heading": "Słowa kluczowe bez upychania",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/seo-keywords-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Dwa teksty alternatywne do zdjęcia ciasta czekoladowego. Oznaczony jako błędny: lista słów kluczowych „wegańskie ciasto, ciasto czekoladowe, najlepszy przepis na wegańskie ciasto czekoladowe, łatwe ciasto”. Oznaczony jako poprawny: „Kawałek wegańskiego ciasta czekoladowego z ciemnym ganache i świeżymi malinami”, z wyróżnioną frazą „wegańskiego ciasta czekoladowego”.",
+                "caption": "Słowo kluczowe pasuje naturalnie, bo opisuje to, co jest na zdjęciu."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Strona z przepisem na wegańskie ciasto czekoladowe",
+                  "bad": "wegańskie ciasto, ciasto czekoladowe, najlepszy przepis na wegańskie ciasto czekoladowe, łatwe ciasto",
+                  "good": "Kawałek wegańskiego ciasta czekoladowego z ciemnym ganache i świeżymi malinami"
+                },
+                {
+                  "context": "Strona produktu – buty do biegania w terenie",
+                  "bad": "buty",
+                  "good": "Pomarańczowy but do biegania w terenie z głębokim gumowym bieżnikiem, widok z boku"
+                },
+                {
+                  "context": "Wpis na blogu o sztokholmskim starym mieście",
+                  "bad": "Sztokholm podróże Sztokholm hotele Gamla Stan",
+                  "good": "Wąska brukowana uliczka w Gamla Stan w Sztokholmie, wzdłuż której stoją ochrowe kamienice"
+                }
+              ]
+            },
+            {
+              "p": "Lepsze wersje zawierają słowa, które wpisałaby osoba szukająca („wegańskie ciasto czekoladowe”, „but do biegania w terenie”, „Gamla Stan”), bo naprawdę opisują obraz. To jest właśnie test: **słowo kluczowe pasuje do tekstu alternatywnego tylko wtedy, gdy jest prawdziwe w odniesieniu do obrazu.**"
+            }
+          ]
+        },
+        {
+          "heading": "Pozostałe elementy SEO obrazów",
+          "blocks": [
+            {
+              "ul": [
+                "**Opisowe nazwy plików:** `orange-trail-running-shoe.webp`, a nie `IMG_4021.webp`.",
+                "**Umieszczaj obrazy przy powiązanym tekście:** nagłówki i podpisy obok obrazu również pomagają go zrozumieć.",
+                "**Używaj prawdziwych elementów `<img>`** dla obrazów stanowiących treść. Obrazy tła w CSS nie są indeksowane jako obrazy.",
+                "**Serwuj nowoczesne formaty w rozsądnych rozmiarach** (WebP lub AVIF) i ustawiaj szerokość i wysokość, żeby układ strony nie przesuwał się podczas ładowania.",
+                "**Wymień ważne obrazy w mapie witryny (sitemap)** albo zadbaj o to, żeby były dostępne ze stron, które roboty wyszukiwarek mogą indeksować."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Dodawanie słów kluczowych w AltVision",
+          "blocks": [
+            {
+              "p": "AltVision pozwala dodać własne słowa kluczowe SEO, zanim wygeneruje tekst alternatywny. Wplata je w opis tylko tam, gdzie pasują do obrazu, dzięki czemu otrzymujesz tekst alternatywny, który brzmi naturalnie dla użytkowników czytników ekranu, a jednocześnie zawiera ważne dla ciebie wyrażenia. Zasady, których przestrzega, opisuje przewodnik [jak pisać dobre teksty alternatywne](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Czy tekst alternatywny pomaga w SEO?",
+          "a": "Tak, głównie w wyszukiwarce grafik. Google korzysta z tekstu alternatywnego razem z otaczającą treścią strony, żeby zrozumieć obrazy. Najbardziej pomaga na stronach, na których ludzie szukają właśnie obrazów, na przykład produktów i przepisów."
+        },
+        {
+          "q": "Jak długi powinien być tekst alternatywny ze względu na SEO?",
+          "a": "Tak długi, jak trzeba, żeby trafnie opisać obraz – zwykle jest to jedno zdanie o długości około 125 znaków lub mniej. Dłuższy tekst nie jest nagradzany, a słuchanie go męczy."
+        },
+        {
+          "q": "Czy za upychanie słów kluczowych w tekście alternatywnym grożą kary?",
+          "a": "Zasady Google dotyczące spamu wymieniają upychanie słów kluczowych, a wytyczne dotyczące obrazów przestrzegają przed wypełnianiem atrybutów alt słowami kluczowymi. W najlepszym razie zostanie to zignorowane, w najgorszym zaszkodzi ocenie strony – a użytkownikom czytników ekranu szkodzi zawsze."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-product-images",
+      "title": "Teksty alternatywne dla zdjęć produktów w sklepach internetowych",
+      "description": "Jak pisać teksty alternatywne do zdjęć produktów w e-commerce i WooCommerce: co uwzględnić, jak podejść do galerii i wariantów oraz jak opisać cały katalog.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Tekst alternatywny zdjęcia produktu powinien przekazać klientowi, który nie widzi zdjęcia, to, czego dowiedziałby się z niego: czym jest produkt i jakie szczegóły pokazuje zdjęcie, na przykład kolor, materiał, ujęcie albo produkt w użyciu. Każde zdjęcie w galerii powinno mówić, czym różni się to konkretne ujęcie.",
+      "sections": [
+        {
+          "heading": "Co uwzględnić",
+          "blocks": [
+            {
+              "ol": [
+                "**Rodzaj i nazwę produktu,** krótko: „Lniana koszula”, a nie pełną nazwę katalogową z kodem SKU.",
+                "**To, co pokazuje to zdjęcie,** a czego nie pokazują inne: widok z tyłu, zbliżenie na szwy, produkt na modelu, produkt obok laptopa dla skali.",
+                "**Widoczne cechy ważne dla kupującego:** kolor, wzór, materiał, wykończenie.",
+                "**Tekst na produkcie,** jeśli ma znaczenie, na przykład nadrukowane hasło albo etykietę."
+              ]
+            },
+            {
+              "p": "Pomiń cenę, „kup teraz” i wszystko, czego nie widać na zdjęciu. Te informacje należą do tekstu strony."
+            }
+          ]
+        },
+        {
+          "heading": "Galerie i warianty",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/product-gallery-alt-text.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Cztery zdjęcia dębowego stołu do jadalni z galerii, każde z własnym tekstem alternatywnym: widok z przodu – „Stół do jadalni z litego dębu, widok z przodu, dla sześciu osób”; zbliżenie – „Olejowany dębowy blat z widocznym naturalnym usłojeniem”; skala – „Stół z laptopem na blacie, dla skali”; w użyciu – „Stół nakryty do kolacji, przy którym siedzą cztery osoby”.",
+                "caption": "Każde zdjęcie w galerii opisuje to, co wnosi dane ujęcie."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Zdjęcie 1 z 4 w galerii, widok z przodu",
+                  "bad": "Dębowy stół do jadalni",
+                  "good": "Stół do jadalni z litego dębu na zwężanych nogach, widok z przodu, dla sześciu osób"
+                },
+                {
+                  "context": "Zdjęcie 2 z 4 w galerii, zbliżenie",
+                  "bad": "Dębowy stół do jadalni",
+                  "good": "Zbliżenie olejowanego dębowego blatu z widocznym naturalnym usłojeniem"
+                },
+                {
+                  "context": "Próbka koloru wariantu",
+                  "bad": "Próbka",
+                  "good": "Szałwiowa zieleń"
+                },
+                {
+                  "context": "Zdjęcie aranżacyjne (lifestyle)",
+                  "bad": "Szczęśliwa rodzina",
+                  "good": "Dębowy stół nakryty do kolacji w jasnej kuchni, przy którym siedzą cztery osoby"
+                }
+              ]
+            },
+            {
+              "p": "Identyczny tekst alternatywny przy każdym zdjęciu w galerii to jeden z najczęstszych problemów na stronach produktów. Użytkownik czytnika ekranu słyszy cztery razy to samo zdanie i nie dowiaduje się niczego nowego."
+            }
+          ]
+        },
+        {
+          "heading": "Jak opisać cały katalog",
+          "blocks": [
+            {
+              "p": "Sklepy często mają tysiące obrazów, a wiele z nich przesłali dostawcy bez żadnego tekstu alternatywnego. Pracuj w tej kolejności:"
+            },
+            {
+              "ol": [
+                "Główne zdjęcia najlepiej sprzedających się produktów.",
+                "Pozostałe główne zdjęcia produktów.",
+                "Zdjęcia w galeriach, zaczynając od ujęć pokazujących szczegóły, o których nie wspomina opis.",
+                "Banery kategorii i grafiki marketingowe."
+              ]
+            },
+            {
+              "p": "W WooCommerce zdjęcia produktów to zwykłe obrazy w bibliotece mediów WordPressa, więc [wtyczka AltVision dla WordPressa](/en/guides/how-to-add-alt-text-in-wordpress/) może znaleźć te bez tekstu alternatywnego i przygotować dla nich opisy. Analizuje kontekst wokół każdego obrazu, dzięki czemu zdjęcie produktu dostaje tekst alternatywny dopasowany do tego produktu. Wersja premium dodaje przetwarzanie zbiorcze dla dużych bibliotek. Przejrzyj propozycje, zanim je opublikujesz."
+            }
+          ]
+        },
+        {
+          "heading": "Dlaczego to ważne dla sklepu",
+          "blocks": [
+            {
+              "p": "Na mocy [Europejskiego aktu w sprawie dostępności](/en/guides/european-accessibility-act-images/) dostępne strony produktów są obecnie wymogiem prawnym dla wielu sklepów internetowych w UE. Opisowe teksty alternatywne zdjęć produktów pomagają też tym zdjęciom pojawiać się w wyszukiwarce grafik, od której klienci często zaczynają zakupy."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Czy tekst alternatywny produktu powinien zawierać markę i model?",
+          "a": "Uwzględnij je, jeśli pomagają określić, co jest na zdjęciu, ale pisz krótko. Pełna nazwa produktu jest już na stronie, więc tekst alternatywny nie musi jej w całości powtarzać."
+        },
+        {
+          "q": "Czy miniatury potrzebują tekstu alternatywnego?",
+          "a": "Jeśli miniatura jest linkiem lub przyciskiem otwierającym większy obraz, jej tekst alternatywny powinien mówić, które zdjęcie otwiera, na przykład „Widok z tyłu”. Jeśli ten sam obraz z tekstem alternatywnym jest wyświetlany obok, miniatura może opisywać tylko różnicę."
+        },
+        {
+          "q": "Czy mogę używać nazwy produktu jako tekstu alternatywnego przy każdym zdjęciu?",
+          "a": "To lepsze niż nic, ale wtedy każde zdjęcie w galerii brzmi tak samo. Dodaj to, czym różni się każde zdjęcie."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-charts-and-graphs",
+      "title": "Teksty alternatywne dla wykresów, diagramów i infografik",
+      "description": "Jak opisywać wykresy, diagramy i infografiki dla użytkowników czytników ekranu: krótki tekst alternatywny z najważniejszym wnioskiem plus dłuższy opis lub tabela z danymi.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Tekst alternatywny wykresu powinien przekazywać jego główny wniosek, a nie odczytywać każdą liczbę. Powiedz, jaki to rodzaj wykresu, co mierzy i co pokazuje. Pełne dane umieść tam, gdzie każdy ma do nich dostęp, na przykład w tabeli lub akapicie obok wykresu.",
+      "sections": [
+        {
+          "heading": "Dwie warstwy: krótki alt i długi opis",
+          "blocks": [
+            {
+              "p": "Złożone obrazy potrzebują dwóch rzeczy:"
+            },
+            {
+              "ol": [
+                "**Krótkiego tekstu alternatywnego**, który w jednym lub dwóch zdaniach przekazuje główny wniosek.",
+                "**Pełnych szczegółów** w samej treści strony – w postaci tabeli z danymi, listy lub akapitu. To pomaga także widzącym czytelnikom, którzy chcą znać dokładne liczby."
+              ]
+            },
+            {
+              "p": "Jeśli obie warstwy są daleko od siebie, połącz je. `aria-describedby` może wskazać obrazowi długi opis, ale widoczny tekst na stronie działa dla wszystkich, więc to on jest lepszym wyborem."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/chart-alt-text-layers.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Wykres słupkowy rejestracji w III kwartale obok dwóch warstw tekstu. Krótki tekst alternatywny: „Wykres słupkowy: liczba rejestracji rosła co miesiąc w III kwartale, z 1200 w lipcu do 2050 we wrześniu”. Dane w treści strony, w formie tabeli: lipiec 1200, sierpień 1600, wrzesień 2050.",
+                "caption": "Krótki tekst alternatywny przekazuje główny wniosek, a tabela na stronie podaje liczby."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Przykłady dla różnych typów wykresów",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Wykres liniowy w raporcie rocznym",
+                  "bad": "Wykres liniowy przychodów",
+                  "good": "Wykres liniowy: przychody rosły co roku od 2021 do 2025 r., z 1,2 mln € do 3,4 mln €, najmocniej w 2024 r."
+                },
+                {
+                  "context": "Wykres kołowy z odpowiedziami z ankiety",
+                  "bad": "Wykres kołowy z wynikami",
+                  "good": "Wykres kołowy: 62% respondentów korzysta z czytnika ekranu codziennie, 23% co tydzień, a 15% rzadko"
+                },
+                {
+                  "context": "Diagram procesu",
+                  "bad": "Diagram",
+                  "good": "Diagram procesu publikacji: szkic, recenzja, kontrola dostępności, publikacja. Wszystkie kroki opisano poniżej."
+                },
+                {
+                  "context": "Infografika z wieloma statystykami",
+                  "bad": "Infografika o dostępności",
+                  "good": "Infografika: najważniejsze fakty o dostępności stron internetowych. Wersja tekstowa znajduje się pod obrazem."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Lista kontrolna dla każdego wykresu",
+          "blocks": [
+            {
+              "ul": [
+                "Podaj rodzaj wykresu, jeśli to pomaga: liniowy, słupkowy, kołowy, mapa.",
+                "Nazwij, co jest mierzone i w jakim okresie.",
+                "Podaj wniosek, który wykres ma potwierdzać.",
+                "Wspomnij o wartościach odstających lub punktach zwrotnych, do których odwołuje się tekst.",
+                "Nie polegaj wyłącznie na kolorze – ani na wykresie, ani w opisie. „Czerwona linia” nic nie mówi komuś, kto jej nie widzi."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Wykresy jako obrazy a wykresy w HTML-u",
+          "blocks": [
+            {
+              "p": "Wykres zbudowany w HTML-u lub SVG, z tekstem zapisanym w kodzie, czytniki ekranu mogą odczytać bezpośrednio. Zrzutu ekranu wykresu już nie, więc całą pracę muszą wykonać jego tekst alternatywny i opis obok. Wykresy eksportowane z arkuszy kalkulacyjnych i prezentacji to prawie zawsze zrzuty ekranu."
+            },
+            {
+              "p": "AltVision analizuje obraz razem z otaczającym go tekstem, więc może przygotować krótki opis wykresu zgodny z tym, co chce powiedzieć artykuł. Sprawdź wszystkie podane w nim liczby z danymi źródłowymi. Ogólne zasady znajdziesz w przewodniku [jak pisać dobre teksty alternatywne](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Jak długi może być tekst alternatywny wykresu?",
+          "a": "Sam alt ogranicz do jednego lub dwóch zdań z głównym wnioskiem. Szczegóły umieść na stronie, w tabeli lub akapicie, a nie w bardzo długim atrybucie alt, którego nie da się przejrzeć ani skopiować."
+        },
+        {
+          "q": "A co z atrybutem longdesc?",
+          "a": "Atrybut longdesc jest w HTML-u przestarzały i słabo obsługiwany. Zamiast niego użyj widocznego tekstu na stronie, linku do wersji tekstowej albo aria-describedby."
+        },
+        {
+          "q": "Czy wykresy podlegają kryterium WCAG 1.1.1?",
+          "a": "Tak. Wykres to treść nietekstowa, więc potrzebuje alternatywy tekstowej, która służy temu samemu celowi. W przypadku wykresów oznacza to zwykle krótkie podsumowanie plus dane."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-vs-caption-vs-title",
+      "title": "Tekst alternatywny, podpis i atrybut title – czym się różnią",
+      "description": "Różnica między tekstem alternatywnym, podpisem obrazu i atrybutem title: kto widzi każdy z nich i którego użyć ze względu na dostępność i SEO.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Tekst alternatywny zastępuje obraz osobom, które go nie widzą. Podpis to widoczny tekst, który uzupełnia obraz dla wszystkich. Atrybut title to dymek (tooltip) wyświetlany po najechaniu kursorem, którego większość ludzi nigdy nie widzi. Używaj tekstu alternatywnego przy każdym znaczącym obrazie, dodaj podpis, gdy kontekst jest potrzebny wszystkim, i nie polegaj na atrybucie title.",
+      "sections": [
+        {
+          "heading": "Porównanie",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/alt-caption-title.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Zdjęcie z podpisem pod spodem i dymkiem wyświetlanym po najechaniu kursorem. Etykiety objaśniają każdy element: alt jest odczytywany przez czytniki ekranu i zastępuje obraz; podpis widzą wszyscy; dymek z atrybutu title pojawia się tylko po najechaniu myszą, a nie na ekranach dotykowych ani przy obsłudze klawiaturą.",
+                "caption": "Tekst alternatywny, podpis i atrybut title docierają do różnych osób."
+              }
+            },
+            {
+              "ul": [
+                "**Tekst alternatywny (`alt`)** – odczytywany przez czytniki ekranu, wyświetlany, gdy obraz się nie załaduje, wykorzystywany przez wyszukiwarki. Cel: to, co obraz przedstawia lub robi.",
+                "**Podpis (`<figcaption>`)** – widoczny dla wszystkich i odczytywany przez czytniki ekranu. Cel: dodatkowy kontekst, informacja o autorze albo komentarz do obrazu.",
+                "**Atrybut title (`title`)** – dymek po najechaniu myszą. Nie pojawia się na ekranach dotykowych ani dla osób korzystających z klawiatury, a czytniki ekranu odczytują go niekonsekwentnie. Cel: rzadko jest właściwym narzędziem."
+              ]
+            },
+            {
+              "code": "<figure>\n  <img src=\"bridge.jpg\"\n       alt=\"Biegacze na moście Västerbron podczas Maratonu Sztokholmskiego\">\n  <figcaption>W tym roku wystartowało około 20 000 biegaczy. Fot. A. Larsson</figcaption>\n</figure>"
+            }
+          ]
+        },
+        {
+          "heading": "Nie powtarzaj dwa razy tego samego",
+          "blocks": [
+            {
+              "p": "Gdy tekst alternatywny i podpis mówią to samo, użytkownicy czytników ekranu słyszą to dwukrotnie. Niech każdy element robi swoje: alt opisuje obraz, a podpis dodaje to, czego obraz nie może pokazać, na przykład nazwisko, datę, źródło albo to, dlaczego zdjęcie jest ważne."
+            },
+            {
+              "p": "Jeśli podpis w pełni opisuje obraz, możesz użyć `alt=\"\"`, żeby użytkownicy czytników ekranu nie słyszeli dwa razy tego samego opisu – podpis i tak przekazuje im tę informację. Jeśli obraz pokazuje coś, czego nie ma w podpisie, na przykład jak wygląda osoba albo co przedstawia wykres, opisz to w tekście alternatywnym."
+            }
+          ]
+        },
+        {
+          "heading": "W WordPressie",
+          "blocks": [
+            {
+              "p": "Biblioteka mediów ma osobne pola **Tekst alternatywny**, **Etykieta** (podpis), **Tytuł** i **Opis**. Tylko Tekst alternatywny staje się atrybutem `alt`. Pole Tytuł służy głównie w panelu administracyjnym i nie zastępuje tekstu alternatywnego. Etykieta pojawia się pod obrazem, jeśli wyświetla ją motyw lub blok."
+            },
+            {
+              "p": "Wypełniaj pole Tekst alternatywny przy każdym znaczącym obrazie – to właśnie do niego zapisuje AltVision. Zobacz, [jak dodać tekst alternatywny w WordPressie](/en/guides/how-to-add-alt-text-in-wordpress/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Czy tytuł obrazu to to samo co tekst alternatywny?",
+          "a": "Nie. Atrybut title to dymek, a pole Tytuł w WordPressie to wewnętrzna etykieta. Żadne z nich nie zastępuje tekstu alternatywnego, a czytniki ekranu i wyszukiwarki opierają się na atrybucie alt."
+        },
+        {
+          "q": "Czy podpis zastępuje tekst alternatywny?",
+          "a": "Tylko wtedy, gdy podpis w pełni opisuje obraz. Wtedy pusty alt pozwala uniknąć powtórzenia. Jeśli obraz pokazuje więcej, niż mówi podpis, nadal potrzebuje tekstu alternatywnego, który to opisze – i nie powinien on powtarzać podpisu."
+        },
+        {
+          "q": "Co ma znaczenie dla SEO: alt, podpis czy title?",
+          "a": "Tekst alternatywny to główny sygnał dotyczący obrazu, a podpis umieszczony przy obrazie także pomaga wyszukiwarkom go zrozumieć. Atrybut title ma niewielki wpływ albo nie ma go wcale."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "european-accessibility-act-images",
+      "title": "Europejski akt w sprawie dostępności a teksty alternatywne obrazów",
+      "description": "Co Europejski akt w sprawie dostępności (European Accessibility Act, EAA) oznacza dla obrazów na stronach internetowych i w sklepach online: kogo obejmuje, jaki standard WCAG za nim stoi i jak uporządkować teksty alternatywne.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Europejski akt w sprawie dostępności obowiązuje od 28 czerwca 2025 r. Obejmuje wiele usług konsumenckich sprzedawanych w UE, w tym handel elektroniczny. Przyjmuje się, że strony internetowe spełniające normę zharmonizowaną EN 301 549 spełniają wymagania aktu dotyczące stron internetowych. Norma ta opiera się na WCAG na poziomie AA, więc obrazy potrzebują właściwych alternatyw tekstowych. Mikroprzedsiębiorstwa świadczące usługi są zwolnione z tych wymogów.",
+      "sections": [
+        {
+          "heading": "Kogo obejmuje EAA",
+          "blocks": [
+            {
+              "p": "EAA (dyrektywa (UE) 2019/882) określa wymogi dostępności produktów i usług sprzedawanych konsumentom w UE. Obejmuje między innymi następujące usługi:"
+            },
+            {
+              "ul": [
+                "handel elektroniczny: sklepy internetowe oraz strony i aplikacje służące do sprzedaży konsumentom",
+                "konsumenckie usługi bankowe",
+                "e-booki i oprogramowanie do ich czytania",
+                "łączność elektroniczną oraz elementy usług transportu pasażerskiego, takie jak strony internetowe, aplikacje i sprzedaż biletów"
+              ]
+            },
+            {
+              "p": "Dotyczy także firm spoza UE, jeśli sprzedają te usługi konsumentom w UE. Mikroprzedsiębiorstwa świadczące usługi, czyli zatrudniające mniej niż 10 pracowników i mające roczny obrót lub sumę bilansową nieprzekraczające 2 mln €, są zwolnione z wymogów dotyczących usług. Każde państwo członkowskie UE przeniosło dyrektywę do własnego prawa i samo decyduje o egzekwowaniu przepisów i karach."
+            }
+          ]
+        },
+        {
+          "heading": "Co to oznacza dla obrazów",
+          "blocks": [
+            {
+              "p": "Sam EAA jest sformułowany ogólnie: informacje muszą być postrzegalne, a treści nietekstowe muszą mieć alternatywę tekstową. Zgodnie z art. 15 w przypadku produktów i usług spełniających normę zharmonizowaną, do której odniesienie opublikowano w Dzienniku Urzędowym UE, domniemywa się zgodność z wymogami objętymi tą normą. W przypadku stron internetowych jest to norma EN 301 549. Przywołana wersja V3.2.1 opiera się na WCAG 2.1 na poziomie AA. Nowa wersja V4.1.1 została opublikowana we wrześniu 2026 r. i przechodzi na WCAG 2.2 na poziomie AA. Zastąpi wersję V3.2.1, gdy odniesienie do niej zostanie opublikowane w Dzienniku Urzędowym, dlatego przy nowych projektach bezpieczniejszym celem jest WCAG 2.2 AA. Norma jest typowym, ale nie jedynym sposobem wykazania zgodności. W przypadku obrazów kluczowym wymogiem w obu wersjach jest [kryterium sukcesu WCAG 1.1.1](/en/guides/wcag-alt-text-requirements/):"
+            },
+            {
+              "ul": [
+                "Obrazy informacyjne, w tym zdjęcia produktów, potrzebują tekstu alternatywnego, który przekazuje te same informacje.",
+                "Obrazy w linkach i przyciskach potrzebują tekstu alternatywnego opisującego działanie.",
+                "[Obrazy dekoracyjne](/en/guides/decorative-images-empty-alt-text/) potrzebują pustego atrybutu alt, żeby zostały pominięte.",
+                "[Wykresy i infografiki](/en/guides/alt-text-for-charts-and-graphs/) potrzebują krótkiej alternatywy oraz danych w formie tekstu."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Praktyczny plan",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/eaa-plan.svg",
+                "width": 800,
+                "height": 410,
+                "alt": "Pięć kolejnych kroków przygotowania obrazów do Europejskiego aktu w sprawie dostępności, który obowiązuje od 28 czerwca 2025 r.: znajdź braki na kluczowych stronach; popraw szablony, takie jak logo, ikony i przyciski; popraw treści, takie jak produkty i artykuły; zapobiegaj nowym brakom dzięki tekstom alternatywnym dodawanym przy przesyłaniu; opublikuj deklarację dostępności, która wyjaśnia, jak zgłaszać problemy.",
+                "caption": "Praktyczna kolejność prac nad zgodnością obrazów z EAA."
+              }
+            },
+            {
+              "ol": [
+                "**Znajdź braki.** Sprawdź najważniejsze strony: stronę główną, strony kategorii, strony produktów i proces zamówienia. [Rozszerzenie przeglądarki AltVision](/en/guides/find-missing-alt-text/) wyróżnia na dowolnej stronie obrazy bez tekstu alternatywnego.",
+                "**Popraw szablony.** Logo, ikony i przyciski w motywie pojawiają się na każdej stronie, więc poprawiając je raz, poprawiasz je wszędzie.",
+                "**Popraw treści.** Przejrzyj zdjęcia produktów i obrazy w artykułach, zaczynając od najczęściej odwiedzanych. Zobacz [teksty alternatywne dla zdjęć produktów](/en/guides/alt-text-for-product-images/).",
+                "**Zapobiegaj nowym brakom.** Uczyń tekst alternatywny częścią procesu publikacji, żeby nowo przesłane obrazy nie trafiały na stronę bez niego.",
+                "**Opublikuj deklarację dostępności**, która wyjaśnia, w jaki sposób twoja usługa spełnia wymogi i jak można zgłaszać problemy."
+              ]
+            },
+            {
+              "p": "Tekst alternatywny to tylko jeden element dostępności. Liczą się też kontrast kolorów, obsługa za pomocą klawiatury, formularze i napisy do filmów. Rozszerzenie AltVision sprawdza również kontrast kolorów pod kątem WCAG i symuluje daltonizm oraz słabowzroczność."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kiedy Europejski akt w sprawie dostępności wszedł w życie?",
+          "a": "Jego wymogi obowiązują od 28 czerwca 2025 r. Niektóre usługi, które były już na rynku, mają okresy przejściowe, ale nowe strony internetowe i aplikacje muszą spełniać wymogi już teraz."
+        },
+        {
+          "q": "Czy EAA dotyczy mojej strony internetowej?",
+          "a": "Dotyczy, jeśli sprzedajesz objęte nim usługi, na przykład w ramach handlu elektronicznego, konsumentom w UE i nie jesteś mikroprzedsiębiorstwem (mniej niż 10 pracowników oraz roczny obrót lub roczna suma bilansowa nieprzekraczające 2 mln €). Sprawdź przepisy wdrażające w swoim kraju i w razie wątpliwości skonsultuj się z prawnikiem."
+        },
+        {
+          "q": "Jakiego poziomu WCAG wymaga EAA?",
+          "a": "Sam EAA nie wskazuje wersji WCAG. Spełnienie normy zharmonizowanej EN 301 549 tworzy domniemanie zgodności. Przywołana dotąd wersja V3.2.1 opiera się na WCAG 2.1 na poziomie AA. Nowa wersja V4.1.1 (wrzesień 2026 r.) opiera się na WCAG 2.2 na poziomie AA i zacznie obowiązywać, gdy odniesienie do niej zostanie opublikowane w Dzienniku Urzędowym UE. Celuj w WCAG 2.2 AA."
+        }
+      ],
+      "category": "standards-testing"
+    }
+  ]
+}

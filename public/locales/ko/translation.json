@@ -158,5 +158,46 @@
     "error": "오류",
     "retry": "다시 시도",
     "readMore": "더 읽기"
+  },
+  "guides": {
+    "label": "가이드",
+    "title": "대체 텍스트 가이드",
+    "intro": "대체 텍스트(alt text)를 작성하고, 점검하고, 생성하는 방법을 담은 실용 가이드입니다. WordPress 사이트, WCAG 준수, 일상적인 웹 작업에 바로 활용할 수 있습니다.",
+    "metaDescription": "WordPress, WCAG 준수, 일상적인 웹 작업을 위해 대체 텍스트를 작성하고, 점검하고, 생성하는 방법을 담은 실용 가이드입니다.",
+    "searchLabel": "가이드 검색",
+    "searchPlaceholder": "가이드 검색 — “WordPress”, “차트”, “WCAG” 등으로 검색해 보세요",
+    "clearSearch": "검색어 지우기",
+    "resultCount": "“{{query}}” 검색 결과: {{count}}",
+    "noResults": "“{{query}}”와(과) 일치하는 가이드가 없습니다. 더 넓은 범위의 단어로 검색하거나",
+    "browseTopics": "주제별로 둘러보세요",
+    "guideCount": "가이드: {{count}}",
+    "otherTopics": "다른 주제",
+    "updated": "업데이트",
+    "minRead": "읽는 시간 {{count}}분",
+    "onThisPage": "이 페이지의 내용",
+    "questions": "자주 묻는 질문",
+    "moreIn": "{{category}} 더 보기",
+    "otherGuides": "다른 가이드",
+    "notFound": "가이드를 찾을 수 없습니다",
+    "seeAll": "모든 가이드 보기",
+    "weak": "부족한 예",
+    "better": "더 나은 예",
+    "categoryMetaDescription": "{{description}} AltVision의 실용 가이드입니다.",
+    "translatedNotice": "이 가이드는 AI의 도움을 받아 영어에서 번역되었습니다.",
+    "readOriginal": "원문 읽기",
+    "topics": {
+      "writing": {
+        "title": "대체 텍스트 작성",
+        "description": "사진, 장식 이미지, 차트, 캡션에 무엇을 써야 하는지 알아봅니다."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, 온라인 쇼핑몰, SEO",
+        "description": "WordPress에서 대체 텍스트를 추가하는 방법, 제품 사진을 설명하는 방법, 이미지 검색에 대해 알아봅니다."
+      },
+      "standards-testing": {
+        "title": "표준과 점검",
+        "description": "WCAG와 유럽 접근성법(European Accessibility Act)이 요구하는 사항과 사이트를 점검하는 방법을 알아봅니다."
+      }
+    }
   }
 }
