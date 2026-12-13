@@ -276,7 +276,7 @@
               "ul": [
                 "**Decorative:** background textures, dividers and flourishes, stock photos that only add mood, icons next to a text label that already says the same thing.",
                 "**Informative:** product photos, charts, screenshots that show a step, photos that are the subject of the article, any image that contains text people need.",
-                "**Functional:** an image inside a link or button. It is never decorative. Its alt text describes where the link goes or what the button does."
+                "**Functional:** an image that is the only content of a link or button. Its alt text describes where the link goes or what the button does. If the link or button also has visible text that says the same thing, the image adds nothing and can use `alt=\"\"`."
               ]
             }
           ]
@@ -306,7 +306,7 @@
                 "**Icon with a text label** (a phone icon next to \"Call us\"): decorative, `alt=\"\"`. Describing it would make screen readers say the same thing twice.",
                 "**Icon-only button** (a magnifying glass that submits search): functional. Use `alt=\"Search\"`, not \"magnifying glass\".",
                 "**Hero photo on a blog post:** often decorative. If it shows something the article discusses, describe that.",
-                "**Image with a caption that already describes it:** keep a short alt that names the image, and let the caption carry the detail. Don't repeat the caption word for word."
+                "**Image with a caption that already describes it:** if the caption says everything the image shows, `alt=\"\"` avoids reading the same thing twice. If the image shows more than the caption says, write alt text for what the caption leaves out."
               ]
             }
           ]
@@ -646,7 +646,7 @@
               "p": "When alt text and caption say the same thing, screen reader users hear it twice. Let each do its own job: the alt describes the picture, and the caption adds what the picture can't show, such as a name, date, source or why it matters."
             },
             {
-              "p": "If the caption already fully describes the image, the alt text can be short, but don't leave it empty. An empty alt tells screen readers the image is decorative, and a captioned image rarely is."
+              "p": "If the caption fully describes the image, you can use `alt=\"\"` so screen reader users don't hear the same description twice: the caption already gives them the information. If the image shows anything the caption doesn't, such as what a person looks like or what a chart shows, describe that in the alt text."
             }
           ]
         },
@@ -669,7 +669,7 @@
         },
         {
           "q": "Does a caption replace alt text?",
-          "a": "No. The image still needs alt text. Keep it short and avoid repeating the caption."
+          "a": "Only when the caption fully describes the image. Then an empty alt avoids repeating it. If the image shows more than the caption says, the image still needs alt text for that, and it shouldn't repeat the caption."
         },
         {
           "q": "Which matters for SEO: alt, caption or title?",
@@ -683,7 +683,7 @@
       "description": "What the European Accessibility Act (EAA) means for images on websites and online stores: who it applies to, the WCAG standard behind it, and how to get alt text in order.",
       "published": "2026-12-13",
       "updated": "2026-12-13",
-      "summary": "The European Accessibility Act has applied since 28 June 2025. It covers many consumer services sold in the EU, including e-commerce. In practice, compliance is measured against EN 301 549, which includes WCAG 2.1 level AA, so images need proper text alternatives. Microenterprises that provide services are exempt.",
+      "summary": "The European Accessibility Act has applied since 28 June 2025. It covers many consumer services sold in the EU, including e-commerce. Websites that meet the harmonised standard EN 301 549 are presumed to meet the Act's web requirements. That standard is built on WCAG level AA, so images need proper text alternatives. Microenterprises that provide services are exempt.",
       "sections": [
         {
           "heading": "Who the EAA applies to",
@@ -708,7 +708,7 @@
           "heading": "What it means for images",
           "blocks": [
             {
-              "p": "The EAA itself is written in general terms: information must be perceivable, and non-text content must have a text alternative. The harmonised standard EN 301 549 turns that into specific checks by including WCAG 2.1 level AA. For images, the key requirement is [WCAG success criterion 1.1.1](/en/guides/wcag-alt-text-requirements/):"
+              "p": "The EAA itself is written in general terms: information must be perceivable, and non-text content must have a text alternative. Under Article 15, products and services that meet a harmonised standard cited in the EU's Official Journal are presumed to conform, for the requirements that standard covers. For websites that standard is EN 301 549. The cited edition, V3.2.1, uses WCAG 2.1 level AA. A new edition, V4.1.1, was published in September 2026 and moves to WCAG 2.2 level AA. It replaces V3.2.1 once it is cited in the Official Journal, so WCAG 2.2 AA is the safer target for new work. The standard is the usual way to show compliance, not the only one. For images, the key requirement in both versions is [WCAG success criterion 1.1.1](/en/guides/wcag-alt-text-requirements/):"
             },
             {
               "ul": [
@@ -745,11 +745,11 @@
         },
         {
           "q": "Does the EAA apply to my website?",
-          "a": "It applies if you sell covered services, such as e-commerce, to consumers in the EU and you aren't a microenterprise (fewer than 10 employees and €2 million or less in annual turnover). Check your own country's implementing law, and get legal advice if you're unsure."
+          "a": "It applies if you sell covered services, such as e-commerce, to consumers in the EU and you aren't a microenterprise (fewer than 10 employees, and an annual turnover or annual balance sheet total of €2 million or less). Check your own country's implementing law, and get legal advice if you're unsure."
         },
         {
           "q": "Which WCAG level does the EAA require?",
-          "a": "The EAA refers to the harmonised standard EN 301 549, which includes WCAG 2.1 level AA for web content."
+          "a": "The EAA doesn't name a WCAG version itself. Meeting the harmonised standard EN 301 549 creates a presumption of conformity. The edition cited so far, V3.2.1, uses WCAG 2.1 level AA. The new edition, V4.1.1 (September 2026), uses WCAG 2.2 level AA and applies once it is cited in the EU's Official Journal. Aim for WCAG 2.2 AA."
         }
       ]
     }
