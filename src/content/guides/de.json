@@ -1,0 +1,988 @@
+{
+  "source": {
+    "shared": "be39e0720ea4d2e7",
+    "how-to-add-alt-text-in-wordpress": "cb2eff85ea0dfa42",
+    "wcag-alt-text-requirements": "a977e6fdd405143a",
+    "how-to-write-good-alt-text": "7b858294ff7af31d",
+    "find-missing-alt-text": "ee28bd32016edc37",
+    "decorative-images-empty-alt-text": "fcda37a53017ba09",
+    "alt-text-for-seo": "af4c31a9fdae6fe7",
+    "alt-text-for-product-images": "3475f1ccc24c7a41",
+    "alt-text-for-charts-and-graphs": "736d8dd9b51acdc9",
+    "alt-text-vs-caption-vs-title": "cdf48546274121fd",
+    "european-accessibility-act-images": "375fa0a81b4f595e"
+  },
+  "categories": [
+    {
+      "id": "writing",
+      "title": "Alt-Texte schreiben",
+      "description": "Was Sie für Fotos, dekorative Bilder, Diagramme und Bildunterschriften schreiben.",
+      "image": {
+        "src": "/illustrations/category-writing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Ein guter Alt-Text sagt, was ein Bild auf seiner Seite bedeutet. Diese Ratgeber behandeln die alltäglichen Fälle: Fotos, dekorative Bilder, die übersprungen werden sollen, Diagramme und Infografiken sowie den Unterschied zwischen Alt-Text, Bildunterschrift und Title-Attribut."
+    },
+    {
+      "id": "wordpress-stores-seo",
+      "title": "WordPress, Onlineshops und SEO",
+      "description": "Alt-Texte in WordPress hinzufügen, Produktfotos beschreiben und in der Bildersuche gefunden werden.",
+      "image": {
+        "src": "/illustrations/category-wordpress-stores-seo.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Die meisten Bilder liegen in einem CMS oder einem Onlineshop. Diese Ratgeber zeigen, wo der Alt-Text in WordPress hingehört, wie Sie Produktfotos im gesamten Katalog beschreiben und wie Alt-Texte dazu beitragen, dass Bilder in der Suche erscheinen."
+    },
+    {
+      "id": "standards-testing",
+      "title": "Standards und Prüfung",
+      "description": "Was die WCAG und der European Accessibility Act (EAA) verlangen und wie Sie eine Website prüfen.",
+      "image": {
+        "src": "/illustrations/category-standards-testing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Was die Regeln verlangen und wie Sie prüfen, ob Sie sie erfüllen: das WCAG-Erfolgskriterium 1.1.1, der European Accessibility Act und schnelle Wege, Bilder ohne Alt-Text zu finden."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "how-to-add-alt-text-in-wordpress",
+      "title": "So fügen Sie Alt-Texte für Bilder in WordPress hinzu",
+      "description": "Fügen Sie Alt-Texte in der WordPress-Mediathek und im Block-Editor von Hand hinzu oder generieren Sie sie mit dem AltVision-Plugin automatisch für neue und bestehende Bilder.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "In WordPress wird der Alt-Text im Feld „Alternativer Text“ eines Bildes festgelegt – in der Mediathek oder in der Seitenleiste des Bild-Blocks. Das kostenlose AltVision-Plugin ergänzt beide Stellen um eine Schaltfläche „Generate Alt Text“, schreibt Beschreibungen anhand des Bildes und des umgebenden Textes und listet alle Bilder ohne Alt-Text an einem Ort auf.",
+      "sections": [
+        {
+          "heading": "Alt-Texte von Hand hinzufügen",
+          "blocks": [
+            {
+              "p": "WordPress speichert den Alt-Text bei jedem Bild. Sie können ihn an zwei Stellen festlegen:"
+            },
+            {
+              "ol": [
+                "**Mediathek:** Gehen Sie zu Medien → Mediathek, klicken Sie auf ein Bild und füllen Sie in den Anhang-Details das Feld „Alternativer Text“ aus. Dieser Text wird zum Standard, sobald das Bild eingefügt wird.",
+                "**Block-Editor:** Wählen Sie einen Bild-Block aus, öffnen Sie die Seitenleiste mit den Block-Einstellungen und bearbeiten Sie das Feld „Alternativer Text“. Das gilt nur für diese eine Verwendung des Bildes."
+              ]
+            },
+            {
+              "p": "Beides ist voneinander getrennt: Ein Bild-Block behält den Alt-Text, den das Bild beim Einfügen hatte. Wenn Sie ein Bild später in der Mediathek ändern, prüfen Sie die Beiträge, in denen es bereits verwendet wird."
+            },
+            {
+              "p": "Lassen Sie das Feld nur bei rein dekorativen Bildern leer – WordPress gibt dann `alt=\"\"` aus, und Screenreader überspringen das Bild. Wann das richtig ist, erfahren Sie unter [WCAG-Anforderungen an Alt-Texte](/en/guides/wcag-alt-text-requirements/)."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/wordpress-alt-text-fields.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Zwei WordPress-Ansichten. Links: die Anhang-Details von bridge.jpg in der Mediathek, das Feld „Alternativer Text“ ist mit „Läufer überqueren eine Brücke“ ausgefüllt. Rechts: ein Bild-Block im Editor mit demselben Alt-Text in der Block-Seitenleiste.",
+                "caption": "Die Mediathek legt den Standard-Alt-Text fest, der Bild-Block den Alt-Text für eine einzelne Verwendung."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Alt-Texte mit dem AltVision-Plugin generieren",
+          "blocks": [
+            {
+              "p": "[AltVision – AI Alt Text Generator](https://wordpress.org/plugins/altvision-ai-alt-text-generator/) ist ein kostenloses Plugin aus dem Verzeichnis von WordPress.org. Es betrachtet das Bild sowie die Überschriften, Absätze und Bildunterschriften in seiner Nähe auf der Seite, sodass die Beschreibung zu der Rolle passt, die das Bild im Inhalt spielt."
+            },
+            {
+              "ol": [
+                "Gehen Sie im Dashboard zu Plugins → Neues Plugin hinzufügen, suchen Sie nach **AltVision**, installieren und aktivieren Sie es. Für die kostenlose Version ist kein API-Schlüssel nötig.",
+                "Öffnen Sie **Einstellungen → AltVision**, um die Standardsprache für generierte Alt-Texte zu wählen (31 Sprachen werden unterstützt) und festzulegen, ob der umgebende Seitentext als Kontext genutzt wird.",
+                "Öffnen Sie in der Mediathek ein Bild und klicken Sie auf **Generate Alt Text**. Wählen Sie im Block-Editor einen Bild-Block aus und verwenden Sie **Generate alternative text** im Bereich „Alt Text Generator“ der Seitenleiste.",
+                "Lesen Sie den Vorschlag und bearbeiten Sie ihn bei Bedarf – er wird im Feld „Alternativer Text“ des Bildes gespeichert, genau wie ein Alt-Text, den Sie selbst eingeben."
+              ]
+            },
+            {
+              "p": "Das Plugin funktioniert auch im Elementor-Editor und mit Bildern, die über ein CDN ausgeliefert werden, solange die Bild-URL öffentlich erreichbar ist. Es unterstützt JPG, PNG, WebP, GIF und AVIF."
+            }
+          ]
+        },
+        {
+          "heading": "Alt-Texte in der gesamten Mediathek korrigieren",
+          "blocks": [
+            {
+              "p": "AltVision ergänzt das Admin-Menü um den Eintrag **Alt Text Manager**. Er listet jedes Bild mit seinem aktuellen und einem vorgeschlagenen Alt-Text auf, dazu die Anzahl aller Medien, der Medien mit Alt-Text und der Medien ohne Alt-Text."
+            },
+            {
+              "ul": [
+                "Klicken Sie auf **No Alt Text**, um genau zu sehen, welche Bilder Arbeit brauchen.",
+                "Wählen Sie Bilder aus, generieren Sie Vorschläge, prüfen Sie sie in der Tabelle und übernehmen Sie die, mit denen Sie einverstanden sind.",
+                "Premium-Tarife verarbeiten viele Bilder auf einmal, auch die gesamte Mediathek, und können Alt-Texte beim Hochladen eines Bildes automatisch generieren."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Grenzen der kostenlosen und der Premium-Version",
+          "blocks": [
+            {
+              "p": "Das kostenlose Plugin generiert Alt-Texte für 10 Bilder pro Tag, jeweils einzeln. Premium erhöht das auf 500 Bilder pro Tag und bietet zusätzlich Stapelverarbeitung, Generierung beim Hochladen und einen eigenen Ausgabestil. Sie können auch Credits ohne Abonnement kaufen."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wo ist das Feld für den Alt-Text in WordPress?",
+          "a": "Öffnen Sie in der Mediathek ein Bild und verwenden Sie das Feld „Alternativer Text“ in den Anhang-Details. Wählen Sie im Block-Editor den Bild-Block aus; „Alternativer Text“ finden Sie in der Seitenleiste mit den Block-Einstellungen."
+        },
+        {
+          "q": "Werden bestehende Beiträge aktualisiert, wenn ich den Alt-Text in der Mediathek ändere?",
+          "a": "Nein. Ein Bild-Block behält den Alt-Text, den das Bild beim Einfügen hatte. Aktualisieren Sie den Block in jedem Beitrag oder fügen Sie das Bild neu ein."
+        },
+        {
+          "q": "Kann WordPress Alt-Texte automatisch generieren?",
+          "a": "Nicht von sich aus. Ein Plugin wie AltVision generiert Alt-Texte aus dem Bild und dem umgebenden Inhalt – entweder pro Bild oder, in den Premium-Tarifen, automatisch beim Hochladen und im Stapel."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "wcag-alt-text-requirements",
+      "title": "WCAG-Anforderungen an Alt-Texte, verständlich erklärt",
+      "description": "Was das WCAG-Erfolgskriterium 1.1.1 für Alt-Texte von Bildern verlangt: informative, dekorative und funktionale Bilder, Bilder von Text und komplexe Bilder – mit Beispielen und typischen Fehlern.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Das WCAG-Erfolgskriterium 1.1.1 Nicht-Text-Inhalt (Stufe A) verlangt für jedes Bild, das Informationen vermittelt, eine Textalternative, die denselben Zweck erfüllt. Dekorative Bilder müssen mit einem leeren alt-Attribut (alt=\"\") vor assistiven Technologien verborgen werden. Die Regel ist in WCAG 2.1 und 2.2 dieselbe.",
+      "sections": [
+        {
+          "heading": "Was Erfolgskriterium 1.1.1 besagt",
+          "blocks": [
+            {
+              "p": "1.1.1 Nicht-Text-Inhalt ist ein Kriterium der Stufe A, der grundlegendsten Konformitätsstufe der WCAG. Alle Nicht-Text-Inhalte, die Nutzern präsentiert werden, brauchen eine Textalternative, die den gleichwertigen Zweck erfüllt – mit wenigen Ausnahmen wie Dekoration, CAPTCHAs und Tests. Bei Bildern im Web ist die Textalternative fast immer das `alt`-Attribut."
+            },
+            {
+              "p": "Barrierefreiheitsgesetze und -normen, die auf WCAG 2.1 oder 2.2 Stufe AA verweisen – etwa die EN 301 549 im Rahmen des European Accessibility Act und die ADA-Title-II-Regelung des US-Justizministeriums –, umfassen 1.1.1, denn Stufe AA schließt jedes Kriterium der Stufe A ein."
+            }
+          ]
+        },
+        {
+          "heading": "Was Sie für welche Art von Bild schreiben",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/wcag-image-types.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Fünf Arten von Bildern und was WCAG 1.1.1 jeweils verlangt. Informativ: beschreiben, was es zeigt. Dekorativ: leeres alt-Attribut. Funktional, etwa eine Suchschaltfläche: sagen, was sie tut. Text in einem Bild, etwa ein Rabatt-Banner: den Text wiedergeben. Komplex, etwa ein Diagramm: kurzer Alt-Text plus die Daten auf der Seite.",
+                "caption": "Was Sie nach WCAG 1.1.1 für welche Art von Bild schreiben."
+              }
+            },
+            {
+              "ul": [
+                "**Informative Bilder** (Fotos, Illustrationen, die Bedeutung hinzufügen): Beschreiben Sie, was das Bild im Kontext vermittelt. `alt=\"Freiwillige pflanzen Bäume am Flussufer\"`",
+                "**Dekorative Bilder** (Trennlinien, Zierelemente im Hintergrund, Bilder, deren Inhalt bereits im Text daneben steht): Verwenden Sie ein leeres alt-Attribut, `alt=\"\"`. Lassen Sie das Attribut nicht weg.",
+                "**Funktionale Bilder** (ein Bild, das ein Link oder eine Schaltfläche ist): Beschreiben Sie die Aktion oder das Ziel, nicht das Bild. Eine Schaltfläche mit Lupe erhält `alt=\"Suchen\"`, ein Logo, das auf die Startseite verlinkt, `alt=\"AltVision Startseite\"`.",
+                "**Bilder von Text**: Der Alt-Text enthält dieselben Wörter. Verwenden Sie nach Möglichkeit echten Text – das verlangt 1.4.5 Bilder eines Textes (AA).",
+                "**Komplexe Bilder** (Diagramme, Schaubilder, Karten): Geben Sie einen kurzen Alt-Text an, der sagt, was das Bild ist und was seine Kernaussage ist, und stellen Sie die vollständigen Daten oder Erläuterungen in Text oder einer Tabelle daneben bereit."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Typische Fehler",
+          "blocks": [
+            {
+              "ul": [
+                "**Fehlendes alt-Attribut.** Screenreader lesen dann oft ersatzweise den Dateinamen vor, etwa „IMG Unterstrich 4021 Punkt JPEG“.",
+                "**Alt-Text, der nicht zum Zweck passt,** etwa wenn die Farben eines Logos beschrieben werden, statt das Unternehmen zu nennen, auf das es verlinkt.",
+                "**Dateinamen oder Keywords als Alt-Text**, etwa `alt=\"hero-banner-final-v2\"` oder eine Liste von SEO-Begriffen.",
+                "**Überflüssige Formulierungen** wie „Bild von“ oder „Foto von“ – Screenreader sagen bereits an, dass es sich um ein Bild handelt.",
+                "**Die Bildunterschrift wiederholen,** Wort für Wort im Alt-Text, sodass Screenreader-Nutzer sie zweimal hören."
+              ]
+            },
+            {
+              "p": "Die WCAG legen keine Höchstlänge fest. Halten Sie Alt-Texte knapp – meist ein Satz – und verlagern Sie längere Erklärungen auf die Seite."
+            }
+          ]
+        },
+        {
+          "heading": "So prüfen Sie eine Seite auf 1.1.1",
+          "blocks": [
+            {
+              "p": "Automatische Prüftools finden Bilder ohne alt-Attribut, aber nur ein Mensch kann beurteilen, ob ein Alt-Text denselben Zweck erfüllt wie das Bild. Ein praxistauglicher Ablauf: die fehlenden automatisch finden und dann jedes Bild im Kontext prüfen. [So finden Sie fehlende Alt-Texte auf einer Website](/en/guides/find-missing-alt-text/) zeigt beides Schritt für Schritt."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Verlangen die WCAG Alt-Texte?",
+          "a": "Ja. Das Erfolgskriterium 1.1.1 Nicht-Text-Inhalt (Stufe A) verlangt eine Textalternative für jedes Bild, das Informationen vermittelt, und ein leeres alt-Attribut (alt=\"\") für dekorative Bilder."
+        },
+        {
+          "q": "Sollten dekorative Bilder einen Alt-Text haben?",
+          "a": "Sie sollten ein leeres alt-Attribut haben, alt=\"\", damit Screenreader sie überspringen. Das Attribut ganz wegzulassen, ist ein Verstoß, weil viele Screenreader dann den Dateinamen vorlesen."
+        },
+        {
+          "q": "Wie lang sollte ein Alt-Text nach WCAG sein?",
+          "a": "Die WCAG legen keine Zeichenbegrenzung fest. Schreiben Sie den kürzesten Text, der denselben Zweck erfüllt wie das Bild, meist einen Satz, und stellen Sie längere Beschreibungen komplexer Bilder direkt auf die Seite."
+        },
+        {
+          "q": "Hat WCAG 2.2 die Regeln für Alt-Texte geändert?",
+          "a": "Nein. Das Erfolgskriterium 1.1.1 ist in WCAG 2.0, 2.1 und 2.2 unverändert."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "how-to-write-good-alt-text",
+      "title": "So schreiben Sie gute Alt-Texte – mit Beispielen",
+      "description": "Praxisnahe Regeln für Alt-Texte, die Screenreader-Nutzern und der Bildersuche helfen: das Wichtigste zuerst, Kontext nutzen, auf „Bild von“ verzichten – mit Vorher-nachher-Beispielen.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Ein guter Alt-Text sagt, was das Bild auf dieser Seite bedeutet, nicht alles, was darauf zu sehen ist. Beginnen Sie mit dem wichtigsten Detail, beschränken Sie sich auf etwa einen Satz, entscheiden Sie anhand des umgebenden Inhalts, was wichtig ist, und lassen Sie „Bild von“ weg. Dasselbe Foto kann auf verschiedenen Seiten unterschiedliche Alt-Texte brauchen.",
+      "sections": [
+        {
+          "heading": "Sechs Regeln für die meisten Bilder",
+          "blocks": [
+            {
+              "ol": [
+                "**Beschreiben Sie den Zweck, nicht die Pixel.** Fragen Sie sich: Was würde den Lesenden fehlen, wenn das Bild verschwände?",
+                "**Nutzen Sie den Kontext.** Das Foto eines roten Sofas braucht auf einer Produktseite eines Möbelhändlers einen anderen Alt-Text als in einem Artikel über Raumbeleuchtung.",
+                "**Das Wichtigste zuerst.** Screenreader-Nutzer können nicht überfliegen, stellen Sie das zentrale Motiv also an den Anfang.",
+                "**Fassen Sie sich kurz.** Meist genügt ein Satz. Ausführliche Erklärungen gehören auf die Seite.",
+                "**Verzichten Sie auf „Bild von“ und „Foto von“.** Schreiben Sie „Screenshot“, „Illustration“ oder „Diagramm“ nur, wenn das Format selbst wichtig ist.",
+                "**Geben Sie Text im Bild wieder.** Enthält das Bild Wörter, die Menschen brauchen, gehören sie in den Alt-Text."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/same-image-different-alt.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Ein Foto eines roten Sofas mit zwei unterschiedlichen Alt-Texten. Auf einer Produktseite für Möbel: „Roter Dreisitzer aus Samt mit abgerundeten Armlehnen“. In einem Artikel über Beleuchtung: „Nachmittagssonne fällt durch ein hohes Fenster auf das Sofa“.",
+                "caption": "Die Seite rund um ein Bild entscheidet, was sein Alt-Text aussagen sollte."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Vorher und nachher",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Produktseite für eine Regenjacke",
+                  "bad": "IMG_4021.jpg",
+                  "good": "Marineblaue Regenjacke mit aufgesetzter Kapuze, seitlich fotografiert, um den verschweißten Reißverschluss zu zeigen"
+                },
+                {
+                  "context": "Nachrichtenartikel über einen Stadtmarathon",
+                  "bad": "Bild von laufenden Menschen",
+                  "good": "Läuferinnen und Läufer beim Stockholm-Marathon auf der Brücke Västerbron"
+                },
+                {
+                  "context": "Logo im Header, verlinkt auf die Startseite",
+                  "bad": "Logo mit blauem Kreis",
+                  "good": "AltVision Startseite"
+                },
+                {
+                  "context": "Balkendiagramm in einem Quartalsbericht",
+                  "bad": "Diagramm",
+                  "good": "Balkendiagramm: Die Anmeldungen stiegen im 3. Quartal jeden Monat, von 1.200 im Juli auf 2.050 im September"
+                },
+                {
+                  "context": "Dekorative Wellenlinie als Trenner zwischen Abschnitten",
+                  "bad": "Blaue Wellengrafik",
+                  "good": "(leer) alt=\"\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Alt-Texte und SEO",
+          "blocks": [
+            {
+              "p": "Suchmaschinen nutzen Alt-Texte, um Bilder zu verstehen. Präzise Alt-Texte helfen daher auch in der Bildersuche. Beschreiben Sie das Bild natürlich und nehmen Sie einen relevanten Begriff auf, wenn er wirklich passt – Keyword-Listen schaden Screenreader-Nutzern und verbessern das Ranking nicht."
+            },
+            {
+              "p": "Mit AltVision können Sie vor dem Generieren eigene SEO-Keywords angeben. AltVision baut sie nur dort in die Beschreibung ein, wo sie sich natürlich lesen."
+            }
+          ]
+        },
+        {
+          "heading": "Alt-Texte in großer Zahl schreiben",
+          "blocks": [
+            {
+              "p": "Auf einer echten Website liegt die Schwierigkeit in der Menge. AltVision liest jedes Bild zusammen mit den Überschriften, Absätzen und Bildunterschriften in seiner Umgebung – also genau mit dem Kontext, den diese Regeln von Ihnen verlangen – und schreibt einen ersten Entwurf in einer von 31 Sprachen. Prüfen Sie die Vorschläge: Ziel ist ein guter erster Entwurf in Sekunden, wobei ein Mensch entscheidet, was veröffentlicht wird."
+            },
+            {
+              "p": "Siehe [So fügen Sie Alt-Texte in WordPress hinzu](/en/guides/how-to-add-alt-text-in-wordpress/) oder probieren Sie den Generator auf der [Startseite von AltVision](/en/) aus."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Was macht einen guten Alt-Text aus?",
+          "a": "Er vermittelt, was das Bild auf dieser Seite bedeutet, beginnt mit dem wichtigsten Detail, ist etwa einen Satz lang und fängt nicht mit „Bild von“ an."
+        },
+        {
+          "q": "Sollte ein Alt-Text Keywords für SEO enthalten?",
+          "a": "Nur wenn ein Keyword das Bild ganz natürlich beschreibt. Alt-Texte sind in erster Linie für Menschen da; Keyword-Stuffing macht sie für Screenreader-Nutzer schlechter und hilft auch der Suche nicht."
+        },
+        {
+          "q": "Kann KI Alt-Texte schreiben?",
+          "a": "Ja. Tools wie AltVision analysieren das Bild und den umgebenden Text, um kontextbezogene Alt-Texte zu entwerfen. Ein Mensch sollte sie trotzdem prüfen, besonders bei Bildern, deren Zweck nicht offensichtlich ist."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "find-missing-alt-text",
+      "title": "So finden Sie fehlende Alt-Texte auf einer Website",
+      "description": "Finden Sie Bilder ohne Alt-Text auf jeder Webseite – mit einer kostenlosen Browsererweiterung oder einer einzeiligen Prüfung in der Konsole – und generieren und prüfen Sie anschließend Ersatztexte.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Um Bilder ohne Alt-Text zu finden, führen Sie eine schnelle Prüfung in der Browserkonsole aus oder installieren die kostenlose AltVision-Erweiterung für Chrome oder Firefox. Sie zeigt bei jedem Bild auf der Seite dessen Alt-Text an und markiert die Bilder, die keinen haben. Ein Klick auf ein markiertes Bild generiert einen Beschreibungsvorschlag.",
+      "sections": [
+        {
+          "heading": "Schnelle Prüfung in der Browserkonsole",
+          "blocks": [
+            {
+              "p": "Öffnen Sie die Seite, drücken Sie F12 (oder Cmd+Option+I auf dem Mac), um die Entwicklertools zu öffnen, und führen Sie Folgendes in der Konsole aus:"
+            },
+            {
+              "code": "document.querySelectorAll('img:not([alt])')"
+            },
+            {
+              "p": "Damit werden alle `<img>`-Elemente ohne alt-Attribut aufgelistet. Bilder mit `alt=\"\"` erscheinen nicht, weil ein leeres alt-Attribut für dekorative Bilder korrekt ist – diese prüfen Sie mit eigenen Augen."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/find-missing-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Eine Blogseite mit drei Bildern. Zwei bestehen die Prüfung: Eines hat einen aussagekräftigen Alt-Text, eines ein leeres alt-Attribut, weil es dekorativ ist. Das mittlere Bild hat kein alt-Attribut und ist mit „Missing alt“ markiert. Darunter führt die Browserkonsole die Prüfung aus und findet 1 Bild ohne alt-Attribut.",
+                "caption": "Die Prüfung in der Konsole listet Bilder ohne alt-Attribut auf, nicht aber dekorative Bilder mit leerem alt-Attribut."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Jede Seite mit der AltVision-Erweiterung prüfen",
+          "blocks": [
+            {
+              "ol": [
+                "Installieren Sie AltVision aus dem [Chrome Web Store](https://chromewebstore.google.com/detail/altvision-ai-alt-text-acc/iogpbgncdhijknmmhkllijfaioecfcoa) oder von [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/alt-vision/).",
+                "Öffnen Sie die Seite, die Sie prüfen möchten, und klicken Sie in der Symbolleiste auf die AltVision-Schaltfläche.",
+                "Aktivieren Sie **Enable alt text tooltips**. Jedes Bild zeigt nun seinen Alt-Text an; Bilder ohne Alt-Text zeigen **No alt text – click to generate**.",
+                "Klicken Sie auf ein markiertes Bild, um aus dem Bild und dem Text daneben einen Vorschlag zu generieren, und kopieren Sie ihn dann in Ihr CMS. Zum Generieren brauchen Sie eine Premium-Lizenz, Credits oder Ihren eigenen API-Schlüssel für OpenAI oder Claude; die Prüfungen selbst sind kostenlos."
+              ]
+            },
+            {
+              "p": "Die Erweiterung ändert nur, was Sie in Ihrem eigenen Browser sehen; die Website selbst bleibt unverändert. Es wird nichts übertragen, bis Sie klicken, um einen Alt-Text für ein Bild zu generieren."
+            },
+            {
+              "p": "Der **Batch Alt Text Manager** listet die Bilder auf der Seite auf. Sie können sie auswählen, Alt-Texte gemeinsam generieren und die Ergebnisse nebeneinander prüfen. Die kostenlose Version zeigt die ersten fünf Bilder, Premium zeigt alle."
+            }
+          ]
+        },
+        {
+          "heading": "Prüfen Sie gleich den Rest mit",
+          "blocks": [
+            {
+              "p": "Fehlende Alt-Texte kommen selten allein. Dieselbe Erweiterung enthält Werkzeuge für die anderen gängigen Prüfungen:"
+            },
+            {
+              "ul": [
+                "**Show ARIA attributes**, um die Bezeichnungen zu sehen, die Screenreader für Schaltflächen und Links ansagen.",
+                "**Highlight Headers**, um zu prüfen, ob die Überschriftenstruktur sinnvoll ist.",
+                "**Focus Finder** und **Tab order**, um die Tastaturnavigation durch die Seite nachzuvollziehen.",
+                "**Vision Simulator**, um die Seite mit Protanopie, Deuteranopie, Tritanopie, Achromatopsie, verschwommenem Sehen oder Sehbehinderung zu betrachten.",
+                "**Contrast Ratio Checker** mit Pipette, bewertet nach WCAG AA und AAA für normalen und großen Text."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Das Problem an der Quelle beheben",
+          "blocks": [
+            {
+              "p": "Läuft die Website mit WordPress, korrigieren Sie Alt-Texte dort, wo sie gespeichert sind, statt Seite für Seite – siehe [So fügen Sie Alt-Texte in WordPress hinzu](/en/guides/how-to-add-alt-text-in-wordpress/). Was jedes Bild aussagen sollte, erfahren Sie in [So schreiben Sie gute Alt-Texte](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie finde ich Bilder ohne Alt-Text?",
+          "a": "Führen Sie document.querySelectorAll('img:not([alt])') in der Browserkonsole aus oder installieren Sie die AltVision-Erweiterung und aktivieren Sie die Alt-Text-Tooltips, die jedes Bild ohne Alt-Text markieren."
+        },
+        {
+          "q": "Ist ein leeres alt-Attribut dasselbe wie ein fehlender Alt-Text?",
+          "a": "Nein. alt=\"\" kennzeichnet ein Bild bewusst als dekorativ, damit Screenreader es überspringen. Ein fehlendes alt-Attribut ist ein Fehler, und Screenreader lesen dann womöglich stattdessen den Dateinamen vor."
+        },
+        {
+          "q": "Ist die AltVision-Erweiterung kostenlos?",
+          "a": "Ja, die Prüfwerkzeuge – Alt-Text-Tooltips, ARIA-Attribute, Überschriften, Fokus und Tab-Reihenfolge, Sehsimulator und Kontrastprüfung – sind kostenlos. Zum Generieren von Alt-Texten brauchen Sie eine Premium-Lizenz, vorausbezahlte Credits oder Ihren eigenen API-Schlüssel für OpenAI oder Claude."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "decorative-images-empty-alt-text",
+      "title": "Dekorative Bilder: Wann ein leerer Alt-Text richtig ist",
+      "description": "Wann ein Bild alt=\"\" statt einer Beschreibung erhalten sollte, wie Sie dekorative von informativen Bildern unterscheiden und wie Sie sie in HTML und WordPress auszeichnen.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Ein Bild ist dekorativ, wenn ohne es keine Information verloren ginge. Geben Sie ihm ein leeres alt-Attribut (`alt=\"\"`), damit Screenreader es überspringen. Lassen Sie das Attribut nie ganz weg: Fehlt das alt-Attribut, lesen viele Screenreader stattdessen den Dateinamen vor.",
+      "sections": [
+        {
+          "heading": "Dekorativ oder informativ?",
+          "blocks": [
+            {
+              "p": "Stellen Sie sich eine Frage: **Würde den Lesenden etwas fehlen, wenn dieses Bild nicht da wäre?** Wenn nicht, ist es dekorativ. Wenn es Informationen liefert, den Text einleitet oder beim Anklicken etwas bewirkt, braucht es eine Beschreibung."
+            },
+            {
+              "ul": [
+                "**Dekorativ:** Hintergrundtexturen, Trennlinien und Zierelemente, Stockfotos, die nur Stimmung erzeugen, Icons neben einer Textbeschriftung, die bereits dasselbe aussagt.",
+                "**Informativ:** Produktfotos, Diagramme, Screenshots, die einen Arbeitsschritt zeigen, Fotos, die Gegenstand des Artikels sind, und jedes Bild mit Text, den Menschen brauchen.",
+                "**Funktional:** ein Bild, das der einzige Inhalt eines Links oder einer Schaltfläche ist. Sein Alt-Text beschreibt, wohin der Link führt oder was die Schaltfläche tut. Hat der Link oder die Schaltfläche zusätzlich sichtbaren Text, der dasselbe sagt, trägt das Bild nichts bei und kann `alt=\"\"` erhalten."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/decorative-decision-tree.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Entscheidungsbaum. Ist das Bild der einzige Inhalt eines Links oder einer Schaltfläche? Wenn ja: beschreiben, wohin der Link führt oder was die Schaltfläche tut. Wenn nein: Würde den Lesenden etwas fehlen, wenn das Bild nicht da wäre? Wenn ja: beschreiben, was es zeigt. Wenn nein: Es ist dekorativ, alt=\"\" verwenden.",
+                "caption": "Zwei Fragen entscheiden, ob ein Bild eine Beschreibung oder ein leeres alt-Attribut braucht."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Leeres alt-Attribut oder fehlendes alt-Attribut",
+          "blocks": [
+            {
+              "p": "Beides sieht ähnlich aus, verhält sich aber ganz unterschiedlich:"
+            },
+            {
+              "code": "<!-- Dekorativ: Screenreader überspringen es -->\n<img src=\"wave.svg\" alt=\"\">\n\n<!-- Fehlt: Viele Screenreader lesen „wave Punkt s v g“ vor -->\n<img src=\"wave.svg\">"
+            },
+            {
+              "p": "Ein leeres alt-Attribut ist eine bewusste Entscheidung. Ein fehlendes alt-Attribut ist ein Fehler, den automatische Prüftools nach dem WCAG-Erfolgskriterium 1.1.1 melden."
+            },
+            {
+              "p": "Reine CSS-Hintergrundbilder werden von assistiven Technologien ohnehin ignoriert und brauchen daher gar kein alt-Attribut. Für Inline-SVGs, die als Dekoration dienen, ergänzen Sie `aria-hidden=\"true\"`."
+            }
+          ]
+        },
+        {
+          "heading": "Die schwierigen Fälle",
+          "blocks": [
+            {
+              "ul": [
+                "**Icon mit Textbeschriftung** (ein Telefon-Icon neben „Rufen Sie uns an“): dekorativ, `alt=\"\"`. Eine Beschreibung würde dazu führen, dass Screenreader dasselbe zweimal sagen.",
+                "**Schaltfläche nur mit Icon** (eine Lupe, die die Suche absendet): funktional. Verwenden Sie `alt=\"Suchen\"`, nicht „Lupe“.",
+                "**Titelbild eines Blogbeitrags:** oft dekorativ. Zeigt es etwas, das im Artikel behandelt wird, beschreiben Sie das.",
+                "**Bild mit einer Bildunterschrift, die es bereits beschreibt:** Sagt die Bildunterschrift alles, was das Bild zeigt, vermeidet `alt=\"\"`, dass dasselbe zweimal vorgelesen wird. Zeigt das Bild mehr, als die Bildunterschrift sagt, schreiben Sie einen Alt-Text für das, was die Bildunterschrift auslässt."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Bilder in WordPress als dekorativ kennzeichnen",
+          "blocks": [
+            {
+              "p": "Wenn Sie in WordPress das Feld **Alternativer Text** in der Mediathek oder im Bild-Block leer lassen, wird `alt=\"\"` ausgegeben – für dekorative Bilder ist das korrekt. Das Risiko: Ein leeres Feld sieht gleich aus, egal ob jemand das Bild bewusst als dekorativ eingestuft oder es schlicht vergessen hat."
+            },
+            {
+              "p": "Das [WordPress-Plugin von AltVision](/en/guides/how-to-add-alt-text-in-wordpress/) listet alle Bilder ohne Alt-Text auf. So können Sie sie einmal durchgehen, die informativen beschreiben und die dekorativen bewusst leer lassen."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Welchen Alt-Text sollte ein dekoratives Bild haben?",
+          "a": "Ein leeres alt-Attribut: alt=\"\". Damit wissen Screenreader, dass sie das Bild überspringen sollen. Entfernen Sie das Attribut nicht und schreiben Sie nicht „dekorativ“ oder „Platzhalter“ hinein."
+        },
+        {
+          "q": "Schadet ein leerer Alt-Text der SEO?",
+          "a": "Nein. Dekorative Bilder tragen keine Bedeutung, Suchmaschinen gewinnen also nichts durch ihre Beschreibung. Stecken Sie Ihre Mühe beim Beschreiben in die Bilder, auf die es ankommt."
+        },
+        {
+          "q": "Kann ein Bild in einem Link überhaupt dekorativ sein?",
+          "a": "Nur wenn der Link zusätzlich Text enthält, der sagt, wohin er führt. Ist das Bild der einzige Inhalt des Links, muss sein Alt-Text das Linkziel beschreiben."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-for-seo",
+      "title": "Alt-Texte für SEO: Was in der Bildersuche wirklich hilft",
+      "description": "Wie Suchmaschinen Alt-Texte nutzen, wie Sie Keywords einbauen, ohne Keyword-Stuffing zu betreiben, und warum Alt-Texte, die für Menschen geschrieben sind, auch in der Bildersuche ranken.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Google nutzt den Alt-Text zusammen mit der Seite rund um das Bild, um zu verstehen, was ein Bild zeigt. Präzise, konkrete Alt-Texte helfen Bildern, in der Bildersuche zu ranken, und können auch der Seite nützen. Keyword-Listen helfen nicht und machen die Seite für Screenreader-Nutzer schlechter.",
+      "sections": [
+        {
+          "heading": "Wie Suchmaschinen Alt-Texte nutzen",
+          "blocks": [
+            {
+              "p": "Laut den Bildrichtlinien von Google nutzt die Suchmaschine Alt-Texte zusammen mit Computer Vision und dem Seiteninhalt, um ein Bild zu verstehen. Der Alt-Text ist eines der stärksten Textsignale, die an ein einzelnes Bild gebunden sind. Das zählt vor allem dann, wenn das Bild genau das ist, wonach Menschen suchen: Produkte, Rezepte, Orte, Schaubilder."
+            },
+            {
+              "p": "Alt-Texte sind keine Abkürzung zu besseren Rankings für die Seite insgesamt. Sie helfen, wenn sie die Seite verständlicher machen, und wirken am besten auf einer Seite, deren Text dasselbe Thema bereits behandelt."
+            }
+          ]
+        },
+        {
+          "heading": "Keywords ohne Keyword-Stuffing",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/seo-keywords-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Zwei Alt-Texte für ein Foto von Schokoladenkuchen. Als falsch markiert: eine Keyword-Liste, „veganer Kuchen, Schokoladenkuchen, bestes Rezept veganer Schokoladenkuchen, einfacher Kuchen“. Als richtig markiert: „Stück veganer Schokoladenkuchen mit dunkler Ganache und frischen Himbeeren“, wobei die Wortgruppe „veganer Schokoladenkuchen“ hervorgehoben ist.",
+                "caption": "Das Keyword passt ganz natürlich, weil es beschreibt, was auf dem Foto zu sehen ist."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Rezeptseite für veganen Schokoladenkuchen",
+                  "bad": "veganer Kuchen, Schokoladenkuchen, bestes Rezept veganer Schokoladenkuchen, einfacher Kuchen",
+                  "good": "Stück veganer Schokoladenkuchen mit dunkler Ganache und frischen Himbeeren"
+                },
+                {
+                  "context": "Produktseite für Trailrunning-Schuhe",
+                  "bad": "Schuhe",
+                  "good": "Orangefarbener Trailrunning-Schuh mit tiefem Gummiprofil, Seitenansicht"
+                },
+                {
+                  "context": "Blogbeitrag über die Altstadt von Stockholm",
+                  "bad": "Stockholm Reise Stockholm Hotels Gamla Stan",
+                  "good": "Schmale Kopfsteinpflastergasse in Gamla Stan, Stockholm, gesäumt von ockerfarbenen Häusern"
+                }
+              ]
+            },
+            {
+              "p": "Die besseren Varianten verwenden die Wörter, die Suchende eingeben würden („veganer Schokoladenkuchen“, „Trailrunning-Schuh“, „Gamla Stan“), weil sie das Bild tatsächlich beschreiben. Genau das ist der Test: **Ein Keyword gehört nur dann in den Alt-Text, wenn es auf das Bild zutrifft.**"
+            }
+          ]
+        },
+        {
+          "heading": "Der Rest der Bild-SEO",
+          "blocks": [
+            {
+              "ul": [
+                "**Aussagekräftige Dateinamen:** `orange-trail-running-shoe.webp`, nicht `IMG_4021.webp`.",
+                "**Bilder in der Nähe von passendem Text platzieren:** Überschriften und Bildunterschriften neben einem Bild werden ebenfalls genutzt, um es zu verstehen.",
+                "**Echte `<img>`-Elemente verwenden** für inhaltliche Bilder. CSS-Hintergrundbilder werden nicht als Bilder indexiert.",
+                "**Moderne Formate in sinnvollen Größen ausliefern** (WebP oder AVIF) und Breite und Höhe angeben, damit sich das Layout beim Laden nicht verschiebt.",
+                "**Wichtige Bilder in die Sitemap aufnehmen** oder sicherstellen, dass sie über crawlbare Seiten erreichbar sind."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Keywords mit AltVision hinzufügen",
+          "blocks": [
+            {
+              "p": "Mit AltVision können Sie eigene SEO-Keywords angeben, bevor der Alt-Text generiert wird. AltVision baut sie nur dort in die Beschreibung ein, wo sie zum Bild passen. So erhalten Sie Alt-Texte, die sich für Screenreader-Nutzer natürlich anhören und trotzdem die Begriffe enthalten, auf die es Ihnen ankommt. Die Regeln, denen AltVision folgt, finden Sie im Ratgeber [So schreiben Sie gute Alt-Texte](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Helfen Alt-Texte bei der SEO?",
+          "a": "Ja, vor allem in der Bildersuche. Google nutzt Alt-Texte zusammen mit dem umgebenden Seiteninhalt, um Bilder zu verstehen. Am meisten helfen sie auf Seiten, deren Bilder genau das sind, wonach Menschen suchen, etwa Produkte und Rezepte."
+        },
+        {
+          "q": "Wie lang sollte ein Alt-Text für SEO sein?",
+          "a": "So lang, wie nötig ist, um das Bild genau zu beschreiben – meist ein Satz mit etwa 125 Zeichen oder weniger. Längerer Text wird nicht belohnt und ist anstrengend anzuhören."
+        },
+        {
+          "q": "Wird Keyword-Stuffing im Alt-Text abgestraft?",
+          "a": "Die Spamrichtlinien von Google führen Keyword-Stuffing auf, und die Bildrichtlinien warnen davor, alt-Attribute mit Keywords zu füllen. Im besten Fall wird es ignoriert, im schlimmsten Fall schadet es der Bewertung der Seite – und Screenreader-Nutzern schadet es immer."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-product-images",
+      "title": "Alt-Texte für Produktbilder in Onlineshops",
+      "description": "So schreiben Sie Alt-Texte für Produktfotos im E-Commerce und in WooCommerce: was hineingehört, wie Sie mit Galerien und Varianten umgehen und wie Sie einen ganzen Katalog abdecken.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Der Alt-Text eines Produktbilds sollte Kundinnen und Kunden, die das Foto nicht sehen können, vermitteln, was sie daraus erfahren würden: um welches Produkt es sich handelt und welche Details das Foto zeigt, etwa Farbe, Material, Perspektive oder das Produkt im Einsatz. Jedes Foto einer Galerie sollte sagen, was an dieser Aufnahme anders ist.",
+      "sections": [
+        {
+          "heading": "Was hineingehört",
+          "blocks": [
+            {
+              "ol": [
+                "**Produktart und -name,** kurz gefasst: „Leinenhemd“, nicht der vollständige Katalogtitel mit Artikelnummer.",
+                "**Was dieses Foto zeigt,** das die anderen nicht zeigen: Rückansicht, Nahaufnahme der Nähte, von einem Model getragen, neben einem Laptop als Größenvergleich.",
+                "**Sichtbare Eigenschaften, die für Käufer zählen:** Farbe, Muster, Material, Oberfläche.",
+                "**Text auf dem Produkt,** sofern er wichtig ist, etwa ein aufgedruckter Spruch oder ein Etikett."
+              ]
+            },
+            {
+              "p": "Lassen Sie den Preis, „Jetzt kaufen“ und alles weg, was nicht auf dem Foto zu sehen ist. Das gehört in den Seitentext."
+            }
+          ]
+        },
+        {
+          "heading": "Galerien und Varianten",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/product-gallery-alt-text.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Vier Galeriefotos eines Esstischs aus Eiche, jedes mit eigenem Alt-Text: Vorderansicht, „Esstisch aus massiver Eiche, Vorderansicht, für sechs Personen“; Nahaufnahme, „Geölte Eichentischplatte mit natürlicher Maserung“; Größenvergleich, „Tisch mit einem Laptop darauf, als Größenvergleich“; im Einsatz, „Zum Abendessen gedeckter Tisch, an dem vier Personen sitzen“.",
+                "caption": "Jedes Galeriefoto beschreibt, was diese Aufnahme hinzufügt."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Galeriefoto 1 von 4, Vorderansicht",
+                  "bad": "Esstisch aus Eiche",
+                  "good": "Esstisch aus massiver Eiche mit konisch zulaufenden Beinen, Vorderansicht, für sechs Personen"
+                },
+                {
+                  "context": "Galeriefoto 2 von 4, Nahaufnahme",
+                  "bad": "Esstisch aus Eiche",
+                  "good": "Nahaufnahme der geölten Eichentischplatte mit natürlicher Maserung"
+                },
+                {
+                  "context": "Farbmuster einer Variante",
+                  "bad": "Farbmuster",
+                  "good": "Salbeigrün"
+                },
+                {
+                  "context": "Lifestyle-Foto",
+                  "bad": "Glückliche Familie",
+                  "good": "Esstisch aus Eiche, zum Abendessen gedeckt, in einer hellen Küche, an dem vier Personen sitzen"
+                }
+              ]
+            },
+            {
+              "p": "Identische Alt-Texte für alle Galeriebilder sind eines der häufigsten Probleme auf Produktseiten. Wer einen Screenreader nutzt, hört viermal denselben Satz und erfährt nichts Neues."
+            }
+          ]
+        },
+        {
+          "heading": "Einen ganzen Katalog abdecken",
+          "blocks": [
+            {
+              "p": "Onlineshops haben oft Tausende von Bildern, viele davon von Lieferanten hochgeladen und ganz ohne Alt-Text. Gehen Sie in dieser Reihenfolge vor:"
+            },
+            {
+              "ol": [
+                "Hauptbilder Ihrer meistverkauften Produkte.",
+                "Die übrigen Produkthauptbilder.",
+                "Galeriebilder, beginnend mit den Ansichten, die Details zeigen, die in der Beschreibung nicht vorkommen.",
+                "Kategoriebanner und Marketingbilder."
+              ]
+            },
+            {
+              "p": "In WooCommerce sind Produktfotos ganz normale Bilder in der WordPress-Mediathek. Deshalb kann das [WordPress-Plugin von AltVision](/en/guides/how-to-add-alt-text-in-wordpress/) die Bilder ohne Alt-Text finden und Beschreibungen für sie entwerfen. Es liest den Kontext um jedes Bild herum, sodass ein Produktfoto einen Alt-Text erhält, der zum Produkt passt. Premium ergänzt die Stapelverarbeitung für große Mediatheken. Prüfen Sie die Entwürfe, bevor Sie sie veröffentlichen."
+            }
+          ]
+        },
+        {
+          "heading": "Warum das für einen Onlineshop wichtig ist",
+          "blocks": [
+            {
+              "p": "Barrierefreie Produktseiten sind für viele Onlineshops in der EU inzwischen gesetzlich vorgeschrieben, und zwar durch den [European Accessibility Act](/en/guides/european-accessibility-act-images/). Aussagekräftige Alt-Texte für Produkte helfen außerdem dabei, dass diese Fotos in der Bildersuche erscheinen, wo Kundinnen und Kunden oft mit ihrer Suche beginnen."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Sollte der Alt-Text eines Produkts Marke und Modell enthalten?",
+          "a": "Nehmen Sie sie auf, wenn sie helfen zu erkennen, was auf dem Foto zu sehen ist, aber fassen Sie sich kurz. Der vollständige Produkttitel steht bereits auf der Seite, der Alt-Text muss ihn also nicht komplett wiederholen."
+        },
+        {
+          "q": "Brauchen Vorschaubilder einen Alt-Text?",
+          "a": "Wenn ein Vorschaubild ein Link oder eine Schaltfläche ist, die ein größeres Bild öffnet, sollte sein Alt-Text sagen, welches Foto sich öffnet, zum Beispiel „Rückansicht“. Steht dasselbe Bild mit Alt-Text direkt daneben, kann das Vorschaubild nur den Unterschied beschreiben."
+        },
+        {
+          "q": "Kann ich den Produkttitel als Alt-Text für jedes Bild verwenden?",
+          "a": "Das ist besser als nichts, aber dann klingen alle Galeriebilder gleich. Ergänzen Sie, was jedes Foto anders zeigt."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-charts-and-graphs",
+      "title": "Alt-Texte für Diagramme, Grafiken und Infografiken",
+      "description": "So beschreiben Sie Diagramme, Grafiken, Schaubilder und Infografiken für Screenreader-Nutzer: ein kurzer Alt-Text mit der Kernaussage, dazu eine ausführliche Beschreibung oder Datentabelle.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Der Alt-Text eines Diagramms sollte die Kernaussage wiedergeben, nicht jede einzelne Zahl vorlesen. Nennen Sie die Art des Diagramms, was es misst und was es zeigt. Stellen Sie die vollständigen Daten dann an einer Stelle bereit, die alle erreichen, etwa in einer Tabelle oder einem Absatz neben dem Diagramm.",
+      "sections": [
+        {
+          "heading": "Zwei Ebenen: kurzer Alt-Text und ausführliche Beschreibung",
+          "blocks": [
+            {
+              "p": "Komplexe Bilder brauchen zweierlei:"
+            },
+            {
+              "ol": [
+                "**Einen kurzen Alt-Text**, der die Kernaussage in ein oder zwei Sätzen wiedergibt.",
+                "**Alle Details** auf der Seite selbst, als Datentabelle, Liste oder Absatz. Das hilft auch sehenden Leserinnen und Lesern, die die genauen Zahlen wissen wollen."
+              ]
+            },
+            {
+              "p": "Verknüpfen Sie beides, wenn es weit auseinander steht. Mit `aria-describedby` lässt sich das Bild mit der ausführlichen Beschreibung verbinden, aber sichtbarer Text auf der Seite funktioniert für alle – geben Sie ihm deshalb den Vorzug."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/chart-alt-text-layers.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Ein Balkendiagramm der Anmeldungen im 3. Quartal neben seinen zwei Textebenen. Kurzer Alt-Text: „Balkendiagramm: Die Anmeldungen stiegen im 3. Quartal jeden Monat, von 1.200 im Juli auf 2.050 im September“. Die Daten auf der Seite als Tabelle: Juli 1.200, August 1.600, September 2.050.",
+                "caption": "Der kurze Alt-Text gibt die Kernaussage wieder, eine Tabelle auf der Seite liefert die Zahlen."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Beispiele nach Diagrammtyp",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Liniendiagramm in einem Geschäftsbericht",
+                  "bad": "Liniendiagramm des Umsatzes",
+                  "good": "Liniendiagramm: Der Umsatz stieg von 2021 bis 2025 jedes Jahr, von 1,2 Mio. € auf 3,4 Mio. €, mit dem größten Sprung 2024"
+                },
+                {
+                  "context": "Kreisdiagramm mit Umfrageergebnissen",
+                  "bad": "Kreisdiagramm mit Ergebnissen",
+                  "good": "Kreisdiagramm: 62 % der Befragten nutzen täglich einen Screenreader, 23 % wöchentlich und 15 % selten"
+                },
+                {
+                  "context": "Prozessdiagramm",
+                  "bad": "Diagramm",
+                  "good": "Diagramm des Veröffentlichungsablaufs: Entwurf, Review, Barrierefreiheitsprüfung, dann Veröffentlichung. Die einzelnen Schritte sind unten ausführlich beschrieben."
+                },
+                {
+                  "context": "Infografik mit vielen Kennzahlen",
+                  "bad": "Infografik über Barrierefreiheit",
+                  "good": "Infografik: wichtige Fakten zur digitalen Barrierefreiheit. Die Textfassung folgt nach dem Bild."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Checkliste für jedes Diagramm",
+          "blocks": [
+            {
+              "ul": [
+                "Nennen Sie die Diagrammart, wenn sie zum Verständnis beiträgt: Linie, Balken, Kreis, Karte.",
+                "Geben Sie an, was gemessen wird und für welchen Zeitraum.",
+                "Formulieren Sie die Schlussfolgerung, die das Diagramm stützen soll.",
+                "Erwähnen Sie Ausreißer oder Wendepunkte, auf die sich der Text bezieht.",
+                "Verlassen Sie sich nicht allein auf Farbe, weder im Diagramm noch in der Beschreibung. „Die rote Linie“ sagt niemandem etwas, der sie nicht sehen kann."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Diagramme als Bild oder als echtes HTML",
+          "blocks": [
+            {
+              "p": "Ein Diagramm, das mit HTML oder SVG erstellt wurde und dessen Text im Markup steht, können Screenreader direkt auslesen. Einen Screenshot eines Diagramms nicht – hier müssen Alt-Text und die Beschreibung daneben die ganze Arbeit leisten. Diagramme, die aus Tabellenkalkulationen und Präsentationen exportiert werden, sind fast immer Screenshots."
+            },
+            {
+              "p": "AltVision liest ein Bild zusammen mit dem umgebenden Text und kann so eine kurze Diagrammbeschreibung entwerfen, die zur Aussage des Artikels passt. Prüfen Sie alle darin enthaltenen Zahlen anhand der Quelldaten. Die allgemeinen Regeln finden Sie im Ratgeber [So schreiben Sie gute Alt-Texte](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie lang darf der Alt-Text eines Diagramms sein?",
+          "a": "Beschränken Sie den Alt-Text selbst auf ein oder zwei Sätze mit der Kernaussage. Die Details gehören auf die Seite, als Tabelle oder Absatz, statt in ein sehr langes alt-Attribut, das sich weder überfliegen noch kopieren lässt."
+        },
+        {
+          "q": "Was ist mit longdesc?",
+          "a": "Das Attribut longdesc ist in HTML veraltet und wird kaum unterstützt. Verwenden Sie stattdessen sichtbaren Text auf der Seite, einen Link zu einer Textfassung oder aria-describedby."
+        },
+        {
+          "q": "Fallen Diagramme unter WCAG 1.1.1?",
+          "a": "Ja. Ein Diagramm ist Nicht-Text-Inhalt und braucht daher eine Textalternative, die denselben Zweck erfüllt. Bei Diagrammen heißt das meist: eine kurze Zusammenfassung plus die Daten."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-vs-caption-vs-title",
+      "title": "Alt-Text, Bildunterschrift und Title-Attribut im Vergleich",
+      "description": "Der Unterschied zwischen Alt-Text, Bildunterschrift und Title-Attribut: wer was zu sehen bekommt und was Sie für Barrierefreiheit und SEO verwenden sollten.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Der Alt-Text ersetzt das Bild für Menschen, die es nicht sehen können. Eine Bildunterschrift ist sichtbarer Text, der das Bild für alle ergänzt. Das Title-Attribut ist ein Tooltip beim Überfahren mit der Maus, den die meisten Menschen nie zu Gesicht bekommen. Verwenden Sie für jedes aussagekräftige Bild einen Alt-Text, ergänzen Sie eine Bildunterschrift, wenn alle den Kontext brauchen, und verlassen Sie sich nicht auf das Title-Attribut.",
+      "sections": [
+        {
+          "heading": "Direkt im Vergleich",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/alt-caption-title.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Ein Foto mit einer Bildunterschrift darunter und einem Tooltip beim Überfahren mit der Maus. Beschriftungen erklären alle drei: Der Alt-Text wird von Screenreadern vorgelesen und ersetzt das Bild; die Bildunterschrift ist für alle sichtbar; der Title-Tooltip erscheint nur beim Überfahren mit der Maus, nicht auf Touchscreens und nicht bei Bedienung per Tastatur.",
+                "caption": "Alt-Text, Bildunterschrift und Title-Attribut erreichen unterschiedliche Menschen."
+              }
+            },
+            {
+              "ul": [
+                "**Alt-Text (`alt`)** – wird von Screenreadern vorgelesen, angezeigt, wenn das Bild nicht lädt, und von Suchmaschinen genutzt. Zweck: was das Bild zeigt oder bewirkt.",
+                "**Bildunterschrift (`<figcaption>`)** – für alle sichtbar und wird von Screenreadern vorgelesen. Zweck: zusätzlicher Kontext, Bildnachweis oder ein Kommentar zum Bild.",
+                "**Title-Attribut (`title`)** – ein Tooltip beim Überfahren mit der Maus. Wird auf Touchscreens und für Tastaturnutzer nicht angezeigt und von Screenreadern uneinheitlich vorgelesen. Zweck: selten das richtige Werkzeug."
+              ]
+            },
+            {
+              "code": "<figure>\n  <img src=\"bridge.jpg\"\n       alt=\"Läuferinnen und Läufer beim Stockholm-Marathon auf der Brücke Västerbron\">\n  <figcaption>Rund 20.000 Läuferinnen und Läufer nahmen dieses Jahr teil. Foto: A. Larsson</figcaption>\n</figure>"
+            }
+          ]
+        },
+        {
+          "heading": "Denselben Text nicht doppelt verwenden",
+          "blocks": [
+            {
+              "p": "Wenn Alt-Text und Bildunterschrift dasselbe sagen, hören Screenreader-Nutzer es zweimal. Lassen Sie jedes Element seine eigene Aufgabe erfüllen: Der Alt-Text beschreibt das Bild, die Bildunterschrift ergänzt, was das Bild nicht zeigen kann, etwa einen Namen, ein Datum, eine Quelle oder warum es wichtig ist."
+            },
+            {
+              "p": "Wenn die Bildunterschrift das Bild vollständig beschreibt, können Sie `alt=\"\"` verwenden, damit Screenreader-Nutzer dieselbe Beschreibung nicht zweimal hören: Die Bildunterschrift liefert ihnen die Information bereits. Zeigt das Bild etwas, das die Bildunterschrift nicht erwähnt, etwa wie eine Person aussieht oder was ein Diagramm darstellt, beschreiben Sie das im Alt-Text."
+            }
+          ]
+        },
+        {
+          "heading": "In WordPress",
+          "blocks": [
+            {
+              "p": "Die Mediathek hat getrennte Felder für **Alternativer Text**, **Beschriftung**, **Titel** und **Beschreibung**. Nur der alternative Text wird zum `alt`-Attribut. Das Feld „Titel“ dient vor allem im Admin-Bereich und ersetzt keinen Alt-Text. Die Beschriftung erscheint unter dem Bild, wenn das Theme oder der Block sie anzeigt."
+            },
+            {
+              "p": "Füllen Sie für jedes aussagekräftige Bild das Feld „Alternativer Text“ aus – in dieses Feld schreibt auch AltVision. Siehe [So fügen Sie Alt-Texte in WordPress hinzu](/en/guides/how-to-add-alt-text-in-wordpress/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ist der Bildtitel dasselbe wie der Alt-Text?",
+          "a": "Nein. Das Title-Attribut ist ein Tooltip, und das WordPress-Feld „Titel“ ist eine interne Bezeichnung. Keines von beiden ersetzt den Alt-Text, und Screenreader wie Suchmaschinen verlassen sich auf das alt-Attribut."
+        },
+        {
+          "q": "Ersetzt eine Bildunterschrift den Alt-Text?",
+          "a": "Nur wenn die Bildunterschrift das Bild vollständig beschreibt. Dann vermeidet ein leeres alt-Attribut die Wiederholung. Zeigt das Bild mehr, als die Bildunterschrift sagt, braucht es dafür trotzdem einen Alt-Text, der die Bildunterschrift nicht wiederholen sollte."
+        },
+        {
+          "q": "Was zählt für SEO: Alt-Text, Bildunterschrift oder Title-Attribut?",
+          "a": "Der Alt-Text ist das wichtigste Bildsignal, und eine Bildunterschrift in der Nähe des Bildes hilft Suchmaschinen ebenfalls, es zu verstehen. Das Title-Attribut hat wenig oder keine Wirkung."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "european-accessibility-act-images",
+      "title": "Der European Accessibility Act und Alt-Texte für Bilder",
+      "description": "Was der European Accessibility Act (EAA) für Bilder auf Websites und in Onlineshops bedeutet: für wen er gilt, welcher WCAG-Standard dahintersteht und wie Sie Ihre Alt-Texte in Ordnung bringen.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Der European Accessibility Act gilt seit dem 28. Juni 2025. Er erfasst viele Verbraucherdienstleistungen, die in der EU angeboten werden, darunter den elektronischen Geschäftsverkehr. Bei Websites, die die harmonisierte Norm EN 301 549 erfüllen, wird vermutet, dass sie die Anforderungen des Rechtsakts an das Web erfüllen. Diese Norm baut auf WCAG-Konformitätsstufe AA auf, daher brauchen Bilder angemessene Textalternativen. Kleinstunternehmen, die Dienstleistungen erbringen, sind ausgenommen.",
+      "sections": [
+        {
+          "heading": "Für wen der EAA gilt",
+          "blocks": [
+            {
+              "p": "Der EAA (Richtlinie (EU) 2019/882 über die Barrierefreiheitsanforderungen für Produkte und Dienstleistungen) legt Barrierefreiheitsanforderungen für Produkte und Dienstleistungen fest, die in der EU an Verbraucher verkauft werden. Zu den erfassten Dienstleistungen gehören:"
+            },
+            {
+              "ul": [
+                "elektronischer Geschäftsverkehr: Onlineshops sowie Websites und Apps, über die an Verbraucher verkauft wird",
+                "Bankdienstleistungen für Verbraucher",
+                "E-Books und die Software, mit der sie gelesen werden",
+                "elektronische Kommunikationsdienste sowie Teile von Personenbeförderungsdiensten wie Websites, Apps und Ticketverkauf"
+              ]
+            },
+            {
+              "p": "Er gilt auch für Unternehmen außerhalb der EU, wenn sie diese Dienstleistungen an Verbraucher in der EU verkaufen. Kleinstunternehmen, die Dienstleistungen erbringen – also weniger als 10 Beschäftigte und einen Jahresumsatz oder eine Jahresbilanzsumme von höchstens 2 Mio. € –, sind von den Anforderungen an Dienstleistungen ausgenommen. Jeder EU-Mitgliedstaat hat die Richtlinie in eigenes Recht umgesetzt und regelt Durchsetzung und Sanktionen selbst."
+            }
+          ]
+        },
+        {
+          "heading": "Was das für Bilder bedeutet",
+          "blocks": [
+            {
+              "p": "Der EAA selbst ist allgemein formuliert: Informationen müssen wahrnehmbar sein, und Nicht-Text-Inhalte müssen eine Textalternative haben. Nach Artikel 15 gilt für Produkte und Dienstleistungen, die eine im Amtsblatt der Europäischen Union veröffentlichte harmonisierte Norm erfüllen, eine Konformitätsvermutung – für die Anforderungen, die diese Norm abdeckt. Für Websites ist das die EN 301 549. Die zitierte Fassung V3.2.1 stützt sich auf WCAG 2.1 Stufe AA. Eine neue Fassung, V4.1.1, wurde im September 2026 veröffentlicht und geht zu WCAG 2.2 Stufe AA über. Sie ersetzt V3.2.1, sobald sie im Amtsblatt zitiert ist; für neue Projekte ist WCAG 2.2 AA daher das sicherere Ziel. Die Norm ist der übliche Weg, die Konformität nachzuweisen, aber nicht der einzige. Für Bilder ist in beiden Fassungen das [WCAG-Erfolgskriterium 1.1.1](/en/guides/wcag-alt-text-requirements/) die zentrale Anforderung:"
+            },
+            {
+              "ul": [
+                "Informative Bilder, auch Produktfotos, brauchen einen Alt-Text, der dieselbe Information vermittelt.",
+                "Bilder in Links und Schaltflächen brauchen einen Alt-Text, der die Aktion beschreibt.",
+                "[Dekorative Bilder](/en/guides/decorative-images-empty-alt-text/) brauchen ein leeres alt-Attribut, damit sie übersprungen werden.",
+                "[Diagramme und Infografiken](/en/guides/alt-text-for-charts-and-graphs/) brauchen eine kurze Textalternative plus die Daten als Text."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Ein praktischer Plan",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/eaa-plan.svg",
+                "width": 800,
+                "height": 410,
+                "alt": "Fünf Schritte in fester Reihenfolge, um Bilder fit für den European Accessibility Act zu machen, der seit dem 28. Juni 2025 gilt: Lücken auf wichtigen Seiten finden; Vorlagen wie Logos, Icons und Schaltflächen korrigieren; Inhalte wie Produkte und Artikel korrigieren; neue Lücken durch Alt-Texte beim Hochladen verhindern; eine Erklärung zur Barrierefreiheit veröffentlichen, die angibt, wie man Probleme meldet.",
+                "caption": "Eine praxistaugliche Reihenfolge für EAA-konforme Bilder."
+              }
+            },
+            {
+              "ol": [
+                "**Lücken finden.** Prüfen Sie Ihre wichtigsten Seiten: Startseite, Kategorieseiten, Produktseiten, Checkout. Die [Browsererweiterung von AltVision](/en/guides/find-missing-alt-text/) hebt auf jeder Seite Bilder ohne Alt-Text hervor.",
+                "**Vorlagen korrigieren.** Logos, Icons und Schaltflächen in Ihrem Theme erscheinen auf jeder Seite – wenn Sie sie einmal korrigieren, sind sie überall korrigiert.",
+                "**Inhalte korrigieren.** Arbeiten Sie sich durch Produkt- und Artikelbilder, beginnend mit den meistbesuchten. Siehe [Alt-Texte für Produktbilder](/en/guides/alt-text-for-product-images/).",
+                "**Neue Lücken verhindern.** Machen Sie den Alt-Text zum festen Bestandteil des Veröffentlichens, damit neue Uploads nicht ohne ihn online gehen.",
+                "**Eine Erklärung zur Barrierefreiheit veröffentlichen,** die erläutert, wie Ihre Dienstleistung die Anforderungen erfüllt und wie Menschen Probleme melden können."
+              ]
+            },
+            {
+              "p": "Alt-Texte sind nur ein Teil der Barrierefreiheit. Farbkontrast, Tastaturbedienbarkeit, Formulare und Untertitel für Videos zählen ebenfalls. Die Erweiterung von AltVision prüft außerdem den Farbkontrast nach WCAG und simuliert Farbenblindheit und Sehbehinderung."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Seit wann gilt der European Accessibility Act?",
+          "a": "Seine Anforderungen gelten seit dem 28. Juni 2025. Für einige Dienstleistungen, die bereits auf dem Markt waren, gibt es Übergangsfristen, neue Websites und Apps müssen die Anforderungen aber schon jetzt erfüllen."
+        },
+        {
+          "q": "Gilt der EAA für meine Website?",
+          "a": "Er gilt, wenn Sie erfasste Dienstleistungen wie elektronischen Geschäftsverkehr für Verbraucher in der EU anbieten und kein Kleinstunternehmen sind (weniger als 10 Beschäftigte und ein Jahresumsatz oder eine Jahresbilanzsumme von höchstens 2 Mio. €). Prüfen Sie das Umsetzungsgesetz Ihres Landes und holen Sie im Zweifel rechtlichen Rat ein."
+        },
+        {
+          "q": "Welche WCAG-Stufe verlangt der EAA?",
+          "a": "Der EAA selbst nennt keine WCAG-Version. Wer die harmonisierte Norm EN 301 549 erfüllt, profitiert von einer Konformitätsvermutung. Die bisher zitierte Fassung V3.2.1 stützt sich auf WCAG 2.1 Stufe AA. Die neue Fassung V4.1.1 (September 2026) stützt sich auf WCAG 2.2 Stufe AA und gilt, sobald sie im Amtsblatt der Europäischen Union zitiert ist. Orientieren Sie sich an WCAG 2.2 AA."
+        }
+      ],
+      "category": "standards-testing"
+    }
+  ]
+}

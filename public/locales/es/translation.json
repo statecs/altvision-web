@@ -158,5 +158,46 @@
     "error": "Error",
     "retry": "Reintentar",
     "readMore": "leer más"
+  },
+  "guides": {
+    "label": "Guías",
+    "title": "Guías de texto alternativo",
+    "intro": "Guías prácticas para escribir, revisar y generar texto alternativo (alt text): para sitios WordPress, para cumplir las WCAG y para el trabajo web de cada día.",
+    "metaDescription": "Guías prácticas para escribir, revisar y generar texto alternativo en WordPress, cumplir las WCAG y el trabajo web de cada día.",
+    "searchLabel": "Buscar en las guías",
+    "searchPlaceholder": "Busca en las guías: prueba con «WordPress», «gráfico» o «WCAG»",
+    "clearSearch": "Borrar búsqueda",
+    "resultCount": "Resultados para «{{query}}»: {{count}}",
+    "noResults": "Ninguna guía coincide con «{{query}}». Prueba con una palabra más general o",
+    "browseTopics": "explora los temas",
+    "guideCount": "Guías: {{count}}",
+    "otherTopics": "Otros temas",
+    "updated": "Actualizado",
+    "minRead": "Lectura: {{count}} min",
+    "onThisPage": "En esta página",
+    "questions": "Preguntas",
+    "moreIn": "Más en {{category}}",
+    "otherGuides": "Otras guías",
+    "notFound": "Guía no encontrada",
+    "seeAll": "Ver todas las guías",
+    "weak": "Flojo",
+    "better": "Mejor",
+    "categoryMetaDescription": "{{description}} Guías prácticas de AltVision.",
+    "translatedNotice": "Esta guía se ha traducido del inglés con ayuda de IA.",
+    "readOriginal": "Leer el original",
+    "topics": {
+      "writing": {
+        "title": "Escribir texto alternativo",
+        "description": "Qué escribir para fotos, imágenes decorativas, gráficos y pies de foto."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, tiendas y SEO",
+        "description": "Cómo añadir texto alternativo en WordPress, describir fotos de producto y aparecer en la búsqueda de imágenes."
+      },
+      "standards-testing": {
+        "title": "Normativa y pruebas",
+        "description": "Qué exigen las WCAG y la Ley Europea de Accesibilidad, y cómo revisar un sitio web."
+      }
+    }
   }
 }
