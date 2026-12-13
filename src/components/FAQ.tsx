@@ -16,7 +16,7 @@ const FAQ = () => {
   const list = Array.isArray(items) ? items : [];
 
   return (
-    <section className="pb-8" aria-labelledby="faq-heading">
+    <section id="faq" className="pb-8 scroll-mt-24" aria-labelledby="faq-heading">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-12">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-azure block mb-3">

@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "WordPress-plugin",
-    "browserExtension": "Webbläsartillägg"
+    "browserExtension": "Webbläsartillägg",
+    "guides": "Guider",
+    "allGuides": "Alla guider",
+    "menu": "Meny",
+    "main": "Huvudmeny"
   },
   "home": {
     "hero": {

@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Zap, Plug, FileImage, Accessibility, ScanSearch, Brain, Languages, Eye } from 'lucide-react';
 import Footer from './components/Footer';
 import TermsOfUse from './components/TermsOfUse';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import LocaleRouter from './components/LocaleRouter';
-import LanguageSelector from './components/LanguageSelector';
+import Navigation from './components/Navigation';
 import ImageUploadDemo from './components/ImageUploadDemo';
 import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
@@ -16,31 +16,6 @@ import { trackEvent } from './analytics';
 import { BROWSER_STORES, WORDPRESS_PLUGIN_URL, storeLink } from './lib/stores';
 import wordpressShot from './images/wordpress-alt-text-manager.webp';
 import extensionShot from './images/browser-extension.webp';
-
-// The AltVision eye — same lockup as the Chrome extension icon
-const Logomark = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="12" cy="12" r="12" fill="#5B8FDC" />
-    <path
-      d="M0.4 12C4 6.6 8 4.6 12 4.6s8 2 11.6 7.4C20 17.4 16 19.4 12 19.4S4 17.4 0.4 12Z"
-      fill="#FFFFFF"
-    />
-    <circle cx="12" cy="12" r="4.1" fill="#5B8FDC" />
-  </svg>
-);
-
-// Navigation Component
-const Navigation = () => {
-  return (
-    <header className="sticky top-0 z-50 flex justify-between items-center px-6 py-3.5 bg-paper/90 backdrop-blur-md border-b border-ink/10">
-      <Link to="/" className="flex items-center gap-2.5 text-ink">
-        <Logomark />
-        <span className="font-display font-semibold text-lg tracking-tight">AltVision</span>
-      </Link>
-      <LanguageSelector />
-    </header>
-  );
-};
 
 // Decorative marquee of alt text in different languages — reinforces the 31-language support
 const altSamples = [
@@ -173,7 +148,7 @@ const HomePage = () => {
 
         <div className="grid md:grid-cols-2 gap-x-16 gap-y-14 max-w-6xl mx-auto mt-16">
           {/* WordPress column */}
-          <div className="animate-slide-up opacity-0" style={{ animationDelay: '0.5s' }}>
+          <div id="wordpress" className="scroll-mt-24 animate-slide-up opacity-0" style={{ animationDelay: '0.5s' }}>
             <div className="border-b border-ink pb-4 mb-2">
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-azure block mb-2">
                 {t('nav.wordpressPlugin')}
@@ -212,7 +187,7 @@ const HomePage = () => {
           </div>
 
           {/* Browser extension column */}
-          <div className="animate-slide-up opacity-0" style={{ animationDelay: '0.6s' }}>
+          <div id="extension" className="scroll-mt-24 animate-slide-up opacity-0" style={{ animationDelay: '0.6s' }}>
             <div className="border-b border-ink pb-4 mb-2">
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-azure block mb-2">
                 {t('nav.browserExtension')}
@@ -274,12 +249,53 @@ const PrivacyPage = () => (
   <PrivacyPolicy />
 );
 
+// New pages start at the top; links with a #hash scroll to that section
+// once the page has rendered it.
+const ScrollManager = () => {
+  const { pathname, hash } = useLocation();
+  // Layout effect, so the new page is never painted at the old scroll position
+  useLayoutEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    let tries = 0;
+    let frame = 0;
+    const find = () => {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (el) el.scrollIntoView({ block: 'start' });
+      // The home page waits for its translations, so keep looking for ~3 s
+      else if (tries++ < 180) frame = requestAnimationFrame(find);
+    };
+    find();
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash]);
+  return null;
+};
+
+// Each in-app navigation to a new page fades the page in from slightly
+// below. The first render is left alone: it replaces the prerendered HTML,
+// and the home page has its own entrance.
+const PageTransition = ({ children }: { children: React.ReactNode }) => {
+  const { pathname } = useLocation();
+  const initial = useRef(pathname);
+  const navigated = useRef(false);
+  if (pathname !== initial.current) navigated.current = true;
+  return (
+    <div key={pathname} className={navigated.current ? 'enter-page' : undefined}>
+      {children}
+    </div>
+  );
+};
+
 // Main App Component
 const App = () => {
   return (
     <BrowserRouter>
+      <ScrollManager />
       <div className="grain min-h-screen bg-paper text-ink overflow-x-clip">
         <Navigation />
+        <PageTransition>
         <Routes>
           {/* Locale-aware routes */}
           <Route path="/:locale" element={<LocaleRouter><HomePage /></LocaleRouter>} />
@@ -294,6 +310,7 @@ const App = () => {
           <Route path="/:locale/*" element={<LocaleRouter><NotFound /></LocaleRouter>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </PageTransition>
       </div>
     </BrowserRouter>
   );

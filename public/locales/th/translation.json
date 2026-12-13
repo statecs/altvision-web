@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "ปลั๊กอิน WordPress",
-    "browserExtension": "ส่วนขยายเบราว์เซอร์"
+    "browserExtension": "ส่วนขยายเบราว์เซอร์",
+    "guides": "คู่มือ",
+    "allGuides": "คู่มือทั้งหมด",
+    "menu": "เมนู",
+    "main": "หลัก"
   },
   "home": {
     "hero": {

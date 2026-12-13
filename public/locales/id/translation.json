@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "Plugin WordPress",
-    "browserExtension": "Ekstensi Browser"
+    "browserExtension": "Ekstensi Browser",
+    "guides": "Panduan",
+    "allGuides": "Semua panduan",
+    "menu": "Menu",
+    "main": "Utama"
   },
   "home": {
     "hero": {

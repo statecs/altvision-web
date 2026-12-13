@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "إضافة ووردبريس",
-    "browserExtension": "امتداد المتصفح"
+    "browserExtension": "امتداد المتصفح",
+    "guides": "الأدلة",
+    "allGuides": "كل الأدلة",
+    "menu": "القائمة",
+    "main": "الرئيسية"
   },
   "home": {
     "hero": {

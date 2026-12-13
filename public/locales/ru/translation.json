@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "Плагин WordPress",
-    "browserExtension": "Расширение для браузера"
+    "browserExtension": "Расширение для браузера",
+    "guides": "Руководства",
+    "allGuides": "Все руководства",
+    "menu": "Меню",
+    "main": "Основное"
   },
   "home": {
     "hero": {

@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "WordPress Plugin",
-    "browserExtension": "Böngészőbővítmény"
+    "browserExtension": "Böngészőbővítmény",
+    "guides": "Útmutatók",
+    "allGuides": "Összes útmutató",
+    "menu": "Menü",
+    "main": "Fő"
   },
   "home": {
     "hero": {

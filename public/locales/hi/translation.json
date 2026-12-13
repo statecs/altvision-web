@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "वर्डप्रेस प्लगइन",
-    "browserExtension": "ब्राउज़र एक्सटेंशन"
+    "browserExtension": "ब्राउज़र एक्सटेंशन",
+    "guides": "गाइड",
+    "allGuides": "सभी गाइड",
+    "menu": "मेनू",
+    "main": "मुख्य"
   },
   "home": {
     "hero": {

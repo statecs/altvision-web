@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "WordPress Eklentisi",
-    "browserExtension": "Tarayıcı Uzantısı"
+    "browserExtension": "Tarayıcı Uzantısı",
+    "guides": "Rehberler",
+    "allGuides": "Tüm rehberler",
+    "menu": "Menü",
+    "main": "Ana menü"
   },
   "home": {
     "hero": {

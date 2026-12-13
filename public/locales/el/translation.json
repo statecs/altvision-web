@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "Plugin WordPress",
-    "browserExtension": "Επέκταση προγράμματος περιήγησης"
+    "browserExtension": "Επέκταση προγράμματος περιήγησης",
+    "guides": "Οδηγοί",
+    "allGuides": "Όλοι οι οδηγοί",
+    "menu": "Μενού",
+    "main": "Κύριο"
   },
   "home": {
     "hero": {

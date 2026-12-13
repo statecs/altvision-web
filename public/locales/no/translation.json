@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "WordPress-plugin",
-    "browserExtension": "Nettleserutvidelse"
+    "browserExtension": "Nettleserutvidelse",
+    "guides": "Veiledninger",
+    "allGuides": "Alle veiledninger",
+    "menu": "Meny",
+    "main": "Hovedmeny"
   },
   "home": {
     "hero": {

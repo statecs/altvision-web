@@ -1,7 +1,11 @@
 {
   "nav": {
     "wordpressPlugin": "WordPress Plugin",
-    "browserExtension": "Rozšíření pro prohlížeč"
+    "browserExtension": "Rozšíření pro prohlížeč",
+    "guides": "Návody",
+    "allGuides": "Všechny návody",
+    "menu": "Nabídka",
+    "main": "Hlavní"
   },
   "home": {
     "hero": {
