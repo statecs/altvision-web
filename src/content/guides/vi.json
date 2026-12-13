@@ -1,0 +1,988 @@
+{
+  "source": {
+    "shared": "be39e0720ea4d2e7",
+    "how-to-add-alt-text-in-wordpress": "cb2eff85ea0dfa42",
+    "wcag-alt-text-requirements": "a977e6fdd405143a",
+    "how-to-write-good-alt-text": "7b858294ff7af31d",
+    "find-missing-alt-text": "ee28bd32016edc37",
+    "decorative-images-empty-alt-text": "fcda37a53017ba09",
+    "alt-text-for-seo": "af4c31a9fdae6fe7",
+    "alt-text-for-product-images": "3475f1ccc24c7a41",
+    "alt-text-for-charts-and-graphs": "736d8dd9b51acdc9",
+    "alt-text-vs-caption-vs-title": "cdf48546274121fd",
+    "european-accessibility-act-images": "375fa0a81b4f595e"
+  },
+  "categories": [
+    {
+      "id": "writing",
+      "title": "Viết alt text",
+      "description": "Nên viết gì cho ảnh chụp, hình ảnh trang trí, biểu đồ và chú thích.",
+      "image": {
+        "src": "/illustrations/category-writing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Alt text tốt cho biết hình ảnh có ý nghĩa gì trên trang của nó. Các hướng dẫn này đề cập đến những trường hợp thường gặp: ảnh chụp, hình ảnh trang trí nên được bỏ qua, biểu đồ và infographic, cũng như sự khác nhau giữa alt text, chú thích và tiêu đề."
+    },
+    {
+      "id": "wordpress-stores-seo",
+      "title": "WordPress, cửa hàng và SEO",
+      "description": "Thêm alt text trong WordPress, mô tả ảnh sản phẩm và tìm kiếm hình ảnh.",
+      "image": {
+        "src": "/illustrations/category-wordpress-stores-seo.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Phần lớn hình ảnh nằm trong một CMS hoặc một cửa hàng trực tuyến. Các hướng dẫn này chỉ ra nơi nhập alt text trong WordPress, cách mô tả ảnh sản phẩm cho cả một danh mục, và cách alt text giúp hình ảnh xuất hiện trong kết quả tìm kiếm."
+    },
+    {
+      "id": "standards-testing",
+      "title": "Tiêu chuẩn và kiểm tra",
+      "description": "WCAG và Đạo luật Hỗ trợ Tiếp cận Châu Âu yêu cầu gì, và cách kiểm tra một trang web.",
+      "image": {
+        "src": "/illustrations/category-standards-testing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Các quy định yêu cầu gì và cách kiểm tra xem bạn đã đáp ứng chưa: tiêu chí thành công 1.1.1 của WCAG, Đạo luật Hỗ trợ Tiếp cận Châu Âu (European Accessibility Act), và những cách nhanh để tìm hình ảnh thiếu alt text."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "how-to-add-alt-text-in-wordpress",
+      "title": "Cách thêm alt text cho hình ảnh trong WordPress",
+      "description": "Thêm alt text thủ công trong thư viện media và trình soạn thảo khối của WordPress, hoặc tạo tự động cho cả ảnh mới lẫn ảnh có sẵn bằng plugin AltVision.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Trong WordPress, alt text (văn bản thay thế) được nhập vào trường Văn bản thay thế của hình ảnh — trong thư viện media hoặc trong thanh bên của khối Hình ảnh. Plugin AltVision miễn phí thêm nút Generate Alt Text vào cả hai nơi, viết mô tả dựa trên hình ảnh và nội dung xung quanh, đồng thời liệt kê tất cả hình ảnh thiếu alt text ở cùng một chỗ.",
+      "sections": [
+        {
+          "heading": "Thêm alt text thủ công",
+          "blocks": [
+            {
+              "p": "WordPress lưu alt text trên từng hình ảnh. Có hai nơi để nhập:"
+            },
+            {
+              "ol": [
+                "**Thư viện media:** vào Media → Thư viện, nhấp vào một hình ảnh và điền trường Văn bản thay thế trong phần chi tiết tập tin đính kèm. Giá trị này sẽ là mặc định mỗi khi hình ảnh được chèn vào bài viết.",
+                "**Trình soạn thảo khối:** chọn một khối Hình ảnh, mở thanh bên cài đặt khối và sửa trường Văn bản thay thế. Thay đổi này chỉ áp dụng cho đúng vị trí đặt hình ảnh đó."
+              ]
+            },
+            {
+              "p": "Hai nơi này độc lập với nhau: khối Hình ảnh giữ nguyên alt text mà nó có tại thời điểm chèn ảnh. Nếu sau này bạn cập nhật hình ảnh trong thư viện media, hãy kiểm tra lại những bài viết đã dùng ảnh đó."
+            },
+            {
+              "p": "Chỉ để trống trường này cho những hình ảnh thuần trang trí — khi đó WordPress xuất ra `alt=\"\"` và trình đọc màn hình sẽ bỏ qua hình ảnh. Xem [yêu cầu về alt text trong WCAG](/en/guides/wcag-alt-text-requirements/) để biết khi nào làm vậy là đúng."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/wordpress-alt-text-fields.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Hai màn hình WordPress. Bên trái: phần chi tiết tập tin đính kèm của bridge.jpg trong thư viện media, với trường Văn bản thay thế đã điền “Những người chạy bộ đang băng qua cây cầu”. Bên phải: một khối Hình ảnh trong trình soạn thảo, với cùng alt text đó trong thanh bên của khối.",
+                "caption": "Thư viện media đặt alt text mặc định; khối Hình ảnh đặt alt text cho một vị trí cụ thể."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Tạo alt text bằng plugin AltVision",
+          "blocks": [
+            {
+              "p": "[AltVision – AI Alt Text Generator](https://wordpress.org/plugins/altvision-ai-alt-text-generator/) là plugin miễn phí trong thư mục WordPress.org. Plugin xem xét hình ảnh cùng các tiêu đề, đoạn văn và chú thích gần nó trên trang, nhờ đó phần mô tả phù hợp với vai trò của hình ảnh trong nội dung."
+            },
+            {
+              "ol": [
+                "Trong bảng tin (dashboard), vào Plugin → Cài mới, tìm **AltVision**, sau đó cài đặt và kích hoạt. Phiên bản miễn phí không cần khóa API.",
+                "Mở **Cài đặt → AltVision** để chọn ngôn ngữ mặc định cho alt text được tạo (hỗ trợ 31 ngôn ngữ) và chọn có dùng nội dung xung quanh trên trang làm ngữ cảnh hay không.",
+                "Trong thư viện media, mở một hình ảnh và nhấp **Generate Alt Text** (Tạo alt text). Trong trình soạn thảo khối, chọn một khối Hình ảnh và dùng **Generate alternative text** trong bảng Alt Text Generator ở thanh bên.",
+                "Đọc gợi ý và chỉnh sửa nếu cần — nội dung được lưu vào trường Văn bản thay thế của hình ảnh, giống như alt text bạn tự gõ."
+              ]
+            },
+            {
+              "p": "Plugin cũng hoạt động trong trình soạn thảo Elementor và với hình ảnh được phân phối qua CDN, miễn là URL của hình ảnh có thể truy cập công khai. Plugin hỗ trợ JPG, PNG, WebP, GIF và AVIF."
+            }
+          ]
+        },
+        {
+          "heading": "Sửa alt text cho toàn bộ thư viện media",
+          "blocks": [
+            {
+              "p": "AltVision thêm mục **Alt Text Manager** vào menu quản trị. Mục này liệt kê mọi hình ảnh kèm alt text hiện tại và một alt text đề xuất, cùng số lượng tổng tài nguyên, số đã có alt text và số còn thiếu."
+            },
+            {
+              "ul": [
+                "Nhấp **No Alt Text** để xem chính xác những hình ảnh nào cần xử lý.",
+                "Chọn hình ảnh, tạo alt text đề xuất, xem lại trong bảng và áp dụng những đề xuất bạn chấp nhận.",
+                "Các gói premium xử lý nhiều hình ảnh cùng lúc, kể cả toàn bộ thư viện, và có thể tự động tạo alt text khi hình ảnh được tải lên."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Giới hạn của bản miễn phí và bản premium",
+          "blocks": [
+            {
+              "p": "Plugin miễn phí tạo alt text cho 10 hình ảnh mỗi ngày, mỗi lần một ảnh. Bản premium nâng giới hạn lên 500 hình ảnh mỗi ngày, đồng thời bổ sung xử lý hàng loạt, tạo tự động khi tải lên và phong cách đầu ra tùy chỉnh. Bạn cũng có thể mua tín dụng (credit) mà không cần đăng ký gói."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Trường alt text trong WordPress nằm ở đâu?",
+          "a": "Trong thư viện media, mở một hình ảnh và dùng trường Văn bản thay thế trong phần chi tiết tập tin đính kèm. Trong trình soạn thảo khối, chọn khối Hình ảnh và tìm Văn bản thay thế trong thanh bên cài đặt khối."
+        },
+        {
+          "q": "Thay đổi alt text trong thư viện media có cập nhật các bài viết đã đăng không?",
+          "a": "Không. Khối Hình ảnh giữ nguyên alt text mà nó có tại thời điểm chèn ảnh. Hãy cập nhật khối trong từng bài viết, hoặc chèn lại hình ảnh."
+        },
+        {
+          "q": "WordPress có tự động tạo alt text được không?",
+          "a": "Bản thân WordPress thì không. Một plugin như AltVision sẽ tạo alt text dựa trên hình ảnh và nội dung xung quanh, có thể theo từng ảnh hoặc, với các gói premium, tự động khi tải lên và hàng loạt."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "wcag-alt-text-requirements",
+      "title": "Giải thích các yêu cầu về alt text trong WCAG",
+      "description": "Tiêu chí thành công 1.1.1 của WCAG yêu cầu gì về alt text cho hình ảnh: hình ảnh mang thông tin, trang trí, chức năng, hình ảnh chứa chữ và hình ảnh phức tạp, kèm ví dụ và các lỗi thường gặp.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Tiêu chí thành công 1.1.1 Nội dung phi văn bản (Mức A) của WCAG yêu cầu mọi hình ảnh truyền tải thông tin phải có văn bản thay thế phục vụ cùng mục đích. Hình ảnh trang trí phải được ẩn khỏi công nghệ hỗ trợ bằng thuộc tính alt rỗng (alt=\"\"). Quy định này giống nhau trong WCAG 2.1 và 2.2.",
+      "sections": [
+        {
+          "heading": "Tiêu chí thành công 1.1.1 nói gì",
+          "blocks": [
+            {
+              "p": "1.1.1 Nội dung phi văn bản là tiêu chí Mức A, mức cơ bản nhất về sự phù hợp với WCAG. Mọi nội dung phi văn bản hiển thị cho người dùng đều cần có văn bản thay thế phục vụ mục đích tương đương, trừ một vài ngoại lệ như nội dung trang trí, CAPTCHA và bài kiểm tra. Với hình ảnh trên web, văn bản thay thế gần như luôn là thuộc tính `alt`."
+            },
+            {
+              "p": "Các luật và tiêu chuẩn về khả năng tiếp cận có viện dẫn WCAG 2.1 hoặc 2.2 Mức AA — chẳng hạn EN 301 549 theo Đạo luật Hỗ trợ Tiếp cận Châu Âu (European Accessibility Act), và quy định ADA Title II của Bộ Tư pháp Hoa Kỳ — đều bao gồm 1.1.1, vì Mức AA bao gồm mọi tiêu chí Mức A."
+            }
+          ]
+        },
+        {
+          "heading": "Nên viết gì cho từng loại hình ảnh",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/wcag-image-types.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Năm loại hình ảnh và yêu cầu của WCAG 1.1.1 cho từng loại. Mang thông tin: mô tả những gì hình ảnh thể hiện. Trang trí: alt rỗng. Chức năng, như nút tìm kiếm: nói rõ nó làm gì. Chữ trong hình ảnh, như banner khuyến mãi: lặp lại nội dung chữ. Phức tạp, như biểu đồ: alt ngắn kèm dữ liệu trong trang.",
+                "caption": "Nên viết gì cho từng loại hình ảnh theo WCAG 1.1.1."
+              }
+            },
+            {
+              "ul": [
+                "**Hình ảnh mang thông tin** (ảnh chụp, hình minh họa bổ sung ý nghĩa): mô tả điều hình ảnh truyền tải trong ngữ cảnh. `alt=\"Các tình nguyện viên đang trồng cây dọc bờ sông\"`",
+                "**Hình ảnh trang trí** (đường phân cách, hoa văn nền, hình ảnh có nội dung đã có trong văn bản bên cạnh): dùng alt rỗng, `alt=\"\"`. Không được bỏ hẳn thuộc tính này.",
+                "**Hình ảnh chức năng** (hình ảnh là một liên kết hoặc một nút): mô tả hành động hoặc đích đến, không mô tả hình vẽ. Nút hình kính lúp dùng `alt=\"Tìm kiếm\"`; logo liên kết về trang chủ dùng `alt=\"Trang chủ AltVision\"`.",
+                "**Hình ảnh chứa chữ**: alt text chứa đúng những chữ đó. Hãy ưu tiên dùng chữ thật khi có thể — tiêu chí 1.4.5 Hình ảnh chứa chữ (AA) yêu cầu điều này.",
+                "**Hình ảnh phức tạp** (biểu đồ, sơ đồ, bản đồ): viết alt ngắn cho biết đó là hình ảnh gì và ý chính của nó, rồi đặt toàn bộ dữ liệu hoặc phần giải thích trong văn bản gần đó hoặc trong một bảng."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Các lỗi thường gặp",
+          "blocks": [
+            {
+              "ul": [
+                "**Thiếu thuộc tính alt.** Trình đọc màn hình thường quay sang đọc tên tệp, chẳng hạn “IMG gạch dưới 4021 chấm JPEG”.",
+                "**Alt text không khớp với mục đích,** chẳng hạn mô tả màu sắc của logo thay vì nêu tên công ty mà logo liên kết tới.",
+                "**Dùng tên tệp hoặc từ khóa làm alt text**, chẳng hạn `alt=\"hero-banner-final-v2\"` hoặc một danh sách thuật ngữ SEO.",
+                "**Cách diễn đạt thừa** như “hình ảnh của” hay “bức ảnh về” — trình đọc màn hình vốn đã thông báo rằng đó là hình ảnh.",
+                "**Lặp lại chú thích** nguyên văn trong alt, khiến người dùng trình đọc màn hình nghe nó hai lần."
+              ]
+            },
+            {
+              "p": "WCAG không quy định độ dài tối đa. Hãy giữ alt text đúng trọng tâm — thường là một câu — và chuyển phần giải thích dài hơn vào nội dung trang."
+            }
+          ]
+        },
+        {
+          "heading": "Cách kiểm tra một trang theo tiêu chí 1.1.1",
+          "blocks": [
+            {
+              "p": "Công cụ kiểm tra tự động có thể tìm ra hình ảnh không có thuộc tính alt, nhưng chỉ con người mới đánh giá được alt text có phục vụ cùng mục đích với hình ảnh hay không. Một quy trình thực tế là tìm tự động những ảnh còn thiếu, sau đó xem xét từng hình ảnh trong ngữ cảnh. [Cách tìm hình ảnh thiếu alt text trên trang web](/en/guides/find-missing-alt-text/) hướng dẫn cả hai bước."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "WCAG có bắt buộc alt text không?",
+          "a": "Có. Tiêu chí thành công 1.1.1 Nội dung phi văn bản (Mức A) yêu cầu văn bản thay thế cho mọi hình ảnh truyền tải thông tin, và alt rỗng (alt=\"\") cho hình ảnh trang trí."
+        },
+        {
+          "q": "Hình ảnh trang trí có nên có alt text không?",
+          "a": "Chúng nên có thuộc tính alt rỗng, alt=\"\", để trình đọc màn hình bỏ qua. Bỏ hẳn thuộc tính này là không đạt yêu cầu, vì khi đó nhiều trình đọc màn hình sẽ đọc tên tệp."
+        },
+        {
+          "q": "Theo WCAG, alt text nên dài bao nhiêu?",
+          "a": "WCAG không đặt giới hạn ký tự. Hãy viết đoạn văn bản ngắn nhất phục vụ cùng mục đích với hình ảnh, thường là một câu, và đặt phần mô tả dài hơn cho hình ảnh phức tạp ngay trong nội dung trang."
+        },
+        {
+          "q": "WCAG 2.2 có thay đổi quy định về alt text không?",
+          "a": "Không. Tiêu chí thành công 1.1.1 không thay đổi giữa WCAG 2.0, 2.1 và 2.2."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "how-to-write-good-alt-text",
+      "title": "Cách viết alt text tốt, kèm ví dụ",
+      "description": "Các quy tắc thực tế để viết alt text giúp ích cho người dùng trình đọc màn hình và tìm kiếm hình ảnh: nêu điều quan trọng trước, dựa vào ngữ cảnh, bỏ cụm “hình ảnh của”, kèm ví dụ trước và sau khi sửa.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Alt text tốt cho biết hình ảnh có ý nghĩa gì trên trang đó, chứ không liệt kê mọi thứ có trong ảnh. Hãy nêu chi tiết quan trọng trước, giữ độ dài khoảng một câu, dựa vào nội dung xung quanh để quyết định điều gì là quan trọng, và bỏ cụm “hình ảnh của”. Cùng một bức ảnh có thể cần alt text khác nhau trên những trang khác nhau.",
+      "sections": [
+        {
+          "heading": "Sáu quy tắc áp dụng cho hầu hết hình ảnh",
+          "blocks": [
+            {
+              "ol": [
+                "**Mô tả mục đích, không mô tả từng điểm ảnh.** Hãy tự hỏi: nếu hình ảnh biến mất, người đọc sẽ bỏ lỡ điều gì?",
+                "**Dựa vào ngữ cảnh.** Ảnh một chiếc sofa đỏ cần alt text khác nhau trên trang sản phẩm nội thất và trong bài viết về ánh sáng nội thất.",
+                "**Nêu điều quan trọng trước.** Người dùng trình đọc màn hình không thể đọc lướt, vì vậy hãy đặt chủ thể chính lên đầu.",
+                "**Viết ngắn gọn.** Thường là một câu. Phần giải thích dài nên đưa vào nội dung trang.",
+                "**Bỏ cụm “hình ảnh của” và “ảnh chụp”.** Chỉ ghi “Ảnh chụp màn hình”, “Hình minh họa” hay “Biểu đồ” khi bản thân định dạng đó có ý nghĩa.",
+                "**Viết lại chữ có trong ảnh.** Nếu hình ảnh chứa chữ mà người đọc cần, hãy đưa chữ đó vào alt."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/same-image-different-alt.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Một bức ảnh chiếc sofa đỏ với hai alt text khác nhau. Trên trang sản phẩm nội thất: “Sofa ba chỗ bọc nhung đỏ, tay vịn bo tròn”. Trong bài viết về ánh sáng: “Nắng chiều từ ô cửa sổ cao chiếu ngang qua chiếc sofa”.",
+                "caption": "Trang chứa hình ảnh quyết định alt text của nó nên nói gì."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Trước và sau",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Trang sản phẩm áo khoác đi mưa",
+                  "bad": "IMG_4021.jpg",
+                  "good": "Áo khoác đi mưa màu xanh navy, mũ trùm đội lên, chụp nghiêng để thấy khóa kéo chống thấm"
+                },
+                {
+                  "context": "Bài báo về một giải marathon thành phố",
+                  "bad": "Hình ảnh người đang chạy",
+                  "good": "Các vận động viên chạy qua cầu Västerbron trong giải Stockholm Marathon"
+                },
+                {
+                  "context": "Logo ở phần đầu trang, liên kết về trang chủ",
+                  "bad": "Logo hình tròn màu xanh",
+                  "good": "Trang chủ AltVision"
+                },
+                {
+                  "context": "Biểu đồ cột trong báo cáo quý",
+                  "bad": "Biểu đồ",
+                  "good": "Biểu đồ cột: số lượt đăng ký tăng đều mỗi tháng trong quý 3, từ 1.200 vào tháng 7 lên 2.050 vào tháng 9"
+                },
+                {
+                  "context": "Đường lượn sóng trang trí ngăn cách các phần",
+                  "bad": "Hình lượn sóng màu xanh",
+                  "good": "(để trống) alt=\"\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Alt text và SEO",
+          "blocks": [
+            {
+              "p": "Công cụ tìm kiếm dùng alt text để hiểu hình ảnh, nên alt text chính xác cũng giúp ích cho tìm kiếm hình ảnh. Hãy mô tả hình ảnh một cách tự nhiên và chỉ đưa vào từ khóa liên quan khi nó thực sự phù hợp — danh sách từ khóa gây khó chịu cho người dùng trình đọc màn hình và không giúp cải thiện thứ hạng."
+            },
+            {
+              "p": "AltVision cho phép bạn thêm từ khóa SEO tùy chỉnh trước khi tạo, và chỉ lồng chúng vào phần mô tả ở những chỗ đọc lên tự nhiên."
+            }
+          ]
+        },
+        {
+          "heading": "Viết alt text trên quy mô lớn",
+          "blocks": [
+            {
+              "p": "Trên một trang web thực tế, khó nhất là khối lượng. AltVision đọc từng hình ảnh cùng với các tiêu đề, đoạn văn và chú thích xung quanh — chính là ngữ cảnh mà các quy tắc trên yêu cầu bạn dựa vào — và viết bản nháp đầu tiên bằng bất kỳ ngôn ngữ nào trong số 31 ngôn ngữ. Hãy xem lại các gợi ý — mục tiêu là có một bản nháp tốt chỉ trong vài giây, còn con người quyết định nội dung nào được đăng."
+            },
+            {
+              "p": "Xem [cách thêm alt text trong WordPress](/en/guides/how-to-add-alt-text-in-wordpress/), hoặc dùng thử công cụ tạo alt text trên [trang chủ AltVision](/en/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Thế nào là alt text tốt?",
+          "a": "Alt text tốt truyền tải ý nghĩa của hình ảnh trên trang đó, nêu chi tiết quan trọng nhất trước, dài khoảng một câu và không bắt đầu bằng “hình ảnh của”."
+        },
+        {
+          "q": "Alt text có nên chứa từ khóa SEO không?",
+          "a": "Chỉ khi từ khóa mô tả hình ảnh một cách tự nhiên. Alt text trước hết dành cho con người; nhồi nhét từ khóa khiến trải nghiệm của người dùng trình đọc màn hình tệ hơn và không giúp ích cho tìm kiếm."
+        },
+        {
+          "q": "AI có viết được alt text không?",
+          "a": "Có. Các công cụ như AltVision phân tích hình ảnh và văn bản xung quanh để soạn alt text phù hợp với ngữ cảnh. Tuy vậy, vẫn nên có người xem lại, đặc biệt với những hình ảnh có mục đích không rõ ràng."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "find-missing-alt-text",
+      "title": "Cách tìm hình ảnh thiếu alt text trên trang web",
+      "description": "Tìm hình ảnh không có alt text trên bất kỳ trang web nào bằng một tiện ích trình duyệt miễn phí hoặc một dòng lệnh kiểm tra trong console, sau đó tạo và xem lại nội dung thay thế.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Để tìm hình ảnh thiếu alt text, hãy chạy một lệnh kiểm tra nhanh trong console của trình duyệt, hoặc cài tiện ích AltVision miễn phí cho Chrome hoặc Firefox. Tiện ích đánh dấu mọi hình ảnh trên trang kèm alt text của nó và gắn cờ những ảnh không có alt text. Nhấp vào một ảnh bị gắn cờ sẽ tạo ra một mô tả gợi ý.",
+      "sections": [
+        {
+          "heading": "Kiểm tra nhanh trong console của trình duyệt",
+          "blocks": [
+            {
+              "p": "Mở trang, nhấn F12 (hoặc Cmd+Option+I trên máy Mac) để mở công cụ dành cho nhà phát triển, rồi chạy lệnh sau trong tab Console:"
+            },
+            {
+              "code": "document.querySelectorAll('img:not([alt])')"
+            },
+            {
+              "p": "Lệnh này liệt kê mọi `<img>` không có thuộc tính alt. Hình ảnh có `alt=\"\"` sẽ không được liệt kê, vì alt rỗng là đúng với hình ảnh trang trí — hãy kiểm tra những ảnh đó bằng mắt."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/find-missing-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Một trang blog có ba hình ảnh. Hai ảnh đạt: một ảnh có alt text mô tả và một ảnh có alt rỗng vì mang tính trang trí. Ảnh ở giữa không có thuộc tính alt và bị gắn cờ “Missing alt”. Bên dưới, console của trình duyệt chạy lệnh kiểm tra và tìm thấy 1 hình ảnh không có alt.",
+                "caption": "Lệnh kiểm tra trong console liệt kê những hình ảnh không có thuộc tính alt, nhưng không liệt kê hình ảnh trang trí có alt rỗng."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Kiểm tra bất kỳ trang nào bằng tiện ích AltVision",
+          "blocks": [
+            {
+              "ol": [
+                "Cài AltVision từ [Chrome Web Store](https://chromewebstore.google.com/detail/altvision-ai-alt-text-acc/iogpbgncdhijknmmhkllijfaioecfcoa) hoặc [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/alt-vision/).",
+                "Mở trang bạn muốn kiểm tra và nhấp vào nút AltVision trên thanh công cụ.",
+                "Bật **Enable alt text tooltips** (bật tooltip hiển thị alt text). Mỗi hình ảnh sẽ hiển thị alt text của nó; ảnh không có alt text sẽ hiển thị **No alt text – click to generate**.",
+                "Nhấp vào một ảnh bị gắn cờ để tạo gợi ý dựa trên hình ảnh và văn bản bên cạnh, rồi sao chép vào CMS của bạn. Việc tạo alt text cần giấy phép premium, tín dụng (credit) hoặc khóa API OpenAI hay Claude của riêng bạn; bản thân các công cụ kiểm tra thì miễn phí."
+              ]
+            },
+            {
+              "p": "Tiện ích chỉ thay đổi những gì bạn thấy trong trình duyệt của chính mình; bản thân trang web không bị tác động. Không có gì được gửi đi đâu cho đến khi bạn nhấp để tạo alt text cho một hình ảnh."
+            },
+            {
+              "p": "**Batch Alt Text Manager** (trình quản lý alt text hàng loạt) liệt kê các hình ảnh trên trang để bạn chọn, tạo alt text cho chúng cùng lúc và xem lại kết quả cạnh nhau. Bản miễn phí hiển thị năm hình ảnh đầu tiên; bản premium hiển thị tất cả."
+            }
+          ]
+        },
+        {
+          "heading": "Tiện thể kiểm tra luôn những phần còn lại",
+          "blocks": [
+            {
+              "p": "Thiếu alt text hiếm khi là vấn đề duy nhất. Cùng tiện ích này có sẵn công cụ cho các bước kiểm tra phổ biến khác:"
+            },
+            {
+              "ul": [
+                "**Show ARIA attributes** để xem các nhãn mà trình đọc màn hình đọc lên cho nút và liên kết.",
+                "**Highlight Headers** để kiểm tra cấu trúc tiêu đề có hợp lý không.",
+                "**Focus Finder** và **Tab order** để theo dõi đường điều hướng bằng bàn phím trên trang.",
+                "**Vision Simulator** để xem trước trang với tình trạng mù màu đỏ (protanopia), mù màu lục (deuteranopia), mù màu lam (tritanopia), mù màu hoàn toàn (achromatopsia), nhìn mờ hoặc thị lực kém.",
+                "**Contrast Ratio Checker** có công cụ hút màu, đánh giá theo mức AA và AAA của WCAG cho chữ thường và chữ lớn."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Khắc phục tận gốc",
+          "blocks": [
+            {
+              "p": "Nếu trang web chạy trên WordPress, hãy sửa alt text tại nơi nó được lưu trữ thay vì sửa từng trang — xem [cách thêm alt text trong WordPress](/en/guides/how-to-add-alt-text-in-wordpress/). Để biết mỗi hình ảnh nên nói gì, xem [cách viết alt text tốt](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Làm sao để tìm hình ảnh không có alt text?",
+          "a": "Chạy document.querySelectorAll('img:not([alt])') trong console của trình duyệt, hoặc cài tiện ích AltVision và bật tooltip alt text, tính năng này sẽ gắn cờ mọi hình ảnh không có alt text."
+        },
+        {
+          "q": "Thuộc tính alt rỗng có giống với thiếu alt text không?",
+          "a": "Không. alt=\"\" chủ ý đánh dấu hình ảnh là trang trí để trình đọc màn hình bỏ qua. Thiếu thuộc tính alt là một lỗi, và trình đọc màn hình có thể đọc tên tệp thay vào đó."
+        },
+        {
+          "q": "Tiện ích AltVision có miễn phí không?",
+          "a": "Có, các công cụ kiểm tra — tooltip alt text, thuộc tính ARIA, tiêu đề, tiêu điểm và thứ tự tab, trình mô phỏng thị lực và công cụ kiểm tra độ tương phản — đều miễn phí. Việc tạo alt text sử dụng giấy phép premium, tín dụng trả trước hoặc khóa API OpenAI hay Claude của riêng bạn."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "decorative-images-empty-alt-text",
+      "title": "Hình ảnh trang trí: khi nào nên để trống alt text",
+      "description": "Khi nào hình ảnh nên có alt=\"\" thay vì một đoạn mô tả, cách phân biệt hình ảnh trang trí với hình ảnh mang thông tin, và cách đánh dấu chúng trong HTML và WordPress.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Một hình ảnh mang tính trang trí khi bỏ nó đi cũng không mất thông tin gì. Hãy cho nó thuộc tính alt rỗng (`alt=\"\"`) để trình đọc màn hình bỏ qua. Đừng bao giờ bỏ hẳn thuộc tính này: khi hoàn toàn không có alt, nhiều trình đọc màn hình sẽ đọc tên tệp thay vào đó.",
+      "sections": [
+        {
+          "heading": "Trang trí hay mang thông tin?",
+          "blocks": [
+            {
+              "p": "Hãy đặt một câu hỏi: **nếu hình ảnh này biến mất, người đọc có bỏ lỡ điều gì không?** Nếu không, đó là hình ảnh trang trí. Nếu nó bổ sung thông tin, dẫn dắt cho nội dung văn bản hoặc thực hiện một hành động khi được nhấp vào, nó cần được mô tả."
+            },
+            {
+              "ul": [
+                "**Trang trí:** họa tiết nền, đường phân cách và hoa văn, ảnh stock chỉ để tạo không khí, biểu tượng đặt cạnh nhãn văn bản vốn đã nói cùng một điều.",
+                "**Mang thông tin:** ảnh sản phẩm, biểu đồ, ảnh chụp màn hình minh họa một bước, ảnh là chủ đề của bài viết, mọi hình ảnh chứa chữ mà người đọc cần.",
+                "**Chức năng:** hình ảnh là nội dung duy nhất của một liên kết hoặc nút. Alt text của nó mô tả liên kết dẫn tới đâu hoặc nút làm gì. Nếu liên kết hoặc nút đó cũng có văn bản hiển thị nói cùng một điều, hình ảnh không bổ sung gì và có thể dùng `alt=\"\"`."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/decorative-decision-tree.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Cây quyết định. Hình ảnh có phải là nội dung duy nhất của một liên kết hoặc nút không? Nếu có, hãy mô tả nó dẫn tới đâu hoặc làm gì. Nếu không: người đọc có bỏ lỡ điều gì nếu hình ảnh biến mất không? Nếu có, hãy mô tả những gì nó thể hiện. Nếu không, đó là hình ảnh trang trí: dùng alt=\"\".",
+                "caption": "Hai câu hỏi quyết định hình ảnh cần mô tả hay cần alt rỗng."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Alt rỗng và thiếu alt",
+          "blocks": [
+            {
+              "p": "Hai trường hợp này trông giống nhau nhưng hoạt động rất khác nhau:"
+            },
+            {
+              "code": "<!-- Trang trí: trình đọc màn hình bỏ qua -->\n<img src=\"wave.svg\" alt=\"\">\n\n<!-- Thiếu alt: nhiều trình đọc màn hình đọc thành \"wave chấm s v g\" -->\n<img src=\"wave.svg\">"
+            },
+            {
+              "p": "Alt rỗng là một quyết định có chủ ý. Thiếu alt là một lỗi mà các công cụ kiểm tra tự động sẽ báo theo tiêu chí thành công 1.1.1 của WCAG."
+            },
+            {
+              "p": "Ảnh nền thuần CSS vốn đã được công nghệ hỗ trợ bỏ qua, nên hoàn toàn không cần alt. Với SVG nội tuyến dùng để trang trí, hãy thêm `aria-hidden=\"true\"`."
+            }
+          ]
+        },
+        {
+          "heading": "Những trường hợp khó",
+          "blocks": [
+            {
+              "ul": [
+                "**Biểu tượng kèm nhãn văn bản** (biểu tượng điện thoại cạnh dòng “Gọi cho chúng tôi”): trang trí, `alt=\"\"`. Mô tả nó sẽ khiến trình đọc màn hình nói cùng một điều hai lần.",
+                "**Nút chỉ có biểu tượng** (kính lúp dùng để gửi tìm kiếm): chức năng. Dùng `alt=\"Tìm kiếm\"`, chứ không phải “kính lúp”.",
+                "**Ảnh tiêu đề lớn (hero) của bài blog:** thường là trang trí. Nếu ảnh thể hiện điều mà bài viết bàn đến, hãy mô tả điều đó.",
+                "**Hình ảnh có chú thích đã mô tả nó:** nếu chú thích nói hết những gì hình ảnh thể hiện, `alt=\"\"` giúp tránh đọc cùng một nội dung hai lần. Nếu hình ảnh thể hiện nhiều hơn những gì chú thích nói, hãy viết alt text cho phần chú thích còn thiếu."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Đánh dấu hình ảnh trang trí trong WordPress",
+          "blocks": [
+            {
+              "p": "Trong WordPress, để trống trường **Văn bản thay thế** trong thư viện media hoặc trong khối hình ảnh sẽ xuất ra `alt=\"\"`, đúng với hình ảnh trang trí. Rủi ro là một trường trống trông giống hệt nhau, dù ai đó đã quyết định hình ảnh là trang trí hay chỉ đơn giản là quên điền."
+            },
+            {
+              "p": "[Plugin AltVision cho WordPress](/en/guides/how-to-add-alt-text-in-wordpress/) liệt kê mọi hình ảnh chưa có alt text, để bạn rà soát chúng một lượt, mô tả những hình ảnh mang thông tin và cố ý để trống những hình ảnh trang trí."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hình ảnh trang trí nên có alt text như thế nào?",
+          "a": "Một thuộc tính alt rỗng: alt=\"\". Điều này báo cho trình đọc màn hình bỏ qua hình ảnh. Đừng xóa thuộc tính này, và đừng ghi “trang trí” hay “khoảng trắng” vào đó."
+        },
+        {
+          "q": "Alt text rỗng có ảnh hưởng xấu đến SEO không?",
+          "a": "Không. Hình ảnh trang trí không mang ý nghĩa, nên công cụ tìm kiếm chẳng được lợi gì khi chúng được mô tả. Hãy dồn công sức mô tả cho những hình ảnh quan trọng."
+        },
+        {
+          "q": "Hình ảnh trong liên kết có bao giờ là trang trí không?",
+          "a": "Chỉ khi liên kết đó cũng chứa văn bản cho biết nó dẫn tới đâu. Nếu hình ảnh là nội dung duy nhất của liên kết, alt text của nó phải mô tả đích đến của liên kết."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-for-seo",
+      "title": "Alt text cho SEO: điều gì thực sự giúp ích cho tìm kiếm hình ảnh",
+      "description": "Công cụ tìm kiếm dùng alt text như thế nào, cách đưa từ khóa vào mà không nhồi nhét, và vì sao alt text viết cho con người cũng chính là alt text xếp hạng tốt trong tìm kiếm hình ảnh.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Google dùng alt text, cùng với nội dung trang xung quanh hình ảnh, để hiểu hình ảnh thể hiện điều gì. Alt text chính xác, cụ thể giúp hình ảnh xếp hạng trong tìm kiếm hình ảnh và có thể giúp ích cho cả trang. Danh sách từ khóa thì không có tác dụng, lại còn khiến trang tệ hơn với người dùng trình đọc màn hình.",
+      "sections": [
+        {
+          "heading": "Công cụ tìm kiếm dùng alt text như thế nào",
+          "blocks": [
+            {
+              "p": "Hướng dẫn về hình ảnh của Google cho biết họ dùng alt text, cùng với thị giác máy tính và nội dung trang, để hiểu một hình ảnh. Alt text là một trong những tín hiệu văn bản mạnh nhất gắn với một hình ảnh cụ thể. Điều này quan trọng nhất khi chính hình ảnh là thứ người dùng tìm kiếm: sản phẩm, công thức nấu ăn, địa điểm, sơ đồ."
+            },
+            {
+              "p": "Alt text không phải là lối tắt để nâng thứ hạng của cả trang. Nó có ích khi giúp trang rõ ràng hơn, và phát huy tác dụng tốt nhất trên trang có phần văn bản vốn đã nói về cùng chủ đề."
+            }
+          ]
+        },
+        {
+          "heading": "Dùng từ khóa mà không nhồi nhét",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/seo-keywords-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Hai alt text cho một bức ảnh bánh sô-cô-la. Bị đánh dấu sai: một danh sách từ khóa, “bánh chay, bánh sô-cô-la, công thức bánh sô-cô-la thuần chay ngon nhất, bánh dễ làm”. Được đánh dấu đúng: “Miếng bánh sô-cô-la thuần chay phủ ganache đậm và mâm xôi tươi”, với cụm từ “bánh sô-cô-la thuần chay” được tô sáng.",
+                "caption": "Từ khóa nằm vừa vặn một cách tự nhiên vì nó mô tả đúng thứ có trong ảnh."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Trang công thức bánh sô-cô-la thuần chay",
+                  "bad": "bánh chay, bánh sô-cô-la, công thức bánh sô-cô-la thuần chay ngon nhất, bánh dễ làm",
+                  "good": "Miếng bánh sô-cô-la thuần chay phủ ganache đậm và mâm xôi tươi"
+                },
+                {
+                  "context": "Trang sản phẩm giày chạy địa hình",
+                  "bad": "giày",
+                  "good": "Giày chạy địa hình màu cam với đế cao su có gai sâu, nhìn từ bên hông"
+                },
+                {
+                  "context": "Bài blog về khu phố cổ Stockholm",
+                  "bad": "du lịch Stockholm khách sạn Stockholm Gamla Stan",
+                  "good": "Con phố lát đá cuội hẹp ở Gamla Stan, Stockholm, hai bên là những tòa nhà màu vàng đất"
+                }
+              ]
+            },
+            {
+              "p": "Các phiên bản tốt hơn dùng đúng những từ người tìm kiếm sẽ gõ (“bánh sô-cô-la thuần chay”, “giày chạy địa hình”, “Gamla Stan”) vì chúng thực sự mô tả hình ảnh. Đó chính là phép thử: **một từ khóa chỉ nên có trong alt text nếu nó đúng với hình ảnh.**"
+            }
+          ]
+        },
+        {
+          "heading": "Các yếu tố SEO hình ảnh còn lại",
+          "blocks": [
+            {
+              "ul": [
+                "**Tên tệp mang tính mô tả:** `orange-trail-running-shoe.webp`, chứ không phải `IMG_4021.webp`.",
+                "**Đặt hình ảnh gần văn bản liên quan:** tiêu đề và chú thích cạnh hình ảnh cũng được dùng để hiểu hình ảnh đó.",
+                "**Dùng phần tử `<img>` thực sự** cho hình ảnh nội dung. Ảnh nền CSS không được lập chỉ mục như hình ảnh.",
+                "**Phân phối định dạng hiện đại với kích thước hợp lý** (WebP hoặc AVIF), và đặt chiều rộng, chiều cao để trang không bị xô lệch khi tải.",
+                "**Liệt kê các hình ảnh quan trọng trong sitemap**, hoặc đảm bảo chúng có thể truy cập được từ những trang mà công cụ tìm kiếm thu thập dữ liệu được."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Thêm từ khóa với AltVision",
+          "blocks": [
+            {
+              "p": "AltVision cho phép bạn thêm từ khóa SEO của riêng mình trước khi tạo alt text. Công cụ chỉ lồng chúng vào phần mô tả ở những chỗ phù hợp với hình ảnh, nhờ đó bạn có alt text đọc lên tự nhiên với người dùng trình đọc màn hình mà vẫn dùng những thuật ngữ bạn quan tâm. Xem [cách viết alt text tốt](/en/guides/how-to-write-good-alt-text/) để biết các quy tắc mà công cụ tuân theo."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Alt text có giúp ích cho SEO không?",
+          "a": "Có, chủ yếu cho tìm kiếm hình ảnh. Google dùng alt text cùng với nội dung trang xung quanh để hiểu hình ảnh. Nó có ích nhất trên những trang mà hình ảnh chính là thứ người dùng tìm kiếm, như sản phẩm và công thức nấu ăn."
+        },
+        {
+          "q": "Alt text cho SEO nên dài bao nhiêu?",
+          "a": "Đủ dài để mô tả hình ảnh chính xác, thường là một câu khoảng 125 ký tự hoặc ít hơn. Văn bản dài hơn không được thưởng điểm, lại còn gây mệt mỏi khi nghe."
+        },
+        {
+          "q": "Nhồi nhét từ khóa vào alt text có bị phạt không?",
+          "a": "Chính sách về spam của Google có liệt kê hành vi nhồi nhét từ khóa, và hướng dẫn về hình ảnh của Google cảnh báo việc lấp đầy thuộc tính alt bằng từ khóa. Tốt nhất là bị bỏ qua; tệ nhất là ảnh hưởng xấu đến cách trang được đánh giá, và nó luôn gây hại cho người dùng trình đọc màn hình."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-product-images",
+      "title": "Alt text cho ảnh sản phẩm trong cửa hàng trực tuyến",
+      "description": "Cách viết alt text cho ảnh sản phẩm thương mại điện tử và WooCommerce: nên đưa gì vào, xử lý thư viện ảnh và biến thể ra sao, và làm thế nào để phủ hết cả danh mục sản phẩm.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Alt text của ảnh sản phẩm nên cho người mua không nhìn thấy ảnh biết những gì họ sẽ nắm được từ bức ảnh: sản phẩm là gì, và những chi tiết mà ảnh thể hiện, như màu sắc, chất liệu, góc chụp hay sản phẩm khi đang sử dụng. Mỗi ảnh trong thư viện ảnh nên nói rõ điểm khác biệt của riêng bức ảnh đó.",
+      "sections": [
+        {
+          "heading": "Nên đưa gì vào",
+          "blocks": [
+            {
+              "ol": [
+                "**Loại và tên sản phẩm,** ngắn gọn: “Áo sơ mi vải lanh”, chứ không phải toàn bộ tên trong danh mục kèm mã SKU.",
+                "**Điều bức ảnh này thể hiện** mà các ảnh khác không có: mặt sau, cận cảnh đường may, người mẫu đang mặc, đặt cạnh máy tính xách tay để so kích thước.",
+                "**Các đặc điểm nhìn thấy được mà người mua quan tâm:** màu sắc, hoa văn, chất liệu, độ hoàn thiện bề mặt.",
+                "**Chữ có trên sản phẩm** nếu quan trọng, chẳng hạn khẩu hiệu in trên áo hoặc nhãn mác."
+              ]
+            },
+            {
+              "p": "Bỏ qua giá, “mua ngay” và bất cứ thứ gì không có trong ảnh. Những thông tin đó thuộc về phần văn bản của trang."
+            }
+          ]
+        },
+        {
+          "heading": "Thư viện ảnh và biến thể",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/product-gallery-alt-text.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Bốn ảnh trong thư viện ảnh của một chiếc bàn ăn gỗ sồi, mỗi ảnh có alt text riêng: mặt trước, “Bàn ăn gỗ sồi nguyên khối, nhìn từ phía trước, đủ chỗ cho sáu người”; cận cảnh, “Mặt bàn gỗ sồi phủ dầu, lộ rõ vân gỗ tự nhiên”; tỷ lệ, “Bàn có đặt một chiếc máy tính xách tay để so kích thước”; khi sử dụng, “Bàn bày sẵn bữa tối với bốn người đang ngồi”.",
+                "caption": "Mỗi ảnh trong thư viện ảnh mô tả điều mà bức ảnh đó bổ sung."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Ảnh 1/4 trong thư viện ảnh, mặt trước",
+                  "bad": "Bàn ăn gỗ sồi",
+                  "good": "Bàn ăn gỗ sồi nguyên khối, chân vuốt thon, nhìn từ phía trước, đủ chỗ cho sáu người"
+                },
+                {
+                  "context": "Ảnh 2/4 trong thư viện ảnh, cận cảnh",
+                  "bad": "Bàn ăn gỗ sồi",
+                  "good": "Cận cảnh mặt bàn gỗ sồi phủ dầu, lộ rõ vân gỗ tự nhiên"
+                },
+                {
+                  "context": "Ô mẫu màu của biến thể",
+                  "bad": "Mẫu màu",
+                  "good": "Xanh xô thơm"
+                },
+                {
+                  "context": "Ảnh phong cách sống",
+                  "bad": "Gia đình hạnh phúc",
+                  "good": "Bàn ăn gỗ sồi bày sẵn bữa tối trong căn bếp sáng sủa, có bốn người đang ngồi"
+                }
+              ]
+            },
+            {
+              "p": "Dùng alt text giống hệt nhau cho mọi ảnh trong thư viện ảnh là một trong những lỗi phổ biến nhất trên trang sản phẩm. Người dùng trình đọc màn hình nghe cùng một câu bốn lần mà không biết thêm được điều gì mới."
+            }
+          ]
+        },
+        {
+          "heading": "Phủ hết cả danh mục sản phẩm",
+          "blocks": [
+            {
+              "p": "Các cửa hàng thường có hàng nghìn hình ảnh, nhiều ảnh do nhà cung cấp tải lên mà hoàn toàn không có alt text. Hãy làm theo thứ tự sau:"
+            },
+            {
+              "ol": [
+                "Ảnh sản phẩm chính của những sản phẩm bán chạy nhất.",
+                "Các ảnh sản phẩm chính còn lại.",
+                "Ảnh trong thư viện ảnh, bắt đầu từ những góc chụp thể hiện chi tiết mà phần mô tả không nhắc đến.",
+                "Banner danh mục và hình ảnh tiếp thị."
+              ]
+            },
+            {
+              "p": "Trong WooCommerce, ảnh sản phẩm là những hình ảnh bình thường trong thư viện media của WordPress, nên [plugin AltVision cho WordPress](/en/guides/how-to-add-alt-text-in-wordpress/) có thể tìm những ảnh thiếu alt text và soạn mô tả cho chúng. Plugin đọc ngữ cảnh xung quanh từng hình ảnh, nên ảnh sản phẩm sẽ có alt text phù hợp với sản phẩm. Bản premium bổ sung xử lý hàng loạt cho các thư viện lớn. Hãy xem lại các bản nháp trước khi đăng."
+            }
+          ]
+        },
+        {
+          "heading": "Vì sao điều này quan trọng với cửa hàng",
+          "blocks": [
+            {
+              "p": "Trang sản phẩm có khả năng tiếp cận giờ đây là yêu cầu pháp lý đối với nhiều cửa hàng trực tuyến tại EU theo [Đạo luật Hỗ trợ Tiếp cận Châu Âu (European Accessibility Act)](/en/guides/european-accessibility-act-images/). Alt text mô tả rõ ràng cũng giúp ảnh sản phẩm xuất hiện trong tìm kiếm hình ảnh, nơi người mua thường bắt đầu."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Alt text của sản phẩm có nên ghi thương hiệu và mẫu mã không?",
+          "a": "Hãy ghi khi chúng giúp nhận biết thứ có trong ảnh, nhưng giữ ngắn gọn. Tên đầy đủ của sản phẩm đã có trên trang, nên alt text không cần lặp lại toàn bộ."
+        },
+        {
+          "q": "Ảnh thu nhỏ có cần alt text không?",
+          "a": "Nếu ảnh thu nhỏ là một liên kết hoặc nút mở ra ảnh lớn hơn, alt text của nó nên cho biết nó mở ảnh nào, ví dụ “Mặt sau”. Nếu cùng hình ảnh đó xuất hiện ngay bên cạnh với alt text, ảnh thu nhỏ chỉ cần mô tả điểm khác biệt."
+        },
+        {
+          "q": "Có thể dùng tên sản phẩm làm alt text cho mọi ảnh không?",
+          "a": "Như vậy vẫn tốt hơn là không có gì, nhưng khi đó mọi ảnh trong thư viện ảnh đều nghe giống nhau. Hãy bổ sung điểm khác biệt mà từng ảnh thể hiện."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-charts-and-graphs",
+      "title": "Alt text cho biểu đồ, đồ thị và infographic",
+      "description": "Cách mô tả biểu đồ, đồ thị, sơ đồ và infographic cho người dùng trình đọc màn hình: alt text ngắn nêu ý chính, kèm phần mô tả dài hơn hoặc bảng dữ liệu.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Alt text của biểu đồ nên nêu ý chính, chứ không đọc ra từng con số. Hãy cho biết đó là loại biểu đồ gì, đo lường điều gì và cho thấy điều gì. Sau đó đặt toàn bộ dữ liệu ở nơi mọi người đều xem được, chẳng hạn một bảng hoặc một đoạn văn ngay cạnh biểu đồ.",
+      "sections": [
+        {
+          "heading": "Hai lớp: alt ngắn và mô tả dài",
+          "blocks": [
+            {
+              "p": "Hình ảnh phức tạp cần hai thứ:"
+            },
+            {
+              "ol": [
+                "**Alt text ngắn** nêu ý chính trong một hoặc hai câu.",
+                "**Toàn bộ chi tiết** ngay trong nội dung trang, dưới dạng bảng dữ liệu, danh sách hoặc đoạn văn. Điều này cũng giúp những người đọc nhìn thấy được nhưng muốn biết con số chính xác."
+              ]
+            },
+            {
+              "p": "Hãy liên kết hai phần nếu chúng nằm cách xa nhau. `aria-describedby` có thể trỏ hình ảnh tới phần mô tả dài, nhưng văn bản hiển thị trên trang thì ai cũng dùng được, vì vậy nên ưu tiên cách đó."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/chart-alt-text-layers.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Một biểu đồ cột về số lượt đăng ký trong quý 3, bên cạnh là hai lớp văn bản của nó. Alt text ngắn: “Biểu đồ cột: số lượt đăng ký tăng đều mỗi tháng trong quý 3, từ 1.200 vào tháng 7 lên 2.050 vào tháng 9”. Dữ liệu trong trang, dưới dạng bảng: tháng 7 là 1.200, tháng 8 là 1.600, tháng 9 là 2.050.",
+                "caption": "Alt text ngắn nêu ý chính; bảng trong trang cung cấp các con số."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Ví dụ theo loại biểu đồ",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Biểu đồ đường trong báo cáo thường niên",
+                  "bad": "Biểu đồ đường về doanh thu",
+                  "good": "Biểu đồ đường: doanh thu tăng mỗi năm từ 2021 đến 2025, từ 1,2 triệu € lên 3,4 triệu €, tăng mạnh nhất vào năm 2024"
+                },
+                {
+                  "context": "Biểu đồ tròn về câu trả lời khảo sát",
+                  "bad": "Biểu đồ tròn thể hiện kết quả",
+                  "good": "Biểu đồ tròn: 62% người trả lời dùng trình đọc màn hình hằng ngày, 23% hằng tuần và 15% hiếm khi dùng"
+                },
+                {
+                  "context": "Sơ đồ quy trình",
+                  "bad": "Sơ đồ",
+                  "good": "Sơ đồ quy trình xuất bản: soạn nháp, duyệt, kiểm tra khả năng tiếp cận, rồi xuất bản. Các bước chi tiết được mô tả bên dưới."
+                },
+                {
+                  "context": "Infographic có nhiều số liệu thống kê",
+                  "bad": "Infographic về khả năng tiếp cận",
+                  "good": "Infographic: những thông tin chính về khả năng tiếp cận web. Phiên bản văn bản nằm ngay sau hình ảnh."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Danh sách kiểm tra cho mọi biểu đồ",
+          "blocks": [
+            {
+              "ul": [
+                "Nêu loại biểu đồ khi điều đó có ích: đường, cột, tròn, bản đồ.",
+                "Nêu đại lượng được đo và khoảng thời gian.",
+                "Nêu kết luận mà biểu đồ được dùng để minh chứng.",
+                "Nhắc đến các giá trị ngoại lệ hoặc điểm chuyển hướng mà văn bản có đề cập.",
+                "Đừng chỉ dựa vào màu sắc, cả trong biểu đồ lẫn trong phần mô tả. “Đường màu đỏ” chẳng có ý nghĩa gì với người không nhìn thấy nó."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Biểu đồ dạng ảnh so với HTML thực",
+          "blocks": [
+            {
+              "p": "Biểu đồ được tạo bằng HTML hoặc SVG, có chữ nằm trong mã, có thể được trình đọc màn hình đọc trực tiếp. Ảnh chụp màn hình của biểu đồ thì không, nên alt text và phần mô tả bên cạnh phải đảm nhận toàn bộ việc truyền tải thông tin. Biểu đồ xuất từ bảng tính và bản trình chiếu gần như luôn là ảnh chụp màn hình."
+            },
+            {
+              "p": "AltVision đọc hình ảnh cùng với văn bản xung quanh, nên có thể soạn một mô tả biểu đồ ngắn khớp với luận điểm của bài viết. Hãy đối chiếu mọi con số trong đó với dữ liệu gốc. Về các quy tắc chung, xem [cách viết alt text tốt](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Alt text cho biểu đồ có thể dài bao nhiêu?",
+          "a": "Giữ phần alt ở mức một hoặc hai câu nêu ý chính. Đưa chi tiết vào nội dung trang, dưới dạng bảng hoặc đoạn văn, thay vì viết một thuộc tính alt rất dài mà người dùng không thể đọc lướt hay sao chép."
+        },
+        {
+          "q": "Còn thuộc tính longdesc thì sao?",
+          "a": "Thuộc tính longdesc đã lỗi thời trong HTML và ít được hỗ trợ. Thay vào đó, hãy dùng văn bản hiển thị trên trang, liên kết tới phiên bản văn bản, hoặc aria-describedby."
+        },
+        {
+          "q": "Biểu đồ có thuộc phạm vi của WCAG 1.1.1 không?",
+          "a": "Có. Biểu đồ là nội dung phi văn bản, nên cần một văn bản thay thế phục vụ cùng mục đích. Với biểu đồ, điều đó thường có nghĩa là một bản tóm tắt ngắn kèm dữ liệu."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-vs-caption-vs-title",
+      "title": "Alt text, chú thích và thuộc tính title khác nhau thế nào",
+      "description": "Sự khác nhau giữa alt text, chú thích hình ảnh và thuộc tính title, ai nhìn thấy từng loại, và nên dùng loại nào cho khả năng tiếp cận và SEO.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Alt text thay thế hình ảnh cho những người không nhìn thấy nó. Chú thích là văn bản hiển thị, bổ sung cho hình ảnh và dành cho tất cả mọi người. Thuộc tính title là chú giải hiện ra khi di chuột (tooltip) mà hầu hết mọi người không bao giờ thấy. Hãy dùng alt text cho mọi hình ảnh có ý nghĩa, thêm chú thích khi mọi người đều cần ngữ cảnh, và đừng dựa vào title.",
+      "sections": [
+        {
+          "heading": "Đặt cạnh nhau để so sánh",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/alt-caption-title.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Một bức ảnh có chú thích bên dưới và một tooltip hiện khi di chuột. Các nhãn giải thích từng loại: alt được trình đọc màn hình đọc lên và thay thế hình ảnh; chú thích hiển thị với mọi người; tooltip của title chỉ xuất hiện khi di chuột, không xuất hiện trên màn hình cảm ứng hay khi dùng bàn phím.",
+                "caption": "Alt text, chú thích và thuộc tính title đến với những nhóm người khác nhau."
+              }
+            },
+            {
+              "ul": [
+                "**Alt text (`alt`)** — được trình đọc màn hình đọc lên, hiển thị khi hình ảnh không tải được, được công cụ tìm kiếm sử dụng. Mục đích: hình ảnh thể hiện gì hoặc có chức năng gì.",
+                "**Chú thích (`<figcaption>`)** — hiển thị với mọi người và được trình đọc màn hình đọc lên. Mục đích: bổ sung ngữ cảnh, ghi nguồn hoặc nhận xét về hình ảnh.",
+                "**Thuộc tính title (`title`)** — một tooltip hiện khi di chuột. Không hiển thị trên màn hình cảm ứng hay với người dùng bàn phím, và được trình đọc màn hình đọc không nhất quán. Mục đích: hiếm khi là công cụ phù hợp."
+              ]
+            },
+            {
+              "code": "<figure>\n  <img src=\"bridge.jpg\"\n       alt=\"Các vận động viên chạy qua cầu Västerbron trong giải Stockholm Marathon\">\n  <figcaption>Khoảng 20.000 vận động viên đã tham gia năm nay. Ảnh: A. Larsson</figcaption>\n</figure>"
+            }
+          ]
+        },
+        {
+          "heading": "Đừng lặp lại cùng một nội dung hai lần",
+          "blocks": [
+            {
+              "p": "Khi alt text và chú thích nói cùng một điều, người dùng trình đọc màn hình sẽ nghe nó hai lần. Hãy để mỗi thứ làm đúng việc của mình: alt mô tả bức ảnh, còn chú thích bổ sung những gì bức ảnh không thể hiện được, như tên người, ngày tháng, nguồn hoặc lý do bức ảnh quan trọng."
+            },
+            {
+              "p": "Nếu chú thích đã mô tả đầy đủ hình ảnh, bạn có thể dùng `alt=\"\"` để người dùng trình đọc màn hình không phải nghe cùng một mô tả hai lần: chú thích đã cung cấp thông tin cho họ. Nếu hình ảnh thể hiện điều gì đó mà chú thích không nhắc đến, chẳng hạn ngoại hình của một người hay nội dung của một biểu đồ, hãy mô tả điều đó trong alt text."
+            }
+          ]
+        },
+        {
+          "heading": "Trong WordPress",
+          "blocks": [
+            {
+              "p": "Thư viện media có các trường riêng cho **Văn bản thay thế**, **Chú thích**, **Tiêu đề** và **Mô tả**. Chỉ có Văn bản thay thế trở thành thuộc tính `alt`. Trường Tiêu đề chủ yếu được dùng trong trang quản trị và không thay thế được alt text. Chú thích xuất hiện bên dưới hình ảnh khi giao diện (theme) hoặc khối hiển thị nó."
+            },
+            {
+              "p": "Hãy điền Văn bản thay thế cho mọi hình ảnh có ý nghĩa — đây cũng là trường mà AltVision ghi vào. Xem [cách thêm alt text trong WordPress](/en/guides/how-to-add-alt-text-in-wordpress/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Tiêu đề hình ảnh có giống alt text không?",
+          "a": "Không. Thuộc tính title là một tooltip, còn trường Tiêu đề trong WordPress là nhãn dùng nội bộ. Cả hai đều không thay thế được alt text, và trình đọc màn hình cũng như công cụ tìm kiếm đều dựa vào alt."
+        },
+        {
+          "q": "Chú thích có thay thế được alt text không?",
+          "a": "Chỉ khi chú thích mô tả đầy đủ hình ảnh. Khi đó, alt để trống giúp tránh lặp lại. Nếu hình ảnh thể hiện nhiều hơn những gì chú thích nói, hình ảnh vẫn cần alt text cho phần đó, và alt text không nên lặp lại chú thích."
+        },
+        {
+          "q": "Với SEO, cái nào quan trọng: alt, chú thích hay title?",
+          "a": "Alt text là tín hiệu chính về hình ảnh, và chú thích gần hình ảnh cũng giúp công cụ tìm kiếm hiểu nó. Thuộc tính title có rất ít hoặc không có tác dụng."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "european-accessibility-act-images",
+      "title": "Đạo luật Hỗ trợ Tiếp cận Châu Âu và alt text cho hình ảnh",
+      "description": "Đạo luật Hỗ trợ Tiếp cận Châu Âu (European Accessibility Act, EAA) có ý nghĩa gì với hình ảnh trên trang web và cửa hàng trực tuyến: áp dụng cho ai, tiêu chuẩn WCAG đứng sau, và cách đưa alt text vào nề nếp.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Đạo luật Hỗ trợ Tiếp cận Châu Âu (European Accessibility Act) được áp dụng từ ngày 28 tháng 6 năm 2025. Đạo luật bao gồm nhiều dịch vụ tiêu dùng được bán tại EU, trong đó có thương mại điện tử. Các trang web đáp ứng tiêu chuẩn hài hòa EN 301 549 được giả định là đáp ứng các yêu cầu về web của Đạo luật. Tiêu chuẩn đó được xây dựng dựa trên WCAG mức AA, vì vậy hình ảnh cần có văn bản thay thế phù hợp. Các doanh nghiệp siêu nhỏ cung cấp dịch vụ được miễn trừ.",
+      "sections": [
+        {
+          "heading": "EAA áp dụng cho ai",
+          "blocks": [
+            {
+              "p": "EAA (Chỉ thị (EU) 2019/882) đặt ra các yêu cầu về khả năng tiếp cận đối với sản phẩm và dịch vụ bán cho người tiêu dùng tại EU. Các dịch vụ thuộc phạm vi điều chỉnh bao gồm:"
+            },
+            {
+              "ul": [
+                "thương mại điện tử: cửa hàng trực tuyến cùng các trang web và ứng dụng dùng để bán hàng cho người tiêu dùng",
+                "dịch vụ ngân hàng cho người tiêu dùng",
+                "sách điện tử và phần mềm dùng để đọc chúng",
+                "dịch vụ truyền thông điện tử, và một số phần của dịch vụ vận tải hành khách như trang web, ứng dụng và hệ thống bán vé"
+              ]
+            },
+            {
+              "p": "Đạo luật cũng áp dụng cho các doanh nghiệp ngoài EU nếu họ bán những dịch vụ này cho người tiêu dùng tại EU. Doanh nghiệp siêu nhỏ cung cấp dịch vụ, tức là có dưới 10 nhân viên và doanh thu hằng năm hoặc tổng bảng cân đối kế toán từ 2 triệu € trở xuống, được miễn các yêu cầu đối với dịch vụ. Mỗi quốc gia EU đã chuyển hóa chỉ thị này vào luật của mình và tự quyết định cách thực thi cũng như mức xử phạt."
+            }
+          ]
+        },
+        {
+          "heading": "Ý nghĩa đối với hình ảnh",
+          "blocks": [
+            {
+              "p": "Bản thân EAA được viết bằng những điều khoản chung: thông tin phải có thể cảm nhận được, và nội dung phi văn bản phải có văn bản thay thế. Theo Điều 15, các sản phẩm và dịch vụ đáp ứng một tiêu chuẩn hài hòa được viện dẫn trên Công báo chính thức của EU sẽ được giả định là phù hợp, đối với những yêu cầu mà tiêu chuẩn đó bao quát. Với trang web, tiêu chuẩn đó là EN 301 549. Phiên bản đang được viện dẫn, V3.2.1, sử dụng WCAG 2.1 mức AA. Một phiên bản mới, V4.1.1, được công bố vào tháng 9 năm 2026 và chuyển sang WCAG 2.2 mức AA. Phiên bản này sẽ thay thế V3.2.1 khi được viện dẫn trên Công báo chính thức, vì vậy WCAG 2.2 AA là mục tiêu an toàn hơn cho các dự án mới. Tiêu chuẩn là cách thông thường để chứng minh sự tuân thủ, nhưng không phải là cách duy nhất. Với hình ảnh, yêu cầu then chốt trong cả hai phiên bản là [tiêu chí thành công 1.1.1 của WCAG](/en/guides/wcag-alt-text-requirements/):"
+            },
+            {
+              "ul": [
+                "Hình ảnh mang thông tin, kể cả ảnh sản phẩm, cần có alt text truyền tải cùng thông tin đó.",
+                "Hình ảnh trong liên kết và nút cần có alt text mô tả hành động.",
+                "[Hình ảnh trang trí](/en/guides/decorative-images-empty-alt-text/) cần alt rỗng để được bỏ qua.",
+                "[Biểu đồ và infographic](/en/guides/alt-text-for-charts-and-graphs/) cần một văn bản thay thế ngắn cùng với dữ liệu dưới dạng văn bản."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Kế hoạch thực tế",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/eaa-plan.svg",
+                "width": 800,
+                "height": 410,
+                "alt": "Năm bước, theo thứ tự, để chuẩn bị hình ảnh cho Đạo luật Hỗ trợ Tiếp cận Châu Âu, được áp dụng từ ngày 28 tháng 6 năm 2025: tìm các lỗ hổng trên những trang chính; sửa các mẫu giao diện như logo, biểu tượng và nút; sửa nội dung như sản phẩm và bài viết; ngăn lỗ hổng mới bằng cách thêm alt text khi tải lên; công bố tuyên bố về khả năng tiếp cận, nêu cách báo cáo sự cố.",
+                "caption": "Thứ tự công việc thực tế để hình ảnh tuân thủ EAA."
+              }
+            },
+            {
+              "ol": [
+                "**Tìm các lỗ hổng.** Kiểm tra những trang chính của bạn: trang chủ, trang danh mục, trang sản phẩm, trang thanh toán. [Tiện ích trình duyệt AltVision](/en/guides/find-missing-alt-text/) làm nổi bật những hình ảnh thiếu alt text trên bất kỳ trang nào.",
+                "**Sửa các mẫu giao diện.** Logo, biểu tượng và nút trong giao diện (theme) xuất hiện trên mọi trang, nên sửa một lần là khắc phục ở khắp nơi.",
+                "**Sửa nội dung.** Lần lượt xử lý hình ảnh sản phẩm và bài viết, bắt đầu từ những trang được truy cập nhiều nhất. Xem [alt text cho ảnh sản phẩm](/en/guides/alt-text-for-product-images/).",
+                "**Ngăn lỗ hổng mới.** Biến alt text thành một phần của quy trình đăng bài, để ảnh mới tải lên không được đưa lên mạng khi chưa có alt text.",
+                "**Công bố tuyên bố về khả năng tiếp cận** giải thích dịch vụ của bạn đáp ứng các yêu cầu như thế nào và người dùng có thể báo cáo sự cố ra sao."
+              ]
+            },
+            {
+              "p": "Alt text chỉ là một phần của khả năng tiếp cận. Độ tương phản màu, khả năng thao tác bằng bàn phím, biểu mẫu và phụ đề cho video cũng quan trọng. Tiện ích AltVision cũng kiểm tra độ tương phản màu theo WCAG và mô phỏng mù màu cũng như thị lực kém."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Đạo luật Hỗ trợ Tiếp cận Châu Âu có hiệu lực từ khi nào?",
+          "a": "Các yêu cầu của Đạo luật được áp dụng từ ngày 28 tháng 6 năm 2025. Một số dịch vụ đã có mặt trên thị trường được hưởng thời gian chuyển tiếp, nhưng các trang web và ứng dụng mới phải tuân thủ ngay."
+        },
+        {
+          "q": "EAA có áp dụng cho trang web của tôi không?",
+          "a": "Đạo luật áp dụng nếu bạn bán các dịch vụ thuộc phạm vi điều chỉnh, chẳng hạn thương mại điện tử, cho người tiêu dùng tại EU và bạn không phải là doanh nghiệp siêu nhỏ (dưới 10 nhân viên, và doanh thu hằng năm hoặc tổng bảng cân đối kế toán hằng năm từ 2 triệu € trở xuống). Hãy kiểm tra luật thực thi tại quốc gia của bạn, và tìm tư vấn pháp lý nếu bạn chưa chắc chắn."
+        },
+        {
+          "q": "EAA yêu cầu WCAG ở mức nào?",
+          "a": "Bản thân EAA không nêu tên một phiên bản WCAG nào. Việc đáp ứng tiêu chuẩn hài hòa EN 301 549 tạo ra giả định về sự phù hợp. Phiên bản được viện dẫn cho đến nay, V3.2.1, sử dụng WCAG 2.1 mức AA. Phiên bản mới, V4.1.1 (tháng 9 năm 2026), sử dụng WCAG 2.2 mức AA và có hiệu lực khi được viện dẫn trên Công báo chính thức của EU. Hãy hướng tới WCAG 2.2 AA."
+        }
+      ],
+      "category": "standards-testing"
+    }
+  ]
+}

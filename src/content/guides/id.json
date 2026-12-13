@@ -1,0 +1,988 @@
+{
+  "source": {
+    "shared": "be39e0720ea4d2e7",
+    "how-to-add-alt-text-in-wordpress": "cb2eff85ea0dfa42",
+    "wcag-alt-text-requirements": "a977e6fdd405143a",
+    "how-to-write-good-alt-text": "7b858294ff7af31d",
+    "find-missing-alt-text": "ee28bd32016edc37",
+    "decorative-images-empty-alt-text": "fcda37a53017ba09",
+    "alt-text-for-seo": "af4c31a9fdae6fe7",
+    "alt-text-for-product-images": "3475f1ccc24c7a41",
+    "alt-text-for-charts-and-graphs": "736d8dd9b51acdc9",
+    "alt-text-vs-caption-vs-title": "cdf48546274121fd",
+    "european-accessibility-act-images": "375fa0a81b4f595e"
+  },
+  "categories": [
+    {
+      "id": "writing",
+      "title": "Menulis teks alt",
+      "description": "Apa yang perlu ditulis untuk foto, gambar dekoratif, grafik, dan keterangan gambar.",
+      "image": {
+        "src": "/illustrations/category-writing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Teks alt yang baik menyampaikan makna gambar di halamannya. Panduan-panduan ini membahas kasus sehari-hari: foto, gambar dekoratif yang sebaiknya dilewati, grafik dan infografis, serta perbedaan teks alt dengan keterangan gambar (caption) dan atribut title."
+    },
+    {
+      "id": "wordpress-stores-seo",
+      "title": "WordPress, toko online, dan SEO",
+      "description": "Menambahkan teks alt di WordPress, mendeskripsikan foto produk, dan pencarian gambar.",
+      "image": {
+        "src": "/illustrations/category-wordpress-stores-seo.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Sebagian besar gambar berada di CMS atau toko online. Panduan-panduan ini menunjukkan tempat teks alt diisi di WordPress, cara mendeskripsikan foto produk di seluruh katalog, dan bagaimana teks alt membantu gambar muncul di hasil pencarian."
+    },
+    {
+      "id": "standards-testing",
+      "title": "Standar dan pengujian",
+      "description": "Apa yang diwajibkan WCAG dan European Accessibility Act, serta cara memeriksa sebuah situs.",
+      "image": {
+        "src": "/illustrations/category-standards-testing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Apa yang diminta aturan, dan cara memastikan Anda memenuhinya: kriteria keberhasilan WCAG 1.1.1, European Accessibility Act, dan cara cepat menemukan gambar yang belum memiliki teks alt."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "how-to-add-alt-text-in-wordpress",
+      "title": "Cara menambahkan teks alt pada gambar di WordPress",
+      "description": "Tambahkan teks alt secara manual di pustaka media dan editor blok WordPress, atau buat secara otomatis untuk gambar baru maupun yang sudah ada dengan plugin AltVision.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Di WordPress, teks alt diisi di kolom Teks Alternatif sebuah gambar — di pustaka media atau di bilah sisi blok Gambar. Plugin AltVision yang gratis menambahkan tombol Generate Alt Text di kedua tempat tersebut, menulis deskripsi berdasarkan gambar dan teks di sekitarnya, serta menampilkan semua gambar yang belum memiliki teks alt di satu tempat.",
+      "sections": [
+        {
+          "heading": "Menambahkan teks alt secara manual",
+          "blocks": [
+            {
+              "p": "WordPress menyimpan teks alt pada setiap gambar. Ada dua tempat untuk mengisinya:"
+            },
+            {
+              "ol": [
+                "**Pustaka media:** buka Media → Pustaka, klik sebuah gambar, lalu isi kolom Teks Alternatif di Rincian Lampiran. Isian ini menjadi teks alt default setiap kali gambar disisipkan.",
+                "**Editor blok:** pilih blok Gambar, buka bilah sisi pengaturan blok, lalu ubah kolom Teks alternatif. Isian ini hanya berlaku untuk penempatan gambar tersebut."
+              ]
+            },
+            {
+              "p": "Keduanya terpisah: blok Gambar tetap memakai teks alt yang dimilikinya saat gambar disisipkan. Jika nanti Anda memperbarui gambar di pustaka media, periksa juga pos-pos yang sudah menggunakannya."
+            },
+            {
+              "p": "Biarkan kolom ini kosong hanya untuk gambar yang murni dekoratif — WordPress kemudian menghasilkan `alt=\"\"` dan pembaca layar melewati gambar tersebut. Lihat [persyaratan teks alt WCAG](/en/guides/wcag-alt-text-requirements/) untuk mengetahui kapan hal itu tepat."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/wordpress-alt-text-fields.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Dua layar WordPress. Kiri: Rincian Lampiran di pustaka media untuk bridge.jpg, dengan kolom Teks Alternatif berisi “Para pelari melintasi jembatan”. Kanan: blok Gambar di editor, dengan teks alt yang sama di bilah sisi blok.",
+                "caption": "Pustaka media menetapkan teks alt default; blok Gambar menetapkannya untuk satu penempatan."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Membuat teks alt dengan plugin AltVision",
+          "blocks": [
+            {
+              "p": "[AltVision – AI Alt Text Generator](https://wordpress.org/plugins/altvision-ai-alt-text-generator/) adalah plugin gratis dari direktori WordPress.org. Plugin ini melihat gambar serta judul, paragraf, dan keterangan di dekatnya pada halaman, sehingga deskripsinya sesuai dengan peran gambar di dalam konten."
+            },
+            {
+              "ol": [
+                "Di dasbor, buka Plugin → Tambah Baru, cari **AltVision**, lalu pasang dan aktifkan. Versi gratis tidak memerlukan kunci API.",
+                "Buka **Settings → AltVision** (Pengaturan → AltVision) untuk memilih bahasa default teks alt yang dibuat (tersedia 31 bahasa) dan menentukan apakah teks di sekitar gambar pada halaman digunakan sebagai konteks.",
+                "Di pustaka media, buka sebuah gambar lalu klik **Generate Alt Text** (Buat Teks Alt). Di editor blok, pilih blok Gambar dan gunakan **Generate alternative text** di panel Alt Text Generator pada bilah sisi.",
+                "Baca sarannya dan sunting jika perlu — saran ini disimpan ke kolom Teks Alternatif gambar seperti teks alt yang Anda ketik sendiri."
+              ]
+            },
+            {
+              "p": "Plugin ini juga berfungsi di editor Elementor dan dengan gambar yang disajikan dari CDN, selama URL gambarnya dapat diakses publik. Format yang didukung: JPG, PNG, WebP, GIF, dan AVIF."
+            }
+          ]
+        },
+        {
+          "heading": "Memperbaiki teks alt di seluruh pustaka media",
+          "blocks": [
+            {
+              "p": "AltVision menambahkan item **Alt Text Manager** ke menu admin. Item ini menampilkan setiap gambar beserta teks alt saat ini dan teks alt yang diusulkan, dengan jumlah untuk semua aset, aset yang sudah memiliki teks alt, dan aset yang belum memilikinya."
+            },
+            {
+              "ul": [
+                "Klik **No Alt Text** untuk melihat dengan tepat gambar mana yang perlu ditangani.",
+                "Pilih gambar, buat usulan teks alt, tinjau di tabel, lalu terapkan usulan yang Anda setujui.",
+                "Paket premium memproses banyak gambar sekaligus, termasuk seluruh pustaka, dan dapat membuat teks alt secara otomatis saat gambar diunggah."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Batas versi gratis dan premium",
+          "blocks": [
+            {
+              "p": "Plugin gratis membuat teks alt untuk 10 gambar per hari, satu per satu. Versi premium menaikkannya menjadi 500 gambar per hari dan menambahkan pemrosesan massal, pembuatan otomatis saat unggah, serta gaya keluaran khusus. Anda juga dapat membeli kredit tanpa berlangganan."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Di mana kolom teks alt di WordPress?",
+          "a": "Di pustaka media, buka sebuah gambar dan gunakan kolom Teks Alternatif di Rincian Lampiran. Di editor blok, pilih blok Gambar dan temukan Teks alternatif di bilah sisi pengaturan blok."
+        },
+        {
+          "q": "Apakah mengubah teks alt di pustaka media juga memperbarui pos yang sudah ada?",
+          "a": "Tidak. Blok Gambar tetap memakai teks alt yang dimilikinya saat gambar disisipkan. Perbarui blok di setiap pos, atau sisipkan ulang gambarnya."
+        },
+        {
+          "q": "Bisakah WordPress membuat teks alt secara otomatis?",
+          "a": "Tidak dengan sendirinya. Plugin seperti AltVision membuat teks alt berdasarkan gambar dan konten di sekitarnya, baik per gambar maupun, pada paket premium, secara otomatis saat unggah dan secara massal."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "wcag-alt-text-requirements",
+      "title": "Persyaratan teks alt WCAG, dijelaskan",
+      "description": "Apa yang diwajibkan kriteria keberhasilan WCAG 1.1.1 untuk teks alt gambar: gambar informatif, dekoratif, fungsional, gambar teks, dan gambar kompleks, dengan contoh dan kegagalan yang umum.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Kriteria keberhasilan WCAG 1.1.1 Konten Non-teks (Level A) mewajibkan setiap gambar yang menyampaikan informasi memiliki alternatif teks yang memiliki tujuan yang sama. Gambar dekoratif harus disembunyikan dari teknologi bantu dengan atribut alt kosong (alt=\"\"). Aturannya sama di WCAG 2.1 dan 2.2.",
+      "sections": [
+        {
+          "heading": "Isi kriteria keberhasilan 1.1.1",
+          "blocks": [
+            {
+              "p": "1.1.1 Konten Non-teks adalah kriteria Level A, tingkat kesesuaian WCAG yang paling dasar. Semua konten non-teks yang disajikan kepada pengguna memerlukan alternatif teks yang memiliki tujuan setara, dengan beberapa pengecualian seperti dekorasi, CAPTCHA, dan tes. Untuk gambar di web, alternatif teks itu hampir selalu berupa atribut `alt`."
+            },
+            {
+              "p": "Undang-undang dan standar aksesibilitas yang merujuk ke WCAG 2.1 atau 2.2 Level AA — seperti EN 301 549 berdasarkan European Accessibility Act, dan aturan ADA Title II dari Departemen Kehakiman AS — mencakup 1.1.1, karena Level AA mencakup setiap kriteria Level A."
+            }
+          ]
+        },
+        {
+          "heading": "Apa yang perlu ditulis untuk setiap jenis gambar",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/wcag-image-types.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Lima jenis gambar dan apa yang diminta WCAG 1.1.1 untuk masing-masing. Informatif: jelaskan apa yang ditampilkan. Dekoratif: alt kosong. Fungsional, seperti tombol pencarian: sebutkan fungsinya. Teks dalam gambar, seperti banner diskon: ulangi teksnya. Kompleks, seperti grafik: alt singkat ditambah datanya di halaman.",
+                "caption": "Apa yang perlu ditulis untuk setiap jenis gambar menurut WCAG 1.1.1."
+              }
+            },
+            {
+              "ul": [
+                "**Gambar informatif** (foto, ilustrasi yang menambah makna): jelaskan apa yang dikomunikasikan gambar dalam konteksnya. `alt=\"Para relawan menanam pohon di sepanjang tepi sungai\"`",
+                "**Gambar dekoratif** (pembatas, ornamen latar belakang, gambar yang isinya sudah ada di teks di sebelahnya): gunakan alt kosong, `alt=\"\"`. Jangan menghilangkan atributnya.",
+                "**Gambar fungsional** (gambar yang berfungsi sebagai tautan atau tombol): jelaskan tindakan atau tujuannya, bukan gambarnya. Tombol kaca pembesar diberi `alt=\"Cari\"`; logo yang menautkan ke beranda diberi `alt=\"Beranda AltVision\"`.",
+                "**Gambar teks**: teks alt berisi kata-kata yang sama. Sebisa mungkin gunakan teks sungguhan — kriteria 1.4.5 Gambar Teks (AA) memintanya.",
+                "**Gambar kompleks** (grafik, diagram, peta): berikan alt singkat yang menyebutkan apa gambar itu dan poin utamanya, lalu letakkan data atau penjelasan lengkapnya di teks terdekat atau dalam tabel."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Kegagalan yang umum",
+          "blocks": [
+            {
+              "ul": [
+                "**Atribut alt tidak ada.** Pembaca layar sering kali beralih membacakan nama file, seperti “IMG garis bawah 4021 titik JPEG”.",
+                "**Teks alt yang tidak sesuai dengan fungsinya,** misalnya mendeskripsikan warna logo alih-alih menyebutkan nama perusahaan yang ditautkannya.",
+                "**Nama file atau kata kunci sebagai teks alt**, seperti `alt=\"hero-banner-final-v2\"` atau deretan istilah SEO.",
+                "**Frasa yang berlebihan** seperti “gambar dari” atau “foto dari” — pembaca layar sudah mengumumkan bahwa itu adalah gambar.",
+                "**Mengulang keterangan gambar** kata demi kata di dalam alt, sehingga pengguna pembaca layar mendengarnya dua kali."
+              ]
+            },
+            {
+              "p": "WCAG tidak menetapkan panjang maksimum. Buat teks alt langsung ke intinya — biasanya satu kalimat — dan pindahkan penjelasan yang lebih panjang ke dalam halaman."
+            }
+          ]
+        },
+        {
+          "heading": "Cara memeriksa halaman terhadap 1.1.1",
+          "blocks": [
+            {
+              "p": "Pemeriksa otomatis dapat menemukan gambar tanpa atribut alt, tetapi hanya manusia yang dapat menilai apakah teks alt memiliki tujuan yang sama dengan gambarnya. Alur kerja yang praktis adalah menemukan gambar yang belum memiliki alt secara otomatis, lalu meninjau setiap gambar dalam konteksnya. [Cara menemukan teks alt yang hilang di sebuah situs web](/en/guides/find-missing-alt-text/) membahas keduanya."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Apakah teks alt diwajibkan oleh WCAG?",
+          "a": "Ya. Kriteria keberhasilan 1.1.1 Konten Non-teks (Level A) mewajibkan alternatif teks untuk setiap gambar yang menyampaikan informasi, dan alt kosong (alt=\"\") untuk gambar dekoratif."
+        },
+        {
+          "q": "Apakah gambar dekoratif perlu teks alt?",
+          "a": "Gambar dekoratif harus memiliki atribut alt kosong, alt=\"\", agar pembaca layar melewatinya. Menghilangkan atributnya sama sekali merupakan kegagalan, karena banyak pembaca layar kemudian membacakan nama filenya."
+        },
+        {
+          "q": "Berapa panjang teks alt menurut WCAG?",
+          "a": "WCAG tidak menetapkan batas karakter. Tulis teks sesingkat mungkin yang memiliki tujuan yang sama dengan gambar, biasanya satu kalimat, dan letakkan deskripsi gambar kompleks yang lebih panjang di dalam halaman itu sendiri."
+        },
+        {
+          "q": "Apakah WCAG 2.2 mengubah aturan teks alt?",
+          "a": "Tidak. Kriteria keberhasilan 1.1.1 tidak berubah di WCAG 2.0, 2.1, dan 2.2."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "how-to-write-good-alt-text",
+      "title": "Cara menulis teks alt yang baik, lengkap dengan contoh",
+      "description": "Aturan praktis menulis teks alt yang membantu pengguna pembaca layar dan pencarian gambar: dahulukan yang penting, manfaatkan konteks, hindari “gambar dari”, disertai contoh sebelum dan sesudah.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Teks alt yang baik menyampaikan makna gambar di halaman tersebut, bukan semua hal yang ada di dalamnya. Dahulukan detail yang penting, cukup sekitar satu kalimat, gunakan konten di sekitarnya untuk menentukan apa yang penting, dan hilangkan frasa “gambar dari”. Foto yang sama bisa membutuhkan teks alt yang berbeda di halaman yang berbeda.",
+      "sections": [
+        {
+          "heading": "Enam aturan untuk sebagian besar gambar",
+          "blocks": [
+            {
+              "ol": [
+                "**Jelaskan fungsinya, bukan pikselnya.** Tanyakan: jika gambar ini hilang, apa yang akan terlewat oleh pembaca?",
+                "**Manfaatkan konteks.** Foto sofa merah membutuhkan teks alt yang berbeda di halaman produk furnitur dibandingkan di artikel tentang pencahayaan interior.",
+                "**Dahulukan yang penting.** Pengguna pembaca layar tidak bisa membaca sekilas, jadi letakkan subjek utama di awal.",
+                "**Buat singkat.** Biasanya cukup satu kalimat. Letakkan penjelasan panjang di dalam halaman.",
+                "**Hindari “gambar dari” dan “foto dari”.** Sebutkan “Tangkapan layar”, “Ilustrasi”, atau “Grafik” hanya jika formatnya sendiri penting.",
+                "**Tuliskan teks yang ada di dalam gambar.** Jika gambar berisi kata-kata yang perlu diketahui orang, masukkan ke dalam teks alt."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/same-image-different-alt.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Satu foto sofa merah dengan dua teks alt yang berbeda. Di halaman produk furnitur: “Sofa beludru merah tiga dudukan dengan lengan membulat”. Di artikel tentang pencahayaan: “Sinar matahari sore dari jendela tinggi jatuh melintasi sofa”.",
+                "caption": "Halaman di sekitar gambar menentukan apa yang perlu disampaikan teks altnya."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Sebelum dan sesudah",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Halaman produk jaket hujan",
+                  "bad": "IMG_4021.jpg",
+                  "good": "Jaket hujan biru dongker dengan tudung terpasang, tampak samping untuk memperlihatkan ritsleting yang kedap air"
+                },
+                {
+                  "context": "Artikel berita tentang maraton kota",
+                  "bad": "Gambar orang-orang berlari",
+                  "good": "Para pelari melintasi jembatan Västerbron saat Stockholm Marathon"
+                },
+                {
+                  "context": "Logo di header yang menautkan ke beranda",
+                  "bad": "Logo lingkaran biru",
+                  "good": "Beranda AltVision"
+                },
+                {
+                  "context": "Diagram batang dalam laporan triwulanan",
+                  "bad": "Grafik",
+                  "good": "Diagram batang: jumlah pendaftaran naik setiap bulan pada Q3, dari 1.200 pada Juli menjadi 2.050 pada September"
+                },
+                {
+                  "context": "Pembatas gelombang dekoratif di antara bagian",
+                  "bad": "Grafis gelombang biru",
+                  "good": "(kosong) alt=\"\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Teks alt dan SEO",
+          "blocks": [
+            {
+              "p": "Mesin pencari menggunakan teks alt untuk memahami gambar, sehingga teks alt yang akurat juga membantu pencarian gambar. Deskripsikan gambar secara wajar dan sertakan istilah yang relevan jika memang cocok — deretan kata kunci merugikan pengguna pembaca layar dan tidak membantu peringkat."
+            },
+            {
+              "p": "AltVision memungkinkan Anda menambahkan kata kunci SEO sendiri sebelum membuat teks alt, lalu memasukkannya ke dalam deskripsi hanya jika terbaca wajar."
+            }
+          ]
+        },
+        {
+          "heading": "Menulis teks alt dalam skala besar",
+          "blocks": [
+            {
+              "p": "Bagian tersulit di situs sungguhan adalah jumlahnya. AltVision membaca setiap gambar bersama judul, paragraf, dan keterangan di sekitarnya — konteks yang sama yang diminta oleh aturan-aturan ini — lalu menulis draf pertama dalam salah satu dari 31 bahasa. Tinjau sarannya — tujuannya adalah draf pertama yang baik dalam hitungan detik, dengan manusia yang memutuskan apa yang diterbitkan."
+            },
+            {
+              "p": "Lihat [cara menambahkan teks alt di WordPress](/en/guides/how-to-add-alt-text-in-wordpress/), atau coba generatornya di [beranda AltVision](/en/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Apa yang membuat teks alt itu baik?",
+          "a": "Teks alt yang baik menyampaikan makna gambar di halaman tersebut, mendahulukan detail terpenting, panjangnya sekitar satu kalimat, dan tidak diawali dengan “gambar dari”."
+        },
+        {
+          "q": "Apakah teks alt perlu berisi kata kunci untuk SEO?",
+          "a": "Hanya jika kata kunci tersebut memang mendeskripsikan gambar secara wajar. Teks alt pertama-tama ditujukan untuk manusia; menjejalkan kata kunci membuatnya lebih buruk bagi pengguna pembaca layar dan tidak membantu pencarian."
+        },
+        {
+          "q": "Bisakah AI menulis teks alt?",
+          "a": "Bisa. Alat seperti AltVision menganalisis gambar dan teks di sekitarnya untuk menyusun draf teks alt yang sesuai konteks. Namun, tetap perlu ditinjau oleh manusia, terutama untuk gambar yang fungsinya tidak jelas."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "find-missing-alt-text",
+      "title": "Cara menemukan teks alt yang hilang di sebuah situs web",
+      "description": "Temukan gambar tanpa teks alt di halaman web mana pun dengan ekstensi browser gratis atau pemeriksaan satu baris di konsol, lalu buat dan tinjau penggantinya.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Untuk menemukan gambar yang belum memiliki teks alt, jalankan pemeriksaan cepat di konsol browser, atau pasang ekstensi AltVision gratis untuk Chrome atau Firefox. Ekstensi ini menandai setiap gambar di halaman beserta teks altnya dan menyoroti gambar yang tidak memilikinya. Mengklik gambar yang ditandai akan membuat saran deskripsi.",
+      "sections": [
+        {
+          "heading": "Pemeriksaan cepat di konsol browser",
+          "blocks": [
+            {
+              "p": "Buka halamannya, tekan F12 (atau Cmd+Option+I di Mac) untuk membuka alat pengembang, lalu jalankan perintah ini di Console:"
+            },
+            {
+              "code": "document.querySelectorAll('img:not([alt])')"
+            },
+            {
+              "p": "Perintah ini menampilkan setiap `<img>` yang tidak memiliki atribut alt. Gambar dengan `alt=\"\"` tidak ditampilkan, karena alt kosong memang tepat untuk gambar dekoratif — periksa gambar-gambar tersebut secara visual."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/find-missing-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Halaman blog dengan tiga gambar. Dua lolos: satu memiliki teks alt deskriptif dan satu memiliki alt kosong karena dekoratif. Gambar di tengah tidak memiliki atribut alt dan ditandai “Missing alt”. Di bawahnya, konsol browser menjalankan pemeriksaan dan menemukan 1 gambar tanpa alt.",
+                "caption": "Pemeriksaan di konsol menampilkan gambar tanpa atribut alt, tetapi tidak menampilkan gambar dekoratif dengan alt kosong."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Periksa halaman mana pun dengan ekstensi AltVision",
+          "blocks": [
+            {
+              "ol": [
+                "Pasang AltVision dari [Chrome Web Store](https://chromewebstore.google.com/detail/altvision-ai-alt-text-acc/iogpbgncdhijknmmhkllijfaioecfcoa) atau [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/alt-vision/).",
+                "Buka halaman yang ingin Anda periksa, lalu klik tombol AltVision di bilah alat.",
+                "Aktifkan **Enable alt text tooltips**. Setiap gambar akan menampilkan teks altnya; gambar tanpa teks alt menampilkan **No alt text – click to generate**.",
+                "Klik gambar yang ditandai untuk membuat saran berdasarkan gambar dan teks di sebelahnya, lalu salin ke CMS Anda. Pembuatan teks alt memerlukan lisensi premium, kredit, atau kunci API OpenAI atau Claude milik Anda sendiri; pemeriksaannya sendiri gratis."
+              ]
+            },
+            {
+              "p": "Ekstensi ini hanya mengubah apa yang Anda lihat di browser Anda sendiri; situsnya sendiri tidak diubah. Tidak ada data yang dikirim ke mana pun sampai Anda mengklik untuk membuat teks alt bagi sebuah gambar."
+            },
+            {
+              "p": "**Batch Alt Text Manager** menampilkan daftar gambar di halaman agar Anda dapat memilihnya, membuat teks alt untuk semuanya sekaligus, dan meninjau hasilnya berdampingan. Versi gratis menampilkan lima gambar pertama; versi premium menampilkan semuanya."
+            }
+          ]
+        },
+        {
+          "heading": "Sekalian periksa hal lainnya",
+          "blocks": [
+            {
+              "p": "Teks alt yang hilang jarang datang sendirian. Ekstensi yang sama juga memiliki alat untuk pemeriksaan umum lainnya:"
+            },
+            {
+              "ul": [
+                "**Show ARIA attributes** untuk melihat label yang diumumkan pembaca layar untuk tombol dan tautan.",
+                "**Highlight Headers** untuk memeriksa apakah struktur judul masuk akal.",
+                "**Focus Finder** dan **Tab order** untuk mengikuti navigasi keyboard di sepanjang halaman.",
+                "**Vision Simulator** untuk melihat pratinjau halaman dengan protanopia, deuteranopia, tritanopia, akromatopsia, penglihatan kabur, atau low vision (gangguan penglihatan).",
+                "**Contrast Ratio Checker** dengan pipet warna, dinilai berdasarkan WCAG AA dan AAA untuk teks normal dan teks besar."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Memperbaikinya di sumbernya",
+          "blocks": [
+            {
+              "p": "Jika situs berjalan di WordPress, perbaiki teks alt di tempat penyimpanannya, bukan per halaman — lihat [cara menambahkan teks alt di WordPress](/en/guides/how-to-add-alt-text-in-wordpress/). Untuk mengetahui apa yang perlu disampaikan setiap gambar, lihat [cara menulis teks alt yang baik](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Bagaimana cara menemukan gambar tanpa teks alt?",
+          "a": "Jalankan document.querySelectorAll('img:not([alt])') di konsol browser, atau pasang ekstensi AltVision dan aktifkan tooltip teks alt, yang menandai setiap gambar yang tidak memiliki teks alt."
+        },
+        {
+          "q": "Apakah atribut alt kosong sama dengan teks alt yang hilang?",
+          "a": "Tidak. alt=\"\" sengaja menandai gambar sebagai dekoratif agar pembaca layar melewatinya. Atribut alt yang tidak ada adalah kesalahan, dan pembaca layar mungkin akan membacakan nama filenya."
+        },
+        {
+          "q": "Apakah ekstensi AltVision gratis?",
+          "a": "Ya, alat pemeriksaannya — tooltip teks alt, atribut ARIA, judul, fokus dan urutan tab, simulator penglihatan, dan pemeriksa kontras — gratis. Pembuatan teks alt menggunakan lisensi premium, kredit prabayar, atau kunci API OpenAI atau Claude milik Anda sendiri."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "decorative-images-empty-alt-text",
+      "title": "Gambar dekoratif: kapan menggunakan teks alt kosong",
+      "description": "Kapan sebuah gambar sebaiknya diberi alt=\"\" alih-alih deskripsi, cara membedakan gambar dekoratif dari gambar informatif, dan cara menandainya di HTML dan WordPress.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Sebuah gambar bersifat dekoratif jika menghapusnya tidak menghilangkan informasi apa pun. Beri gambar tersebut atribut alt kosong (`alt=\"\"`) agar pembaca layar melewatinya. Jangan pernah menghilangkan atributnya: tanpa atribut alt sama sekali, banyak pembaca layar akan membacakan nama filenya.",
+      "sections": [
+        {
+          "heading": "Dekoratif atau informatif?",
+          "blocks": [
+            {
+              "p": "Ajukan satu pertanyaan: **jika gambar ini tidak ada, apakah ada yang terlewat oleh pembaca?** Jika tidak, gambar itu dekoratif. Jika gambar menambahkan informasi, mengantarkan teks, atau melakukan sesuatu saat diklik, gambar itu membutuhkan deskripsi."
+            },
+            {
+              "ul": [
+                "**Dekoratif:** tekstur latar belakang, pembatas dan ornamen, foto stok yang hanya menambah suasana, ikon di samping label teks yang sudah menyatakan hal yang sama.",
+                "**Informatif:** foto produk, grafik, tangkapan layar yang menunjukkan suatu langkah, foto yang menjadi pokok bahasan artikel, dan gambar apa pun yang berisi teks yang perlu diketahui orang.",
+                "**Fungsional:** gambar yang menjadi satu-satunya konten sebuah tautan atau tombol. Teks altnya menjelaskan tujuan tautan atau fungsi tombol tersebut. Jika tautan atau tombol itu juga memiliki teks terlihat yang menyatakan hal yang sama, gambar tidak menambahkan apa-apa dan dapat memakai `alt=\"\"`."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/decorative-decision-tree.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Diagram keputusan. Apakah gambar ini satu-satunya konten sebuah tautan atau tombol? Jika ya, jelaskan tujuannya atau fungsinya. Jika tidak: apakah ada yang terlewat oleh pembaca jika gambar itu tidak ada? Jika ya, jelaskan apa yang ditampilkannya. Jika tidak, gambar itu dekoratif: gunakan alt=\"\".",
+                "caption": "Dua pertanyaan menentukan apakah sebuah gambar memerlukan deskripsi atau alt kosong."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Alt kosong vs alt yang tidak ada",
+          "blocks": [
+            {
+              "p": "Keduanya terlihat mirip, tetapi perilakunya sangat berbeda:"
+            },
+            {
+              "code": "<!-- Dekoratif: pembaca layar melewatinya -->\n<img src=\"wave.svg\" alt=\"\">\n\n<!-- Tidak ada alt: banyak pembaca layar membacakan \"wave titik s v g\" -->\n<img src=\"wave.svg\">"
+            },
+            {
+              "p": "Alt kosong adalah keputusan yang disengaja. Alt yang tidak ada adalah kesalahan yang ditandai oleh pemeriksa otomatis berdasarkan kriteria keberhasilan WCAG 1.1.1."
+            },
+            {
+              "p": "Latar belakang yang murni CSS sudah diabaikan oleh teknologi bantu, sehingga tidak memerlukan alt sama sekali. Untuk SVG inline yang dipakai sebagai dekorasi, tambahkan `aria-hidden=\"true\"`."
+            }
+          ]
+        },
+        {
+          "heading": "Kasus-kasus yang sulit",
+          "blocks": [
+            {
+              "ul": [
+                "**Ikon dengan label teks** (ikon telepon di samping “Hubungi kami”): dekoratif, `alt=\"\"`. Jika dideskripsikan, pembaca layar akan menyebutkan hal yang sama dua kali.",
+                "**Tombol yang hanya berisi ikon** (kaca pembesar untuk mengirim pencarian): fungsional. Gunakan `alt=\"Cari\"`, bukan “kaca pembesar”.",
+                "**Foto utama (hero) di postingan blog:** sering kali dekoratif. Jika foto itu menampilkan sesuatu yang dibahas artikel, deskripsikan hal tersebut.",
+                "**Gambar dengan keterangan yang sudah mendeskripsikannya:** jika keterangan sudah menyebutkan semua yang ditampilkan gambar, `alt=\"\"` mencegah hal yang sama dibacakan dua kali. Jika gambar menampilkan lebih banyak dari yang disebutkan keterangan, tulis teks alt untuk hal yang tidak disebutkan keterangan."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Menandai gambar sebagai dekoratif di WordPress",
+          "blocks": [
+            {
+              "p": "Di WordPress, membiarkan kolom **Teks Alternatif** kosong di pustaka media atau di blok Gambar akan menghasilkan `alt=\"\"`, yang tepat untuk gambar dekoratif. Risikonya, kolom kosong terlihat sama saja, baik karena seseorang memutuskan gambar itu dekoratif maupun karena lupa mengisinya."
+            },
+            {
+              "p": "[Plugin WordPress AltVision](/en/guides/how-to-add-alt-text-in-wordpress/) menampilkan daftar semua gambar yang belum memiliki teks alt, sehingga Anda dapat memeriksanya satu kali, mendeskripsikan gambar yang informatif, dan sengaja membiarkan gambar dekoratif tetap kosong."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Teks alt apa yang seharusnya dimiliki gambar dekoratif?",
+          "a": "Atribut alt kosong: alt=\"\". Ini memberi tahu pembaca layar untuk melewati gambar tersebut. Jangan menghapus atributnya, dan jangan menulis “dekoratif” atau “spacer” di dalamnya."
+        },
+        {
+          "q": "Apakah teks alt kosong merugikan SEO?",
+          "a": "Tidak. Gambar dekoratif tidak membawa makna, jadi mesin pencari tidak mendapatkan apa pun dari deskripsinya. Curahkan upaya Anda untuk mendeskripsikan gambar-gambar yang penting."
+        },
+        {
+          "q": "Apakah gambar di dalam tautan bisa bersifat dekoratif?",
+          "a": "Hanya jika tautan itu juga berisi teks yang menyatakan tujuannya. Jika gambar adalah satu-satunya konten tautan, teks altnya harus menjelaskan tujuan tautan tersebut."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-for-seo",
+      "title": "Teks alt untuk SEO: apa yang benar-benar membantu pencarian gambar",
+      "description": "Cara mesin pencari menggunakan teks alt, cara menyertakan kata kunci tanpa menjejalkannya, dan mengapa teks alt yang ditulis untuk manusia juga yang mendapat peringkat di pencarian gambar.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Google menggunakan teks alt, bersama halaman di sekitar gambar, untuk memahami apa yang ditampilkan sebuah gambar. Teks alt yang akurat dan spesifik membantu gambar mendapat peringkat di pencarian gambar dan dapat membantu halamannya. Deretan kata kunci tidak membantu, dan justru membuat halaman lebih buruk bagi pengguna pembaca layar.",
+      "sections": [
+        {
+          "heading": "Cara mesin pencari menggunakan teks alt",
+          "blocks": [
+            {
+              "p": "Panduan gambar Google menyebutkan bahwa Google menggunakan teks alt, bersama computer vision dan konten halaman, untuk memahami sebuah gambar. Teks alt adalah salah satu sinyal teks terkuat yang terkait dengan satu gambar tertentu. Hal ini paling penting ketika gambar itulah yang dicari orang: produk, resep, tempat, diagram."
+            },
+            {
+              "p": "Teks alt bukan jalan pintas untuk menaikkan peringkat halaman secara keseluruhan. Teks alt membantu jika membuat halaman lebih jelas, dan paling efektif di halaman yang teksnya sudah membahas topik yang sama."
+            }
+          ]
+        },
+        {
+          "heading": "Kata kunci tanpa dijejalkan",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/seo-keywords-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Dua teks alt untuk foto kue cokelat. Ditandai salah: deretan kata kunci, “kue vegan, kue cokelat, resep kue cokelat vegan terbaik, kue mudah”. Ditandai benar: “Sepotong kue cokelat vegan dengan ganache gelap dan raspberry segar”, dengan frasa “kue cokelat vegan” disorot.",
+                "caption": "Kata kunci itu pas secara alami karena memang mendeskripsikan isi foto."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Halaman resep kue cokelat vegan",
+                  "bad": "kue vegan, kue cokelat, resep kue cokelat vegan terbaik, kue mudah",
+                  "good": "Sepotong kue cokelat vegan dengan ganache gelap dan raspberry segar"
+                },
+                {
+                  "context": "Halaman produk sepatu lari trail",
+                  "bad": "sepatu",
+                  "good": "Sepatu lari trail oranye dengan sol karet bergerigi dalam, tampak samping"
+                },
+                {
+                  "context": "Postingan blog tentang kota tua Stockholm",
+                  "bad": "wisata Stockholm hotel Stockholm Gamla Stan",
+                  "good": "Jalan sempit berbatu di Gamla Stan, Stockholm, diapit bangunan berwarna oker"
+                }
+              ]
+            },
+            {
+              "p": "Versi yang lebih baik menggunakan kata-kata yang akan diketik oleh orang yang mencari (“kue cokelat vegan”, “sepatu lari trail”, “Gamla Stan”) karena kata-kata itu memang mendeskripsikan gambar. Itulah ujiannya: **kata kunci hanya pantas masuk ke teks alt jika sesuai dengan isi gambar.**"
+            }
+          ]
+        },
+        {
+          "heading": "Bagian lain dari SEO gambar",
+          "blocks": [
+            {
+              "ul": [
+                "**Nama file yang deskriptif:** `orange-trail-running-shoe.webp`, bukan `IMG_4021.webp`.",
+                "**Letakkan gambar di dekat teks yang relevan:** judul dan keterangan di samping gambar juga digunakan untuk memahaminya.",
+                "**Gunakan elemen `<img>` sungguhan** untuk gambar konten. Gambar latar belakang CSS tidak diindeks sebagai gambar.",
+                "**Sajikan format modern dengan ukuran yang wajar** (WebP atau AVIF), dan tetapkan lebar serta tinggi agar tata letak halaman tidak bergeser saat dimuat.",
+                "**Cantumkan gambar penting di sitemap Anda**, atau pastikan gambar tersebut dapat dijangkau dari halaman yang dapat di-crawl."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Menambahkan kata kunci dengan AltVision",
+          "blocks": [
+            {
+              "p": "AltVision memungkinkan Anda menambahkan kata kunci SEO sendiri sebelum membuat teks alt. Kata kunci itu dimasukkan ke dalam deskripsi hanya jika sesuai dengan gambar, sehingga Anda mendapatkan teks alt yang terbaca wajar bagi pengguna pembaca layar dan tetap memakai istilah yang penting bagi Anda. Lihat [cara menulis teks alt yang baik](/en/guides/how-to-write-good-alt-text/) untuk aturan yang diikutinya."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Apakah teks alt membantu SEO?",
+          "a": "Ya, terutama untuk pencarian gambar. Google menggunakan teks alt bersama konten halaman di sekitarnya untuk memahami gambar. Teks alt paling membantu di halaman yang gambarnya memang dicari orang, seperti produk dan resep."
+        },
+        {
+          "q": "Berapa panjang teks alt yang ideal untuk SEO?",
+          "a": "Sepanjang yang diperlukan untuk mendeskripsikan gambar secara akurat, biasanya satu kalimat sekitar 125 karakter atau kurang. Teks yang lebih panjang tidak diberi nilai lebih, dan melelahkan untuk didengarkan."
+        },
+        {
+          "q": "Apakah menjejalkan kata kunci di teks alt dikenai penalti?",
+          "a": "Kebijakan spam Google mencantumkan penjejalan kata kunci (keyword stuffing), dan panduan gambarnya memperingatkan agar atribut alt tidak diisi dengan kata kunci. Paling baik hal itu diabaikan; paling buruk merugikan penilaian terhadap halaman, dan selalu merugikan pengguna pembaca layar."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-product-images",
+      "title": "Teks alt untuk gambar produk di toko online",
+      "description": "Cara menulis teks alt untuk foto produk e-commerce dan WooCommerce: apa yang perlu dicantumkan, cara menangani galeri dan varian, serta cara mencakup seluruh katalog.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Teks alt gambar produk harus memberi tahu pembeli yang tidak dapat melihat foto tentang apa yang akan mereka ketahui dari foto itu: produk apa itu, dan detail yang ditunjukkan foto, seperti warna, bahan, sudut pengambilan, atau produk saat digunakan. Setiap foto dalam galeri harus menyebutkan apa yang berbeda dari bidikan tersebut.",
+      "sections": [
+        {
+          "heading": "Apa yang perlu dicantumkan",
+          "blocks": [
+            {
+              "ol": [
+                "**Jenis dan nama produk,** secara singkat: “Kemeja linen”, bukan judul katalog lengkap dengan SKU.",
+                "**Apa yang ditunjukkan foto ini** dan tidak ditunjukkan foto lain: tampak belakang, close-up jahitan, dikenakan model, diletakkan di samping laptop sebagai pembanding ukuran.",
+                "**Atribut terlihat yang penting bagi pembeli:** warna, motif, bahan, hasil akhir (finishing).",
+                "**Teks apa pun pada produk** yang penting, seperti slogan yang tercetak atau label."
+              ]
+            },
+            {
+              "p": "Jangan cantumkan harga, “beli sekarang”, atau apa pun yang tidak ada di foto. Semua itu tempatnya di teks halaman."
+            }
+          ]
+        },
+        {
+          "heading": "Galeri dan varian",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/product-gallery-alt-text.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Empat foto galeri sebuah meja makan kayu ek, masing-masing dengan teks altnya sendiri: tampak depan, “Meja makan kayu ek solid, tampak depan, untuk enam orang”; close-up, “Permukaan meja kayu ek berlapis minyak yang memperlihatkan serat alaminya”; pembanding ukuran, “Meja dengan laptop di atasnya sebagai pembanding ukuran”; saat digunakan, “Meja tertata untuk makan malam dengan empat orang duduk”.",
+                "caption": "Setiap foto galeri mendeskripsikan apa yang ditambahkan oleh bidikan tersebut."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Foto galeri 1 dari 4, tampak depan",
+                  "bad": "Meja makan kayu ek",
+                  "good": "Meja makan kayu ek solid dengan kaki meruncing, tampak depan, untuk enam orang"
+                },
+                {
+                  "context": "Foto galeri 2 dari 4, close-up",
+                  "bad": "Meja makan kayu ek",
+                  "good": "Close-up permukaan meja kayu ek berlapis minyak yang memperlihatkan serat alaminya"
+                },
+                {
+                  "context": "Contoh warna (swatch) untuk varian",
+                  "bad": "Swatch",
+                  "good": "Hijau sage"
+                },
+                {
+                  "context": "Foto gaya hidup",
+                  "bad": "Keluarga bahagia",
+                  "good": "Meja makan kayu ek tertata untuk makan malam di dapur yang terang, dengan empat orang duduk"
+                }
+              ]
+            },
+            {
+              "p": "Teks alt yang identik di setiap gambar galeri adalah salah satu masalah paling umum di halaman produk. Pengguna pembaca layar mendengar kalimat yang sama empat kali tanpa mendapatkan informasi baru."
+            }
+          ]
+        },
+        {
+          "heading": "Mencakup seluruh katalog",
+          "blocks": [
+            {
+              "p": "Toko online sering memiliki ribuan gambar, banyak di antaranya diunggah oleh pemasok tanpa teks alt sama sekali. Kerjakan dengan urutan berikut:"
+            },
+            {
+              "ol": [
+                "Gambar produk utama pada produk terlaris Anda.",
+                "Gambar produk utama lainnya.",
+                "Gambar galeri, dimulai dari sudut pengambilan yang menunjukkan detail yang tidak disebutkan dalam deskripsi.",
+                "Banner kategori dan gambar pemasaran."
+              ]
+            },
+            {
+              "p": "Di WooCommerce, foto produk adalah gambar biasa di pustaka media WordPress, sehingga [plugin WordPress AltVision](/en/guides/how-to-add-alt-text-in-wordpress/) dapat menemukan gambar yang belum memiliki teks alt dan menyusun draf deskripsinya. Plugin ini membaca konteks di sekitar setiap gambar, sehingga foto produk mendapatkan teks alt yang sesuai dengan produknya. Versi premium menambahkan pemrosesan massal untuk pustaka yang besar. Tinjau drafnya sebelum Anda menerbitkannya."
+            }
+          ]
+        },
+        {
+          "heading": "Mengapa ini penting bagi toko online",
+          "blocks": [
+            {
+              "p": "Halaman produk yang aksesibel kini menjadi kewajiban hukum bagi banyak toko online di UE berdasarkan [European Accessibility Act](/en/guides/european-accessibility-act-images/). Teks alt produk yang deskriptif juga membantu foto-foto tersebut muncul di pencarian gambar, tempat pembeli sering memulai pencarian mereka."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Apakah teks alt produk perlu mencantumkan merek dan model?",
+          "a": "Cantumkan jika membantu mengenali apa yang ada di foto, tetapi tetap singkat. Judul produk lengkap sudah ada di halaman, jadi teks alt tidak perlu mengulang semuanya."
+        },
+        {
+          "q": "Apakah gambar thumbnail memerlukan teks alt?",
+          "a": "Jika thumbnail adalah tautan atau tombol yang membuka gambar yang lebih besar, teks altnya harus menyebutkan foto mana yang dibukanya, misalnya “Tampak belakang”. Jika gambar yang sama muncul di sebelahnya dengan teks alt, thumbnail cukup mendeskripsikan perbedaannya saja."
+        },
+        {
+          "q": "Bolehkah saya menggunakan judul produk sebagai teks alt untuk setiap gambar?",
+          "a": "Itu lebih baik daripada tidak ada sama sekali, tetapi setiap gambar galeri jadi terdengar sama. Tambahkan apa yang berbeda dari yang ditunjukkan setiap foto."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-charts-and-graphs",
+      "title": "Teks alt untuk grafik, diagram, dan infografis",
+      "description": "Cara mendeskripsikan grafik, diagram, dan infografis bagi pengguna pembaca layar: teks alt singkat untuk poin utama, ditambah deskripsi yang lebih panjang atau tabel data.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Teks alt sebuah grafik harus menyampaikan poin utamanya, bukan membacakan setiap angka. Sebutkan jenis grafiknya, apa yang diukur, dan apa yang ditunjukkannya. Lalu letakkan data lengkapnya di tempat yang dapat dijangkau semua orang, seperti tabel atau paragraf di samping grafik.",
+      "sections": [
+        {
+          "heading": "Dua lapisan: alt singkat dan deskripsi panjang",
+          "blocks": [
+            {
+              "p": "Gambar yang kompleks memerlukan dua hal:"
+            },
+            {
+              "ol": [
+                "**Teks alt singkat** yang menyampaikan poin utama dalam satu atau dua kalimat.",
+                "**Detail lengkapnya** di dalam halaman itu sendiri, dalam bentuk tabel data, daftar, atau paragraf. Ini juga membantu pembaca yang dapat melihat dan menginginkan angka pastinya."
+              ]
+            },
+            {
+              "p": "Hubungkan keduanya jika letaknya berjauhan. `aria-describedby` dapat mengarahkan gambar ke deskripsi panjangnya, tetapi teks yang terlihat di halaman bermanfaat bagi semua orang, jadi utamakan cara itu."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/chart-alt-text-layers.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Diagram batang jumlah pendaftaran pada Q3 di samping dua lapisan teksnya. Teks alt singkat: “Diagram batang: jumlah pendaftaran naik setiap bulan pada Q3, dari 1.200 pada Juli menjadi 2.050 pada September”. Data di halaman, dalam bentuk tabel: Juli 1.200, Agustus 1.600, September 2.050.",
+                "caption": "Teks alt singkat menyampaikan poin utama; tabel di halaman menyajikan angkanya."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Contoh berdasarkan jenis grafik",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Grafik garis dalam laporan tahunan",
+                  "bad": "Grafik garis pendapatan",
+                  "good": "Grafik garis: pendapatan naik setiap tahun dari 2021 hingga 2025, dari €1,2 juta menjadi €3,4 juta, dengan lonjakan terbesar pada 2024"
+                },
+                {
+                  "context": "Diagram lingkaran hasil survei",
+                  "bad": "Diagram lingkaran yang menunjukkan hasil",
+                  "good": "Diagram lingkaran: 62% responden menggunakan pembaca layar setiap hari, 23% setiap minggu, dan 15% jarang"
+                },
+                {
+                  "context": "Diagram proses",
+                  "bad": "Diagram",
+                  "good": "Diagram alur penerbitan: draf, peninjauan, pemeriksaan aksesibilitas, lalu terbit. Langkah lengkapnya dijelaskan di bawah."
+                },
+                {
+                  "context": "Infografis dengan banyak statistik",
+                  "bad": "Infografis tentang aksesibilitas",
+                  "good": "Infografis: fakta-fakta penting tentang aksesibilitas web. Versi teksnya ada setelah gambar ini."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Daftar periksa untuk setiap grafik",
+          "blocks": [
+            {
+              "ul": [
+                "Sebutkan jenis grafiknya jika jenis itu membantu: garis, batang, lingkaran, peta.",
+                "Sebutkan apa yang diukur dan periode waktunya.",
+                "Nyatakan kesimpulan yang ingin didukung oleh grafik tersebut.",
+                "Sebutkan pencilan atau titik balik yang dirujuk dalam teks.",
+                "Jangan hanya mengandalkan warna, baik di grafik maupun di deskripsinya. “Garis merah” tidak berarti apa-apa bagi orang yang tidak dapat melihatnya."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Grafik sebagai gambar vs HTML sungguhan",
+          "blocks": [
+            {
+              "p": "Grafik yang dibuat dengan HTML atau SVG, dengan teksnya ada di dalam markup, dapat dibaca langsung oleh pembaca layar. Tangkapan layar grafik tidak bisa, sehingga teks alt dan deskripsi di sampingnya harus menanggung seluruh tugasnya. Grafik yang diekspor dari spreadsheet dan presentasi hampir selalu berupa tangkapan layar."
+            },
+            {
+              "p": "AltVision membaca gambar bersama teks di sekitarnya, sehingga dapat menyusun draf deskripsi grafik singkat yang sesuai dengan poin yang disampaikan artikel. Periksa setiap angka yang dicantumkannya dengan data sumber. Untuk aturan umumnya, lihat [cara menulis teks alt yang baik](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Seberapa panjang teks alt untuk sebuah grafik?",
+          "a": "Batasi alt itu sendiri pada satu atau dua kalimat yang memuat poin utama. Letakkan detailnya di halaman, dalam bentuk tabel atau paragraf, alih-alih di atribut alt yang sangat panjang yang tidak dapat dibaca sekilas atau disalin."
+        },
+        {
+          "q": "Bagaimana dengan longdesc?",
+          "a": "Atribut longdesc sudah usang di HTML dan dukungannya buruk. Sebagai gantinya, gunakan teks yang terlihat di halaman, tautan ke versi teks, atau aria-describedby."
+        },
+        {
+          "q": "Apakah grafik termasuk dalam WCAG 1.1.1?",
+          "a": "Ya. Grafik adalah konten non-teks, sehingga memerlukan alternatif teks yang memiliki tujuan yang sama. Untuk grafik, biasanya itu berarti ringkasan singkat ditambah datanya."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-vs-caption-vs-title",
+      "title": "Teks alt vs keterangan gambar vs atribut title",
+      "description": "Perbedaan antara teks alt, keterangan gambar (caption), dan atribut title, siapa yang melihat masing-masing, dan mana yang perlu digunakan untuk aksesibilitas dan SEO.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Teks alt menggantikan gambar bagi orang yang tidak dapat melihatnya. Keterangan gambar adalah teks terlihat yang melengkapi gambar bagi semua orang. Atribut title adalah tooltip saat kursor diarahkan yang tidak pernah dilihat kebanyakan orang. Gunakan teks alt untuk setiap gambar yang bermakna, tambahkan keterangan jika semua orang memerlukan konteksnya, dan jangan mengandalkan title.",
+      "sections": [
+        {
+          "heading": "Perbandingan berdampingan",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/alt-caption-title.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Sebuah foto dengan keterangan di bawahnya dan tooltip yang muncul saat kursor diarahkan. Label menjelaskan masing-masing: alt dibacakan oleh pembaca layar dan menggantikan gambar; keterangan terlihat oleh semua orang; tooltip title hanya muncul saat kursor mouse diarahkan, tidak di layar sentuh atau saat memakai keyboard.",
+                "caption": "Teks alt, keterangan gambar, dan atribut title menjangkau orang yang berbeda."
+              }
+            },
+            {
+              "ul": [
+                "**Teks alt (`alt`)** — dibacakan oleh pembaca layar, ditampilkan saat gambar gagal dimuat, dan digunakan oleh mesin pencari. Fungsinya: menyampaikan apa yang ditampilkan atau dilakukan gambar.",
+                "**Keterangan (`<figcaption>`)** — terlihat oleh semua orang dan dibacakan oleh pembaca layar. Fungsinya: konteks tambahan, kredit, atau komentar tentang gambar.",
+                "**Atribut title (`title`)** — tooltip saat kursor mouse diarahkan. Tidak ditampilkan di layar sentuh atau bagi pengguna keyboard, dan dibacakan secara tidak konsisten oleh pembaca layar. Fungsinya: jarang menjadi alat yang tepat."
+              ]
+            },
+            {
+              "code": "<figure>\n  <img src=\"bridge.jpg\"\n       alt=\"Para pelari melintasi jembatan Västerbron saat Stockholm Marathon\">\n  <figcaption>Sekitar 20.000 pelari ikut serta tahun ini. Foto: A. Larsson</figcaption>\n</figure>"
+            }
+          ]
+        },
+        {
+          "heading": "Jangan mengulang teks yang sama dua kali",
+          "blocks": [
+            {
+              "p": "Jika teks alt dan keterangan menyatakan hal yang sama, pengguna pembaca layar akan mendengarnya dua kali. Biarkan masing-masing menjalankan tugasnya sendiri: alt mendeskripsikan gambar, dan keterangan menambahkan hal yang tidak dapat ditunjukkan gambar, seperti nama, tanggal, sumber, atau alasan gambar itu penting."
+            },
+            {
+              "p": "Jika keterangan sudah mendeskripsikan gambar sepenuhnya, Anda dapat menggunakan `alt=\"\"` agar pengguna pembaca layar tidak mendengar deskripsi yang sama dua kali: keterangan sudah memberi mereka informasinya. Jika gambar menampilkan sesuatu yang tidak disebutkan keterangan, seperti penampilan seseorang atau isi sebuah grafik, deskripsikan hal itu di teks alt."
+            }
+          ]
+        },
+        {
+          "heading": "Di WordPress",
+          "blocks": [
+            {
+              "p": "Pustaka media memiliki kolom terpisah untuk **Teks Alternatif**, **Keterangan**, **Judul**, dan **Deskripsi**. Hanya Teks Alternatif yang menjadi atribut `alt`. Kolom Judul terutama digunakan di dalam area admin dan tidak menggantikan teks alt. Keterangan muncul di bawah gambar jika tema atau blok menampilkannya."
+            },
+            {
+              "p": "Isi Teks Alternatif untuk setiap gambar yang bermakna — kolom inilah yang diisi oleh AltVision. Lihat [cara menambahkan teks alt di WordPress](/en/guides/how-to-add-alt-text-in-wordpress/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Apakah judul gambar sama dengan teks alt?",
+          "a": "Tidak. Atribut title adalah tooltip, dan kolom Judul di WordPress adalah label internal. Keduanya tidak menggantikan teks alt, dan pembaca layar serta mesin pencari mengandalkan alt."
+        },
+        {
+          "q": "Apakah keterangan gambar menggantikan teks alt?",
+          "a": "Hanya jika keterangan itu mendeskripsikan gambar sepenuhnya. Dalam hal itu, alt kosong mencegah pengulangan. Jika gambar menampilkan lebih banyak dari yang disebutkan keterangan, gambar tetap memerlukan teks alt untuk hal tersebut, dan teks alt itu tidak boleh mengulang keterangan."
+        },
+        {
+          "q": "Mana yang penting untuk SEO: alt, keterangan, atau title?",
+          "a": "Teks alt adalah sinyal utama untuk gambar, dan keterangan di dekat gambar juga membantu mesin pencari memahaminya. Atribut title hampir tidak berpengaruh atau sama sekali tidak berpengaruh."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "european-accessibility-act-images",
+      "title": "European Accessibility Act dan teks alt gambar",
+      "description": "Arti European Accessibility Act (EAA) bagi gambar di situs web dan toko online: siapa yang dicakupnya, standar WCAG di baliknya, dan cara membereskan teks alt.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "European Accessibility Act (Undang-Undang Aksesibilitas Eropa) berlaku sejak 28 Juni 2025. Undang-undang ini mencakup banyak layanan konsumen yang dijual di UE, termasuk e-commerce. Situs web yang memenuhi standar harmonisasi EN 301 549 dianggap memenuhi persyaratan web undang-undang tersebut. Standar itu dibangun di atas WCAG level AA, sehingga gambar memerlukan alternatif teks yang layak. Usaha mikro yang menyediakan layanan dikecualikan.",
+      "sections": [
+        {
+          "heading": "Siapa yang dicakup EAA",
+          "blocks": [
+            {
+              "p": "EAA (Direktif (UE) 2019/882) menetapkan persyaratan aksesibilitas untuk produk dan layanan yang dijual kepada konsumen di UE. Layanan yang dicakupnya antara lain:"
+            },
+            {
+              "ul": [
+                "e-commerce: toko online serta situs web dan aplikasi yang digunakan untuk menjual kepada konsumen",
+                "layanan perbankan konsumen",
+                "e-book dan perangkat lunak yang digunakan untuk membacanya",
+                "komunikasi elektronik, serta bagian dari layanan transportasi penumpang seperti situs web, aplikasi, dan penjualan tiket"
+              ]
+            },
+            {
+              "p": "Undang-undang ini juga berlaku bagi bisnis di luar UE jika mereka menjual layanan tersebut kepada konsumen di UE. Usaha mikro yang menyediakan layanan, yaitu yang memiliki kurang dari 10 karyawan dan omzet tahunan atau total neraca tahunan sebesar €2 juta atau kurang, dikecualikan dari persyaratan layanan. Setiap negara UE telah memasukkan direktif ini ke dalam hukum nasionalnya dan menentukan sendiri penegakan serta sanksinya."
+            }
+          ]
+        },
+        {
+          "heading": "Artinya bagi gambar",
+          "blocks": [
+            {
+              "p": "EAA sendiri ditulis dalam istilah umum: informasi harus dapat dipersepsikan, dan konten non-teks harus memiliki alternatif teks. Berdasarkan Pasal 15, produk dan layanan yang memenuhi standar harmonisasi yang dikutip dalam Jurnal Resmi Uni Eropa dianggap sesuai, untuk persyaratan yang dicakup oleh standar tersebut. Untuk situs web, standar itu adalah EN 301 549. Edisi yang dikutip, V3.2.1, menggunakan WCAG 2.1 level AA. Edisi baru, V4.1.1, diterbitkan pada September 2026 dan beralih ke WCAG 2.2 level AA. Edisi ini menggantikan V3.2.1 setelah dikutip dalam Jurnal Resmi, sehingga WCAG 2.2 AA adalah target yang lebih aman untuk pekerjaan baru. Standar tersebut adalah cara yang lazim untuk menunjukkan kepatuhan, tetapi bukan satu-satunya. Untuk gambar, persyaratan utama di kedua versi adalah [kriteria keberhasilan WCAG 1.1.1](/en/guides/wcag-alt-text-requirements/):"
+            },
+            {
+              "ul": [
+                "Gambar informatif, termasuk foto produk, memerlukan teks alt yang menyampaikan informasi yang sama.",
+                "Gambar di dalam tautan dan tombol memerlukan teks alt yang menjelaskan tindakannya.",
+                "[Gambar dekoratif](/en/guides/decorative-images-empty-alt-text/) memerlukan alt kosong agar dilewati.",
+                "[Grafik dan infografis](/en/guides/alt-text-for-charts-and-graphs/) memerlukan alternatif singkat ditambah datanya dalam bentuk teks."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Rencana praktis",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/eaa-plan.svg",
+                "width": 800,
+                "height": 410,
+                "alt": "Lima langkah berurutan untuk menyiapkan gambar menghadapi European Accessibility Act, yang berlaku sejak 28 Juni 2025: temukan kekurangan di halaman-halaman utama; perbaiki template seperti logo, ikon, dan tombol; perbaiki konten seperti produk dan artikel; cegah kekurangan baru dengan teks alt saat unggah; terbitkan pernyataan aksesibilitas yang menjelaskan cara melaporkan masalah.",
+                "caption": "Urutan kerja yang praktis untuk kepatuhan gambar terhadap EAA."
+              }
+            },
+            {
+              "ol": [
+                "**Temukan kekurangannya.** Lakukan pemeriksaan di halaman-halaman utama Anda: beranda, halaman kategori, halaman produk, checkout. [Ekstensi browser AltVision](/en/guides/find-missing-alt-text/) menyoroti gambar yang belum memiliki teks alt di halaman mana pun.",
+                "**Perbaiki template.** Logo, ikon, dan tombol di tema Anda muncul di setiap halaman, jadi sekali diperbaiki, semuanya ikut beres di mana-mana.",
+                "**Perbaiki konten.** Tangani gambar produk dan artikel, dimulai dari yang paling sering dikunjungi. Lihat [teks alt untuk gambar produk](/en/guides/alt-text-for-product-images/).",
+                "**Cegah kekurangan baru.** Jadikan teks alt bagian dari proses penerbitan, agar unggahan baru tidak tayang tanpa teks alt.",
+                "**Terbitkan pernyataan aksesibilitas** yang menjelaskan bagaimana layanan Anda memenuhi persyaratan dan bagaimana orang dapat melaporkan masalah."
+              ]
+            },
+            {
+              "p": "Teks alt hanyalah salah satu bagian dari aksesibilitas. Kontras warna, akses keyboard, formulir, dan teks keterangan (caption) untuk video juga penting. Ekstensi AltVision juga memeriksa kontras warna berdasarkan WCAG dan menyimulasikan buta warna serta low vision (gangguan penglihatan)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kapan European Accessibility Act mulai berlaku?",
+          "a": "Persyaratannya berlaku sejak 28 Juni 2025. Beberapa layanan yang sudah ada di pasar mendapat masa transisi, tetapi situs web dan aplikasi baru harus sudah patuh sekarang."
+        },
+        {
+          "q": "Apakah EAA berlaku untuk situs web saya?",
+          "a": "EAA berlaku jika Anda menjual layanan yang dicakupnya, seperti e-commerce, kepada konsumen di UE dan Anda bukan usaha mikro (kurang dari 10 karyawan, dan omzet tahunan atau total neraca tahunan sebesar €2 juta atau kurang). Periksa undang-undang pelaksana di negara Anda sendiri, dan mintalah nasihat hukum jika Anda ragu."
+        },
+        {
+          "q": "Level WCAG mana yang diwajibkan EAA?",
+          "a": "EAA sendiri tidak menyebutkan versi WCAG. Memenuhi standar harmonisasi EN 301 549 menimbulkan praduga kesesuaian. Edisi yang dikutip sejauh ini, V3.2.1, menggunakan WCAG 2.1 level AA. Edisi baru, V4.1.1 (September 2026), menggunakan WCAG 2.2 level AA dan berlaku setelah dikutip dalam Jurnal Resmi Uni Eropa. Targetkan WCAG 2.2 AA."
+        }
+      ],
+      "category": "standards-testing"
+    }
+  ]
+}
