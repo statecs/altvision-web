@@ -1,0 +1,988 @@
+{
+  "source": {
+    "shared": "be39e0720ea4d2e7",
+    "how-to-add-alt-text-in-wordpress": "cb2eff85ea0dfa42",
+    "wcag-alt-text-requirements": "a977e6fdd405143a",
+    "how-to-write-good-alt-text": "7b858294ff7af31d",
+    "find-missing-alt-text": "ee28bd32016edc37",
+    "decorative-images-empty-alt-text": "fcda37a53017ba09",
+    "alt-text-for-seo": "af4c31a9fdae6fe7",
+    "alt-text-for-product-images": "3475f1ccc24c7a41",
+    "alt-text-for-charts-and-graphs": "736d8dd9b51acdc9",
+    "alt-text-vs-caption-vs-title": "cdf48546274121fd",
+    "european-accessibility-act-images": "375fa0a81b4f595e"
+  },
+  "categories": [
+    {
+      "id": "writing",
+      "title": "Psaní alternativního textu",
+      "description": "Co psát u fotografií, dekorativních obrázků, grafů a popisků.",
+      "image": {
+        "src": "/illustrations/category-writing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Dobrý alternativní text říká, co obrázek znamená na dané stránce. Tyto návody pokrývají běžné situace: fotografie, dekorativní obrázky, které se mají přeskočit, grafy a infografiky a také to, čím se alternativní text liší od popisků a titulků."
+    },
+    {
+      "id": "wordpress-stores-seo",
+      "title": "WordPress, e-shopy a SEO",
+      "description": "Přidávání alternativního textu ve WordPressu, popisy produktových fotografií a vyhledávání obrázků.",
+      "image": {
+        "src": "/illustrations/category-wordpress-stores-seo.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Většina obrázků žije v redakčním systému nebo v e-shopu. Tyto návody ukazují, kam ve WordPressu patří alternativní text, jak popsat produktové fotografie v celém katalogu a jak alternativní text pomáhá obrázkům objevit se ve vyhledávání."
+    },
+    {
+      "id": "standards-testing",
+      "title": "Standardy a testování",
+      "description": "Co vyžadují WCAG a Evropský akt o přístupnosti a jak zkontrolovat web.",
+      "image": {
+        "src": "/illustrations/category-standards-testing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Co pravidla požadují a jak ověřit, že je splňujete: kritérium úspěšnosti WCAG 1.1.1, Evropský akt o přístupnosti a rychlé způsoby, jak najít obrázky bez alternativního textu."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "how-to-add-alt-text-in-wordpress",
+      "title": "Jak přidat alternativní text k obrázkům ve WordPressu",
+      "description": "Přidejte alternativní text v knihovně médií a v blokovém editoru WordPressu ručně, nebo ho pro nové i stávající obrázky generujte automaticky pluginem AltVision.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Ve WordPressu se alternativní text nastavuje v poli Alternativní text u obrázku – v knihovně médií nebo v postranním panelu bloku Obrázek. Bezplatný plugin AltVision přidá na obě místa tlačítko Generate Alt Text, napíše popisy podle obrázku a okolního textu a všechny obrázky bez alternativního textu vypíše na jednom místě.",
+      "sections": [
+        {
+          "heading": "Ruční přidání alternativního textu",
+          "blocks": [
+            {
+              "p": "WordPress ukládá alternativní text ke každému obrázku. Nastavit ho můžete na dvou místech:"
+            },
+            {
+              "ol": [
+                "**Knihovna médií:** přejděte do Média → Knihovna médií, klikněte na obrázek a v podrobnostech přílohy vyplňte pole Alternativní text. Ten se pak použije jako výchozí při každém vložení obrázku.",
+                "**Blokový editor:** vyberte blok Obrázek, otevřete postranní panel s nastavením bloku a upravte pole Alternativní text. Změna platí jen pro toto jedno umístění obrázku."
+              ]
+            },
+            {
+              "p": "Obě místa jsou na sobě nezávislá: blok Obrázek si ponechá alternativní text, který měl v okamžiku vložení obrázku. Pokud obrázek v knihovně médií později upravíte, zkontrolujte příspěvky, které ho už používají."
+            },
+            {
+              "p": "Pole nechte prázdné jen u čistě dekorativních obrázků – WordPress pak vypíše `alt=\"\"` a čtečky obrazovky obrázek přeskočí. Kdy je to správně, vysvětluje návod [požadavky WCAG na alternativní text](/en/guides/wcag-alt-text-requirements/)."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/wordpress-alt-text-fields.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Dvě obrazovky WordPressu. Vlevo: podrobnosti přílohy bridge.jpg v knihovně médií s polem Alternativní text vyplněným textem „Běžci na mostě“. Vpravo: blok Obrázek v editoru se stejným alternativním textem v postranním panelu bloku.",
+                "caption": "Knihovna médií nastavuje výchozí alternativní text, blok Obrázek ho nastavuje pro jedno umístění."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Generování alternativního textu pluginem AltVision",
+          "blocks": [
+            {
+              "p": "[AltVision – AI Alt Text Generator](https://wordpress.org/plugins/altvision-ai-alt-text-generator/) je bezplatný plugin z adresáře WordPress.org. Prohlédne si obrázek i nadpisy, odstavce a popisky v jeho okolí na stránce, takže popis odpovídá tomu, jakou roli obrázek v obsahu hraje."
+            },
+            {
+              "ol": [
+                "V administraci přejděte do Pluginy → Instalace pluginů, vyhledejte **AltVision**, nainstalujte ho a aktivujte. Bezplatná verze nevyžaduje žádný API klíč.",
+                "Otevřete **Nastavení → AltVision** a zvolte výchozí jazyk generovaného alternativního textu (podporováno je 31 jazyků) a to, zda se má jako kontext používat okolní text stránky.",
+                "V knihovně médií otevřete obrázek a klikněte na **Generate Alt Text** (vygenerovat alternativní text). V blokovém editoru vyberte blok Obrázek a v panelu Alt Text Generator v postranním panelu použijte **Generate alternative text**.",
+                "Přečtěte si návrh a podle potřeby ho upravte – uloží se do pole Alternativní text u obrázku stejně jako jakýkoli alternativní text, který napíšete sami."
+              ]
+            },
+            {
+              "p": "Plugin funguje také v editoru Elementor a s obrázky poskytovanými přes CDN, pokud je URL obrázku veřejně dostupná. Podporuje formáty JPG, PNG, WebP, GIF a AVIF."
+            }
+          ]
+        },
+        {
+          "heading": "Oprava alternativního textu v celé knihovně médií",
+          "blocks": [
+            {
+              "p": "AltVision přidá do menu administrace položku **Alt Text Manager**. Ta vypíše všechny obrázky s jejich současným alternativním textem a navrženým novým, spolu s počty všech souborů, souborů s alternativním textem a souborů bez něj."
+            },
+            {
+              "ul": [
+                "Klikněte na **No Alt Text** a uvidíte přesně, které obrázky potřebují úpravu.",
+                "Vyberte obrázky, vygenerujte návrhy alternativního textu, zkontrolujte je v tabulce a použijte ty, se kterými souhlasíte.",
+                "Prémiové tarify zpracují mnoho obrázků najednou, včetně celé knihovny, a umí alternativní text vygenerovat automaticky při nahrání obrázku."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Limity bezplatné a prémiové verze",
+          "blocks": [
+            {
+              "p": "Bezplatný plugin vygeneruje alternativní text pro 10 obrázků denně, po jednom. Prémiová verze limit zvyšuje na 500 obrázků denně a přidává hromadné zpracování, generování při nahrání a vlastní styl výstupu. Kredity si můžete koupit i bez předplatného."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kde ve WordPressu najdu pole pro alternativní text?",
+          "a": "V knihovně médií otevřete obrázek a použijte pole Alternativní text v podrobnostech přílohy. V blokovém editoru vyberte blok Obrázek a pole Alternativní text najdete v postranním panelu s nastavením bloku."
+        },
+        {
+          "q": "Projeví se změna alternativního textu v knihovně médií ve stávajících příspěvcích?",
+          "a": "Ne. Blok Obrázek si ponechá alternativní text, který měl v okamžiku vložení obrázku. Upravte blok v každém příspěvku, nebo obrázek vložte znovu."
+        },
+        {
+          "q": "Umí WordPress generovat alternativní text automaticky?",
+          "a": "Sám ne. Plugin jako AltVision generuje alternativní text z obrázku a jeho okolního obsahu, buď po jednotlivých obrázcích, nebo v prémiových tarifech automaticky při nahrání a hromadně."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "wcag-alt-text-requirements",
+      "title": "Požadavky WCAG na alternativní text srozumitelně",
+      "description": "Co kritérium úspěšnosti WCAG 1.1.1 vyžaduje od alternativního textu obrázků: informativní, dekorativní, funkční a složité obrázky i obrázky textu, s příklady a častými chybami.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Kritérium úspěšnosti WCAG 1.1.1 Netextový obsah (úroveň A) vyžaduje, aby každý obrázek, který nese informaci, měl textovou alternativu plnící stejný účel. Dekorativní obrázky musí být před asistivními technologiemi skryty prázdným atributem alt (alt=\"\"). Pravidlo je ve WCAG 2.1 i 2.2 stejné.",
+      "sections": [
+        {
+          "heading": "Co říká kritérium úspěšnosti 1.1.1",
+          "blocks": [
+            {
+              "p": "1.1.1 Netextový obsah je kritérium úrovně A, tedy nejzákladnější úrovně shody s WCAG. Veškerý netextový obsah prezentovaný uživateli potřebuje textovou alternativu, která plní rovnocenný účel, s několika výjimkami, jako jsou dekorace, CAPTCHA a testy. U obrázků na webu je textovou alternativou téměř vždy atribut `alt`."
+            },
+            {
+              "p": "Zákony a normy o přístupnosti, které odkazují na WCAG 2.1 nebo 2.2 na úrovni AA – například EN 301 549 v rámci Evropského aktu o přístupnosti nebo pravidlo amerického ministerstva spravedlnosti k hlavě II zákona ADA – zahrnují i 1.1.1, protože úroveň AA zahrnuje všechna kritéria úrovně A."
+            }
+          ]
+        },
+        {
+          "heading": "Co napsat u jednotlivých druhů obrázků",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/wcag-image-types.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Pět druhů obrázků a co u každého požaduje WCAG 1.1.1. Informativní: popište, co zobrazuje. Dekorativní: prázdný alt. Funkční, například tlačítko vyhledávání: řekněte, co dělá. Text v obrázku, například banner s výprodejem: zopakujte text. Složitý, například graf: krátký alt a k tomu data na stránce.",
+                "caption": "Co napsat u jednotlivých druhů obrázků podle WCAG 1.1.1."
+              }
+            },
+            {
+              "ul": [
+                "**Informativní obrázky** (fotografie, ilustrace, které přidávají význam): popište, co obrázek v daném kontextu sděluje. `alt=\"Dobrovolníci sázejí stromy podél břehu řeky\"`",
+                "**Dekorativní obrázky** (oddělovače, ozdobné prvky na pozadí, obrázky, jejichž obsah už je v textu vedle nich): použijte prázdný alt, `alt=\"\"`. Atribut nevynechávejte.",
+                "**Funkční obrázky** (obrázek, který je odkazem nebo tlačítkem): popište akci nebo cíl, ne obrázek. Tlačítko s lupou dostane `alt=\"Hledat\"`; logo odkazující na úvodní stránku dostane `alt=\"AltVision – úvodní stránka\"`.",
+                "**Obrázky textu**: alternativní text obsahuje stejná slova. Kde to jde, dejte přednost skutečnému textu – vyžaduje to kritérium 1.4.5 Obrázky textu (AA).",
+                "**Složité obrázky** (grafy, diagramy, mapy): uveďte krátký alt, který říká, co obrázek je a jaké je jeho hlavní sdělení, a úplná data nebo vysvětlení umístěte do textu nebo tabulky poblíž."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Časté chyby",
+          "blocks": [
+            {
+              "ul": [
+                "**Chybějící atribut alt.** Čtečky obrazovky pak často přečtou název souboru, například „IMG podtržítko 4021 tečka JPEG“.",
+                "**Alternativní text, který neodpovídá účelu,** například popis barev loga místo názvu společnosti, na jejíž web logo odkazuje.",
+                "**Názvy souborů nebo klíčová slova jako alternativní text**, například `alt=\"hero-banner-final-v2\"` nebo seznam výrazů pro SEO.",
+                "**Nadbytečné formulace** jako „obrázek…“ nebo „fotka…“ – čtečky obrazovky samy oznamují, že jde o obrázek.",
+                "**Opakování popisku** v altu slovo od slova, takže ho uživatelé čteček obrazovky slyší dvakrát."
+              ]
+            },
+            {
+              "p": "WCAG nestanoví maximální délku. Alternativní text pište k věci – obvykle stačí jedna věta – a delší vysvětlení přesuňte na stránku."
+            }
+          ]
+        },
+        {
+          "heading": "Jak zkontrolovat stránku podle kritéria 1.1.1",
+          "blocks": [
+            {
+              "p": "Automatické nástroje najdou obrázky bez atributu alt, ale jen člověk posoudí, zda alternativní text plní stejný účel jako obrázek. V praxi se osvědčuje najít chybějící alty automaticky a pak každý obrázek zkontrolovat v kontextu. Návod [jak na webu najít chybějící alternativní text](/en/guides/find-missing-alt-text/) provede obojím."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Vyžaduje WCAG alternativní text?",
+          "a": "Ano. Kritérium úspěšnosti 1.1.1 Netextový obsah (úroveň A) vyžaduje textovou alternativu u každého obrázku, který nese informaci, a prázdný alt (alt=\"\") u dekorativních obrázků."
+        },
+        {
+          "q": "Mají mít dekorativní obrázky alternativní text?",
+          "a": "Mají mít prázdný atribut alt, alt=\"\", aby je čtečky obrazovky přeskočily. Úplné vynechání atributu je chyba, protože mnoho čteček obrazovky pak přečte název souboru."
+        },
+        {
+          "q": "Jak dlouhý má být alternativní text podle WCAG?",
+          "a": "WCAG nestanoví žádný limit znaků. Napište co nejkratší text, který plní stejný účel jako obrázek, obvykle jednu větu, a delší popisy složitých obrázků umístěte přímo na stránku."
+        },
+        {
+          "q": "Změnila WCAG 2.2 pravidla pro alternativní text?",
+          "a": "Ne. Kritérium úspěšnosti 1.1.1 je ve WCAG 2.0, 2.1 i 2.2 stejné."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "how-to-write-good-alt-text",
+      "title": "Jak napsat dobrý alternativní text, s příklady",
+      "description": "Praktická pravidla pro alternativní text, který pomáhá uživatelům čteček obrazovky i ve vyhledávání obrázků: začněte tím podstatným, využijte kontext, vynechte „obrázek…“ – s příklady před a po.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Dobrý alternativní text říká, co obrázek znamená na dané stránce, ne vše, co na něm je. Začněte nejdůležitějším detailem, držte se zhruba jedné věty, podle okolního obsahu rozhodněte, co je podstatné, a vynechte „obrázek…“. Tatáž fotografie může na různých stránkách potřebovat různý alternativní text.",
+      "sections": [
+        {
+          "heading": "Šest pravidel, která pokryjí většinu obrázků",
+          "blocks": [
+            {
+              "ol": [
+                "**Popisujte účel, ne pixely.** Zeptejte se: kdyby obrázek zmizel, co by čtenáři chybělo?",
+                "**Využijte kontext.** Fotografie červené pohovky potřebuje na produktové stránce nábytku jiný alternativní text než v článku o osvětlení interiéru.",
+                "**Začněte tím, na čem záleží.** Uživatelé čteček obrazovky nemohou text rychle přelétnout očima, proto dejte hlavní téma na začátek.",
+                "**Buďte struční.** Obvykle stačí jedna věta. Dlouhá vysvětlení patří na stránku.",
+                "**Vynechte „obrázek…“ a „fotografie…“.** Slova „Snímek obrazovky“, „Ilustrace“ nebo „Graf“ uveďte jen tehdy, když záleží na samotném formátu.",
+                "**Přepište text, který je v obrázku.** Pokud obrázek obsahuje slova, která lidé potřebují, uveďte je v altu."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/same-image-different-alt.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Jedna fotografie červené pohovky se dvěma různými alternativními texty. Na produktové stránce nábytku: „Červená sametová trojmístná pohovka se zaoblenými područkami“. V článku o osvětlení: „Odpolední slunce z vysokého okna dopadá přes pohovku“.",
+                "caption": "Co má alternativní text obrázku říkat, rozhoduje stránka kolem něj."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Před a po",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Produktová stránka bundy do deště",
+                  "bad": "IMG_4021.jpg",
+                  "good": "Tmavě modrá bunda do deště s nasazenou kapucí, z boku, aby byl vidět podlepený zip"
+                },
+                {
+                  "context": "Zpravodajský článek o městském maratonu",
+                  "bad": "Obrázek běžících lidí",
+                  "good": "Běžci na mostě Västerbron během Stockholmského maratonu"
+                },
+                {
+                  "context": "Logo v záhlaví, odkazuje na úvodní stránku",
+                  "bad": "Logo s modrým kruhem",
+                  "good": "AltVision – úvodní stránka"
+                },
+                {
+                  "context": "Sloupcový graf ve čtvrtletní zprávě",
+                  "bad": "Graf",
+                  "good": "Sloupcový graf: počet registrací ve 3. čtvrtletí každý měsíc rostl, z 1 200 v červenci na 2 050 v září"
+                },
+                {
+                  "context": "Dekorativní vlnitý oddělovač mezi sekcemi",
+                  "bad": "Modrá vlnovka",
+                  "good": "(prázdný) alt=\"\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Alternativní text a SEO",
+          "blocks": [
+            {
+              "p": "Vyhledávače využívají alternativní text k pochopení obrázků, takže přesný alternativní text pomáhá i ve vyhledávání obrázků. Popište obrázek přirozeně a relevantní výraz zařaďte, jen když opravdu sedí – seznamy klíčových slov škodí uživatelům čteček obrazovky a umístění nepomáhají."
+            },
+            {
+              "p": "AltVision vám umožní přidat před generováním vlastní klíčová slova pro SEO a zapracuje je do popisu jen tam, kde zní přirozeně."
+            }
+          ]
+        },
+        {
+          "heading": "Psaní alternativního textu ve velkém",
+          "blocks": [
+            {
+              "p": "Na skutečném webu je nejtěžší objem. AltVision čte každý obrázek spolu s nadpisy, odstavci a popisky kolem něj, tedy se stejným kontextem, jaký po vás žádají tato pravidla, a napíše první verzi v kterémkoli z 31 jazyků. Návrhy kontrolujte – cílem je dobrá první verze během několika sekund, přičemž o tom, co se zveřejní, rozhoduje člověk."
+            },
+            {
+              "p": "Viz [jak přidat alternativní text ve WordPressu](/en/guides/how-to-add-alt-text-in-wordpress/), nebo vyzkoušejte generátor na [úvodní stránce AltVision](/en/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Co dělá alternativní text dobrým?",
+          "a": "Předává, co obrázek znamená na dané stránce, začíná nejdůležitějším detailem, má zhruba jednu větu a nezačíná slovy „obrázek…“."
+        },
+        {
+          "q": "Má alternativní text obsahovat klíčová slova pro SEO?",
+          "a": "Jen když klíčové slovo obrázek přirozeně popisuje. Alternativní text je především pro lidi; hromadění klíčových slov ho uživatelům čteček obrazovky zhoršuje a vyhledávání nepomáhá."
+        },
+        {
+          "q": "Umí alternativní text napsat AI?",
+          "a": "Ano. Nástroje jako AltVision analyzují obrázek a okolní text a navrhnou alternativní text, který odpovídá kontextu. Člověk by ho přesto měl zkontrolovat, zejména u obrázků, jejichž účel není zřejmý."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "find-missing-alt-text",
+      "title": "Jak na webu najít chybějící alternativní text",
+      "description": "Najděte obrázky bez alternativního textu na libovolné webové stránce pomocí bezplatného rozšíření prohlížeče nebo jednořádkové kontroly v konzoli a pak vygenerujte a zkontrolujte náhrady.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Obrázky bez alternativního textu najdete rychlou kontrolou v konzoli prohlížeče nebo pomocí bezplatného rozšíření AltVision pro Chrome či Firefox. To u každého obrázku na stránce zobrazí jeho alternativní text a označí ty, které žádný nemají. Kliknutím na označený obrázek vygenerujete návrh popisu.",
+      "sections": [
+        {
+          "heading": "Rychlá kontrola v konzoli prohlížeče",
+          "blocks": [
+            {
+              "p": "Otevřete stránku, stiskněte F12 (na Macu Cmd+Option+I), čímž otevřete vývojářské nástroje, a v záložce Console spusťte:"
+            },
+            {
+              "code": "document.querySelectorAll('img:not([alt])')"
+            },
+            {
+              "p": "Vypíše všechny elementy `<img>` bez atributu alt. Obrázky s `alt=\"\"` se nevypíšou, protože prázdný alt je u dekorativních obrázků správně – ty zkontrolujte okem."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/find-missing-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Stránka blogu se třemi obrázky. Dva kontrolou projdou: jeden má výstižný alternativní text a jeden prázdný alt, protože je dekorativní. Prostřední obrázek nemá atribut alt a je označen „Missing alt“. Pod stránkou konzole prohlížeče spouští kontrolu a nachází 1 obrázek bez altu.",
+                "caption": "Kontrola v konzoli vypíše obrázky bez atributu alt, ale ne dekorativní obrázky s prázdným altem."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Kontrola libovolné stránky rozšířením AltVision",
+          "blocks": [
+            {
+              "ol": [
+                "Nainstalujte AltVision z [Internetového obchodu Chrome](https://chromewebstore.google.com/detail/altvision-ai-alt-text-acc/iogpbgncdhijknmmhkllijfaioecfcoa) nebo z [Doplňků pro Firefox](https://addons.mozilla.org/firefox/addon/alt-vision/).",
+                "Otevřete stránku, kterou chcete zkontrolovat, a na panelu nástrojů klikněte na tlačítko AltVision.",
+                "Zapněte **Enable alt text tooltips** (zobrazovat alternativní text v bublinách). U každého obrázku se zobrazí jeho alternativní text; obrázky bez něj ukážou **No alt text – click to generate**.",
+                "Klikněte na označený obrázek, nechte z obrázku a textu vedle něj vygenerovat návrh a ten pak zkopírujte do svého redakčního systému. Generování vyžaduje prémiovou licenci, kredity nebo vlastní API klíč OpenAI či Claude; samotné kontroly jsou zdarma."
+              ]
+            },
+            {
+              "p": "Rozšíření mění jen to, co vidíte ve svém prohlížeči; samotného webu se nijak nedotkne. Nic se nikam neodesílá, dokud nekliknete na vygenerování alternativního textu pro obrázek."
+            },
+            {
+              "p": "**Batch Alt Text Manager** vypíše obrázky na stránce, takže je můžete vybrat, vygenerovat pro ně alternativní text najednou a výsledky porovnat vedle sebe. Bezplatná verze zobrazí prvních pět obrázků, prémiová všechny."
+            }
+          ]
+        },
+        {
+          "heading": "Když už jste tam, zkontrolujte i zbytek",
+          "blocks": [
+            {
+              "p": "Chybějící alternativní text málokdy přichází sám. Stejné rozšíření obsahuje nástroje i pro další běžné kontroly:"
+            },
+            {
+              "ul": [
+                "**Show ARIA attributes** ukáže popisky, které čtečky obrazovky oznamují u tlačítek a odkazů.",
+                "**Highlight Headers** pomůže ověřit, že struktura nadpisů dává smysl.",
+                "**Focus Finder** a **Tab order** umožní sledovat ovládání stránky klávesnicí.",
+                "**Vision Simulator** ukáže náhled stránky při protanopii, deuteranopii, tritanopii, achromatopsii, rozmazaném vidění nebo slabozrakosti.",
+                "**Contrast Ratio Checker** s kapátkem hodnotí kontrast podle WCAG AA a AAA pro běžný a velký text."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Oprava u zdroje",
+          "blocks": [
+            {
+              "p": "Pokud web běží na WordPressu, opravte alternativní text tam, kde je uložený, a ne stránku po stránce – viz [jak přidat alternativní text ve WordPressu](/en/guides/how-to-add-alt-text-in-wordpress/). Co má u jednotlivých obrázků zaznít, popisuje návod [jak napsat dobrý alternativní text](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Jak najdu obrázky bez alternativního textu?",
+          "a": "Spusťte v konzoli prohlížeče document.querySelectorAll('img:not([alt])'), nebo nainstalujte rozšíření AltVision a zapněte bubliny s alternativním textem, které označí každý obrázek bez něj."
+        },
+        {
+          "q": "Je prázdný atribut alt totéž co chybějící alternativní text?",
+          "a": "Ne. alt=\"\" záměrně označuje obrázek jako dekorativní, aby ho čtečky obrazovky přeskočily. Chybějící atribut alt je chyba a čtečky obrazovky mohou místo něj přečíst název souboru."
+        },
+        {
+          "q": "Je rozšíření AltVision zdarma?",
+          "a": "Ano, kontrolní nástroje – bubliny s alternativním textem, atributy ARIA, nadpisy, fokus a pořadí tabulátoru, simulátor vidění a kontrola kontrastu – jsou zdarma. Generování alternativního textu využívá prémiovou licenci, předplacené kredity nebo vlastní API klíč OpenAI či Claude."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "decorative-images-empty-alt-text",
+      "title": "Dekorativní obrázky: kdy použít prázdný alternativní text",
+      "description": "Kdy má mít obrázek místo popisu alt=\"\", jak rozlišit dekorativní obrázky od informativních a jak je označit v HTML a ve WordPressu.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Obrázek je dekorativní, pokud by jeho odstraněním nezmizela žádná informace. Dejte mu prázdný atribut alt (`alt=\"\"`), aby ho čtečky obrazovky přeskočily. Atribut nikdy nevynechávejte: když alt úplně chybí, mnoho čteček obrazovky místo něj přečte název souboru.",
+      "sections": [
+        {
+          "heading": "Dekorativní, nebo informativní?",
+          "blocks": [
+            {
+              "p": "Položte si jedinou otázku: **kdyby tu obrázek nebyl, chybělo by čtenáři něco?** Pokud ne, je dekorativní. Pokud přidává informaci, uvádí text nebo po kliknutí něco dělá, potřebuje popis."
+            },
+            {
+              "ul": [
+                "**Dekorativní:** textury na pozadí, oddělovače a ozdobné prvky, ilustrační fotografie, které jen dotvářejí atmosféru, ikony vedle textového popisku, který říká totéž.",
+                "**Informativní:** produktové fotografie, grafy, snímky obrazovky ukazující jednotlivý krok, fotografie, které jsou tématem článku, jakýkoli obrázek s textem, který lidé potřebují.",
+                "**Funkční:** obrázek, který je jediným obsahem odkazu nebo tlačítka. Jeho alternativní text popisuje, kam odkaz vede nebo co tlačítko dělá. Pokud má odkaz nebo tlačítko i viditelný text, který říká totéž, obrázek nic nepřidává a může mít `alt=\"\"`."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/decorative-decision-tree.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Rozhodovací strom. Je obrázek jediným obsahem odkazu nebo tlačítka? Pokud ano, popište, kam vede nebo co dělá. Pokud ne: chybělo by čtenáři něco, kdyby tu obrázek nebyl? Pokud ano, popište, co zobrazuje. Pokud ne, je dekorativní: použijte alt=\"\".",
+                "caption": "Dvě otázky rozhodnou, zda obrázek potřebuje popis, nebo prázdný alt."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Prázdný alt vs. chybějící alt",
+          "blocks": [
+            {
+              "p": "Vypadají podobně, ale chovají se úplně jinak:"
+            },
+            {
+              "code": "<!-- Dekorativní: čtečky obrazovky ho přeskočí -->\n<img src=\"wave.svg\" alt=\"\">\n\n<!-- Chybějící: mnoho čteček obrazovky přečte „wave tečka s v g“ -->\n<img src=\"wave.svg\">"
+            },
+            {
+              "p": "Prázdný alt je záměrné rozhodnutí. Chybějící alt je chyba, kterou automatické nástroje hlásí podle kritéria úspěšnosti WCAG 1.1.1."
+            },
+            {
+              "p": "Čistě CSS pozadí asistivní technologie už samy ignorují, takže žádný alt nepotřebují. U vložených (inline) SVG použitých jako dekorace přidejte `aria-hidden=\"true\"`."
+            }
+          ]
+        },
+        {
+          "heading": "Sporné případy",
+          "blocks": [
+            {
+              "ul": [
+                "**Ikona s textovým popiskem** (ikona telefonu vedle textu „Zavolejte nám“): dekorativní, `alt=\"\"`. Kdybyste ji popsali, čtečky obrazovky by řekly totéž dvakrát.",
+                "**Tlačítko jen s ikonou** (lupa, která odešle vyhledávání): funkční. Použijte `alt=\"Hledat\"`, ne „lupa“.",
+                "**Úvodní fotografie u článku na blogu:** často dekorativní. Pokud ukazuje něco, o čem článek pojednává, popište to.",
+                "**Obrázek s popiskem, který ho už popisuje:** pokud popisek říká vše, co obrázek ukazuje, `alt=\"\"` zabrání čtení téhož dvakrát. Pokud obrázek ukazuje víc, než říká popisek, napište alternativní text k tomu, co popisek vynechává."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Označení obrázků jako dekorativních ve WordPressu",
+          "blocks": [
+            {
+              "p": "Když ve WordPressu necháte pole **Alternativní text** v knihovně médií nebo v bloku Obrázek prázdné, výstupem bude `alt=\"\"`, což je pro dekorativní obrázky správně. Riziko je v tom, že prázdné pole vypadá stejně, ať už někdo usoudil, že je obrázek dekorativní, nebo ho prostě zapomněl vyplnit."
+            },
+            {
+              "p": "[Plugin AltVision pro WordPress](/en/guides/how-to-add-alt-text-in-wordpress/) vypíše všechny obrázky bez alternativního textu, takže je můžete jednou projít, popsat ty informativní a dekorativní záměrně ponechat prázdné."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Jaký alternativní text má mít dekorativní obrázek?",
+          "a": "Prázdný atribut alt: alt=\"\". Ten čtečkám obrazovky říká, aby obrázek přeskočily. Atribut neodstraňujte a nepište do něj „dekorace“ ani „spacer“."
+        },
+        {
+          "q": "Škodí prázdný alternativní text SEO?",
+          "a": "Ne. Dekorativní obrázky nenesou žádný význam, takže vyhledávače z jejich popisu nic nezískají. Úsilí o výstižné popisy věnujte obrázkům, na kterých záleží."
+        },
+        {
+          "q": "Může být obrázek v odkazu někdy dekorativní?",
+          "a": "Jen pokud odkaz obsahuje i text, který říká, kam vede. Pokud je obrázek jediným obsahem odkazu, jeho alternativní text musí popsat cíl odkazu."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-for-seo",
+      "title": "Alternativní text a SEO: co ve vyhledávání obrázků opravdu pomáhá",
+      "description": "Jak vyhledávače využívají alternativní text, jak do něj zařadit klíčová slova bez jejich hromadění a proč alternativní text psaný pro lidi je zároveň tím, co se ve vyhledávání obrázků umisťuje nejlépe.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Google využívá alternativní text spolu s obsahem stránky kolem obrázku, aby pochopil, co obrázek zobrazuje. Přesný a konkrétní alternativní text pomáhá obrázkům umístit se ve vyhledávání obrázků a může pomoci i celé stránce. Seznamy klíčových slov nepomáhají a uživatelům čteček obrazovky stránku zhoršují.",
+      "sections": [
+        {
+          "heading": "Jak vyhledávače využívají alternativní text",
+          "blocks": [
+            {
+              "p": "Podle pokynů Googlu pro obrázky využívá Google k pochopení obrázku alternativní text spolu s počítačovým viděním a obsahem stránky. Alternativní text patří k nejsilnějším textovým signálům vázaným na jeden konkrétní obrázek. Nejvíc to platí tam, kde lidé hledají právě obrázek: produkty, recepty, místa, diagramy."
+            },
+            {
+              "p": "Alternativní text není zkratkou k lepšímu umístění celé stránky. Pomáhá tehdy, když stránku zpřehlední, a nejlépe funguje na stránce, jejíž text už se stejnému tématu věnuje."
+            }
+          ]
+        },
+        {
+          "heading": "Klíčová slova bez hromadění",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/seo-keywords-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Dva alternativní texty k fotografii čokoládového dortu. Označený jako špatný: seznam klíčových slov „veganský dort, čokoládový dort, nejlepší recept na veganský čokoládový dort, jednoduchý dort“. Označený jako správný: „Kousek veganského čokoládového dortu s tmavou ganache a čerstvými malinami“, se zvýrazněným spojením „veganského čokoládového dortu“.",
+                "caption": "Klíčové slovo zapadá přirozeně, protože popisuje, co je na fotografii."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Stránka s receptem na veganský čokoládový dort",
+                  "bad": "veganský dort, čokoládový dort, nejlepší recept na veganský čokoládový dort, jednoduchý dort",
+                  "good": "Kousek veganského čokoládového dortu s tmavou ganache a čerstvými malinami"
+                },
+                {
+                  "context": "Produktová stránka trailových běžeckých bot",
+                  "bad": "boty",
+                  "good": "Oranžová trailová běžecká bota s hlubokým gumovým vzorkem, pohled z boku"
+                },
+                {
+                  "context": "Článek na blogu o stockholmském Starém Městě",
+                  "bad": "Stockholm cestování Stockholm hotely Gamla Stan",
+                  "good": "Úzká dlážděná ulička v Gamla Stan ve Stockholmu, lemovaná okrovými domy"
+                }
+              ]
+            },
+            {
+              "p": "Lepší verze používají slova, která by hledající zadal („veganský čokoládový dort“, „trailová běžecká bota“, „Gamla Stan“), protože obrázek skutečně popisují. To je celý test: **klíčové slovo patří do alternativního textu, jen pokud o obrázku platí.**"
+            }
+          ]
+        },
+        {
+          "heading": "Zbytek SEO obrázků",
+          "blocks": [
+            {
+              "ul": [
+                "**Popisné názvy souborů:** `orange-trail-running-shoe.webp`, ne `IMG_4021.webp`.",
+                "**Umisťujte obrázky k souvisejícímu textu:** nadpisy a popisky vedle obrázku také pomáhají pochopit, co zobrazuje.",
+                "**Používejte skutečné elementy `<img>`** pro obsahové obrázky. Obrázky na pozadí v CSS se jako obrázky neindexují.",
+                "**Poskytujte moderní formáty v rozumných velikostech** (WebP nebo AVIF) a nastavte šířku a výšku, aby stránka při načítání neposkakovala.",
+                "**Důležité obrázky uveďte v souboru sitemap**, nebo zajistěte, aby byly dostupné ze stránek, které mohou procházet roboti vyhledávačů."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Přidání klíčových slov v AltVision",
+          "blocks": [
+            {
+              "p": "AltVision vám umožní přidat vlastní klíčová slova pro SEO ještě před vygenerováním alternativního textu. Zapracuje je do popisu jen tam, kde k obrázku sedí, takže dostanete alternativní text, který pro uživatele čteček obrazovky zní přirozeně, a přesto obsahuje výrazy, na kterých vám záleží. Pravidla, kterými se řídí, najdete v návodu [jak napsat dobrý alternativní text](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Pomáhá alternativní text SEO?",
+          "a": "Ano, hlavně ve vyhledávání obrázků. Google využívá alternativní text spolu s okolním obsahem stránky, aby obrázkům porozuměl. Nejvíc pomáhá na stránkách, kde lidé hledají právě obrázky, například u produktů a receptů."
+        },
+        {
+          "q": "Jak dlouhý má být alternativní text kvůli SEO?",
+          "a": "Tak dlouhý, aby obrázek přesně popsal, což je obvykle jedna věta o zhruba 125 znacích nebo méně. Delší text se nijak neodmění a poslouchat ho je únavné."
+        },
+        {
+          "q": "Trestá se hromadění klíčových slov v alternativním textu?",
+          "a": "Zásady Googlu týkající se spamu hromadění klíčových slov výslovně zmiňují a jeho pokyny pro obrázky varují před zaplňováním atributů alt klíčovými slovy. V lepším případě se to ignoruje, v horším to poškodí hodnocení stránky – a uživatelům čteček obrazovky to uškodí vždycky."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-product-images",
+      "title": "Alternativní text pro produktové obrázky v e-shopech",
+      "description": "Jak psát alternativní text k produktovým fotografiím v e-shopech a ve WooCommerce: co uvádět, jak zacházet s galeriemi a variantami a jak pokrýt celý katalog.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Alternativní text produktového obrázku má zákazníkovi, který fotografii nevidí, sdělit to, co by se z ní dozvěděl: o jaký produkt jde a jaké detaily fotografie ukazuje, například barvu, materiál, úhel pohledu nebo produkt při používání. Každá fotografie v galerii by měla říct, čím se právě tento záběr liší.",
+      "sections": [
+        {
+          "heading": "Co uvádět",
+          "blocks": [
+            {
+              "ol": [
+                "**Typ a název produktu,** stručně: „Lněná košile“, ne celý katalogový název s kódem SKU.",
+                "**Co ukazuje tato fotografie** a ostatní ne: pohled zezadu, detail prošívání, na modelce či modelovi, vedle notebooku pro představu o velikosti.",
+                "**Viditelné vlastnosti, na kterých kupujícímu záleží:** barva, vzor, materiál, povrchová úprava.",
+                "**Text na produktu,** pokud je důležitý, například potištěný slogan nebo etiketa."
+              ]
+            },
+            {
+              "p": "Vynechte cenu, „kupte teď“ a vše, co na fotografii není. To patří do textu stránky."
+            }
+          ]
+        },
+        {
+          "heading": "Galerie a varianty",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/product-gallery-alt-text.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Čtyři fotografie dubového jídelního stolu v galerii, každá s vlastním alternativním textem: pohled zepředu, „Jídelní stůl z masivního dubu, pohled zepředu, pro šest osob“; detail, „Olejovaná dubová deska s přirozenou kresbou dřeva“; velikost, „Stůl s notebookem na desce pro představu o velikosti“; při používání, „Stůl prostřený k večeři, u něj sedí čtyři lidé“.",
+                "caption": "Každá fotografie v galerii popisuje, co daný záběr přidává."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Fotografie 1 ze 4 v galerii, pohled zepředu",
+                  "bad": "Dubový jídelní stůl",
+                  "good": "Jídelní stůl z masivního dubu se zužujícími se nohami, pohled zepředu, pro šest osob"
+                },
+                {
+                  "context": "Fotografie 2 ze 4 v galerii, detail",
+                  "bad": "Dubový jídelní stůl",
+                  "good": "Detail olejované dubové desky stolu s přirozenou kresbou dřeva"
+                },
+                {
+                  "context": "Vzorník barevné varianty",
+                  "bad": "Vzorek",
+                  "good": "Šalvějově zelená"
+                },
+                {
+                  "context": "Lifestylová fotografie",
+                  "bad": "Šťastná rodina",
+                  "good": "Dubový jídelní stůl prostřený k večeři ve světlé kuchyni, u něj sedí čtyři lidé"
+                }
+              ]
+            },
+            {
+              "p": "Stejný alternativní text u všech obrázků v galerii patří k nejčastějším problémům produktových stránek. Uživatel čtečky obrazovky uslyší čtyřikrát tutéž větu a nedozví se nic nového."
+            }
+          ]
+        },
+        {
+          "heading": "Jak pokrýt celý katalog",
+          "blocks": [
+            {
+              "p": "E-shopy mají často tisíce obrázků a mnohé z nich nahráli dodavatelé úplně bez alternativního textu. Postupujte v tomto pořadí:"
+            },
+            {
+              "ol": [
+                "Hlavní obrázky nejprodávanějších produktů.",
+                "Zbývající hlavní produktové obrázky.",
+                "Obrázky v galeriích, počínaje záběry, které ukazují detaily nezmíněné v popisu produktu.",
+                "Bannery kategorií a marketingové obrázky."
+              ]
+            },
+            {
+              "p": "Ve WooCommerce jsou produktové fotografie běžné obrázky v knihovně médií WordPressu, takže [plugin AltVision pro WordPress](/en/guides/how-to-add-alt-text-in-wordpress/) dokáže najít ty, kterým chybí alternativní text, a navrhnout k nim popisy. Čte kontext kolem každého obrázku, takže produktová fotografie dostane alternativní text, který k produktu sedí. Verze Premium přidává hromadné zpracování pro velké knihovny. Návrhy si před zveřejněním zkontrolujte."
+            }
+          ]
+        },
+        {
+          "heading": "Proč na tom e-shopu záleží",
+          "blocks": [
+            {
+              "p": "Přístupné produktové stránky jsou dnes pro mnoho e-shopů v EU zákonnou povinností podle [Evropského aktu o přístupnosti](/en/guides/european-accessibility-act-images/). Výstižný alternativní text produktů navíc pomáhá, aby se fotografie zobrazovaly ve vyhledávání obrázků, kde zákazníci často začínají."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Má alternativní text produktu obsahovat značku a model?",
+          "a": "Uveďte je, pokud pomáhají určit, co je na fotografii, ale držte se stručnosti. Celý název produktu už na stránce je, takže ho alternativní text nemusí opakovat celý."
+        },
+        {
+          "q": "Potřebují alternativní text i náhledy?",
+          "a": "Pokud je náhled odkaz nebo tlačítko, které otevře větší obrázek, má jeho alternativní text říct, kterou fotografii otevře, například „Pohled zezadu“. Pokud je stejný obrázek s alternativním textem zobrazen hned vedle, může náhled popsat jen rozdíl."
+        },
+        {
+          "q": "Můžu jako alternativní text u všech obrázků použít název produktu?",
+          "a": "Je to lepší než nic, ale všechny obrázky v galerii pak znějí stejně. Doplňte, co každá fotografie ukazuje jiného."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-charts-and-graphs",
+      "title": "Alternativní text pro grafy, diagramy a infografiky",
+      "description": "Jak popsat grafy, diagramy a infografiky pro uživatele čteček obrazovky: krátký alternativní text s hlavním sdělením a k tomu delší popis nebo datová tabulka.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Alternativní text grafu má sdělit jeho hlavní pointu, ne předčítat každé číslo. Uveďte, o jaký typ grafu jde, co měří a co ukazuje. Úplná data pak umístěte tam, kam se dostane každý, například do tabulky nebo odstavce vedle grafu.",
+      "sections": [
+        {
+          "heading": "Dvě vrstvy: krátký alt a dlouhý popis",
+          "blocks": [
+            {
+              "p": "Složité obrázky potřebují dvě věci:"
+            },
+            {
+              "ol": [
+                "**Krátký alternativní text,** který v jedné nebo dvou větách podá hlavní sdělení.",
+                "**Úplné podrobnosti** přímo na stránce, jako datovou tabulku, seznam nebo odstavec. To pomůže i vidícím čtenářům, kteří chtějí přesná čísla."
+              ]
+            },
+            {
+              "p": "Pokud jsou obě vrstvy daleko od sebe, propojte je. Atribut `aria-describedby` může obrázek navázat na dlouhý popis, ale viditelný text na stránce funguje pro všechny, proto dejte přednost jemu."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/chart-alt-text-layers.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Sloupcový graf registrací ve 3. čtvrtletí a vedle něj jeho dvě textové vrstvy. Krátký alternativní text: „Sloupcový graf: počet registrací ve 3. čtvrtletí každý měsíc rostl, z 1 200 v červenci na 2 050 v září“. Data na stránce jako tabulka: červenec 1 200, srpen 1 600, září 2 050.",
+                "caption": "Krátký alternativní text podá hlavní sdělení, tabulka na stránce dodá čísla."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Příklady podle typu grafu",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Spojnicový graf ve výroční zprávě",
+                  "bad": "Spojnicový graf tržeb",
+                  "good": "Spojnicový graf: tržby od roku 2021 do roku 2025 každoročně rostly, z 1,2 mil. € na 3,4 mil. €, největší skok nastal v roce 2024"
+                },
+                {
+                  "context": "Koláčový graf odpovědí z průzkumu",
+                  "bad": "Koláčový graf s výsledky",
+                  "good": "Koláčový graf: 62 % respondentů používá čtečku obrazovky denně, 23 % týdně a 15 % zřídka"
+                },
+                {
+                  "context": "Diagram procesu",
+                  "bad": "Diagram",
+                  "good": "Diagram postupu publikace: koncept, revize, kontrola přístupnosti, poté publikování. Jednotlivé kroky jsou podrobně popsány níže."
+                },
+                {
+                  "context": "Infografika s mnoha statistikami",
+                  "bad": "Infografika o přístupnosti",
+                  "good": "Infografika: klíčová fakta o přístupnosti webu. Textová verze následuje pod obrázkem."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Kontrolní seznam pro každý graf",
+          "blocks": [
+            {
+              "ul": [
+                "Uveďte typ grafu, pokud je to užitečné: spojnicový, sloupcový, koláčový, mapa.",
+                "Pojmenujte, co se měří a za jaké období.",
+                "Uveďte závěr, který má graf podpořit.",
+                "Zmiňte odlehlé hodnoty nebo zlomy, na které odkazuje text.",
+                "Nespoléhejte jen na barvu, ani v grafu, ani v popisu. „Červená čára“ nic neřekne někomu, kdo ji nevidí."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Grafy jako obrázky vs. skutečné HTML",
+          "blocks": [
+            {
+              "p": "Graf vytvořený v HTML nebo SVG, jehož text je přímo v kódu, dokážou čtečky obrazovky přečíst samy. Snímek obrazovky s grafem nedokážou, takže veškerou práci musí odvést jeho alternativní text a popis vedle něj. Grafy exportované z tabulkových procesorů a prezentací jsou téměř vždy snímky obrazovky."
+            },
+            {
+              "p": "AltVision čte obrázek spolu s okolním textem, takže umí navrhnout krátký popis grafu, který odpovídá tomu, co článek tvrdí. Všechna čísla, která uvede, ověřte podle zdrojových dat. Obecná pravidla najdete v návodu [jak napsat dobrý alternativní text](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Jak dlouhý může být alternativní text grafu?",
+          "a": "Samotný alt omezte na jednu nebo dvě věty s hlavním sdělením. Podrobnosti dejte na stránku jako tabulku nebo odstavec, ne do velmi dlouhého atributu alt, který nejde rychle projít ani zkopírovat."
+        },
+        {
+          "q": "A co atribut longdesc?",
+          "a": "Atribut longdesc je v HTML zastaralý a má slabou podporu. Použijte místo něj viditelný text na stránce, odkaz na textovou verzi nebo aria-describedby."
+        },
+        {
+          "q": "Vztahuje se WCAG 1.1.1 i na grafy?",
+          "a": "Ano. Graf je netextový obsah, takže potřebuje textovou alternativu, která plní stejný účel. U grafů to obvykle znamená krátké shrnutí a k tomu data."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-vs-caption-vs-title",
+      "title": "Alternativní text vs. popisek vs. atribut title",
+      "description": "Rozdíl mezi alternativním textem, popiskem obrázku a atributem title: kdo které z nich uvidí a co použít kvůli přístupnosti a SEO.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Alternativní text nahrazuje obrázek lidem, kteří ho nevidí. Popisek je viditelný text, který obrázek doplňuje pro všechny. Atribut title je bublinová nápověda při najetí myší, kterou většina lidí nikdy neuvidí. Alternativní text použijte u každého obrázku, který nese význam, popisek přidejte, když kontext potřebují všichni, a na title nespoléhejte.",
+      "sections": [
+        {
+          "heading": "Vedle sebe",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/alt-caption-title.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Fotografie s popiskem pod ní a bublinovou nápovědou při najetí myší. Štítky vysvětlují každou část: alt čtou čtečky obrazovky a nahrazuje obrázek; popisek vidí všichni; nápověda z atributu title se objeví jen při najetí myší, ne na dotykových obrazovkách ani při ovládání klávesnicí.",
+                "caption": "Alternativní text, popisky a atributy title se dostanou k různým lidem."
+              }
+            },
+            {
+              "ul": [
+                "**Alternativní text (`alt`)** – čtou ho čtečky obrazovky, zobrazí se, když se obrázek nenačte, a využívají ho vyhledávače. Účel: co obrázek zobrazuje nebo co dělá.",
+                "**Popisek (`<figcaption>`)** – vidí ho všichni a čtou ho i čtečky obrazovky. Účel: doplňující kontext, uvedení autora nebo komentář k obrázku.",
+                "**Atribut title (`title`)** – bublinová nápověda při najetí myší. Nezobrazuje se na dotykových obrazovkách ani uživatelům klávesnice a čtečky obrazovky ho čtou nejednotně. Účel: málokdy je to správný nástroj."
+              ]
+            },
+            {
+              "code": "<figure>\n  <img src=\"bridge.jpg\"\n       alt=\"Běžci na mostě Västerbron během Stockholmského maratonu\">\n  <figcaption>Letos se zúčastnilo asi 20 000 běžců. Foto: A. Larsson</figcaption>\n</figure>"
+            }
+          ]
+        },
+        {
+          "heading": "Neopakujte tentýž text dvakrát",
+          "blocks": [
+            {
+              "p": "Když alternativní text a popisek říkají totéž, uživatelé čteček obrazovky to uslyší dvakrát. Nechte každý dělat svou práci: alt popisuje obrázek a popisek doplňuje to, co obrázek ukázat nedokáže, například jméno, datum, zdroj nebo proč je obrázek důležitý."
+            },
+            {
+              "p": "Pokud popisek obrázek popisuje úplně, můžete použít `alt=\"\"`, aby uživatelé čteček obrazovky neslyšeli stejný popis dvakrát: popisek jim informaci už předá. Pokud obrázek ukazuje něco, co popisek neuvádí, například jak člověk vypadá nebo co ukazuje graf, popište to v alternativním textu."
+            }
+          ]
+        },
+        {
+          "heading": "Ve WordPressu",
+          "blocks": [
+            {
+              "p": "Knihovna médií má samostatná pole **Alternativní text**, **Popisek**, **Název** a **Popis**. Atributem `alt` se stane jen Alternativní text. Pole Název se používá hlavně v administraci a alternativní text nenahrazuje. Popisek se zobrazí pod obrázkem, pokud ho šablona nebo blok zobrazuje."
+            },
+            {
+              "p": "U každého obrázku, který nese význam, vyplňte Alternativní text – právě do tohoto pole zapisuje AltVision. Viz [jak přidat alternativní text ve WordPressu](/en/guides/how-to-add-alt-text-in-wordpress/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Je název obrázku totéž co alternativní text?",
+          "a": "Ne. Atribut title je bublinová nápověda a pole Název ve WordPressu je interní označení. Ani jedno nenahrazuje alternativní text a čtečky obrazovky i vyhledávače spoléhají na alt."
+        },
+        {
+          "q": "Nahrazuje popisek alternativní text?",
+          "a": "Jen když popisek obrázek popisuje úplně. Prázdný alt pak zabrání opakování. Pokud obrázek ukazuje víc, než říká popisek, potřebuje k tomu stále alternativní text, který by popisek neměl opakovat."
+        },
+        {
+          "q": "Co je důležité pro SEO: alt, popisek, nebo title?",
+          "a": "Hlavním signálem pro obrázek je alternativní text a popisek u obrázku vyhledávačům také pomáhá ho pochopit. Atribut title má malý nebo žádný vliv."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "european-accessibility-act-images",
+      "title": "Evropský akt o přístupnosti a alternativní text obrázků",
+      "description": "Co Evropský akt o přístupnosti (EAA) znamená pro obrázky na webech a v e-shopech: na koho se vztahuje, jaký standard WCAG za ním stojí a jak dát alternativní text do pořádku.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Evropský akt o přístupnosti se uplatňuje od 28. června 2025. Vztahuje se na mnoho spotřebitelských služeb prodávaných v EU, včetně elektronického obchodu. U webů, které splňují harmonizovanou normu EN 301 549, se předpokládá, že splňují požadavky aktu na weby. Tato norma vychází z WCAG na úrovni AA, takže obrázky potřebují řádné textové alternativy. Mikropodniky poskytující služby jsou vyňaty.",
+      "sections": [
+        {
+          "heading": "Na koho se EAA vztahuje",
+          "blocks": [
+            {
+              "p": "EAA (směrnice (EU) 2019/882) stanoví požadavky na přístupnost výrobků a služeb prodávaných spotřebitelům v EU. Mezi služby, na které se vztahuje, patří:"
+            },
+            {
+              "ul": [
+                "elektronický obchod: e-shopy a weby a aplikace sloužící k prodeji spotřebitelům",
+                "bankovní služby pro spotřebitele",
+                "elektronické knihy a software určený k jejich čtení",
+                "elektronické komunikace a části služeb osobní dopravy, jako jsou weby, aplikace a prodej jízdenek"
+              ]
+            },
+            {
+              "p": "Vztahuje se i na firmy mimo EU, pokud tyto služby prodávají spotřebitelům v EU. Mikropodniky poskytující služby, tedy podniky s méně než 10 zaměstnanci a s ročním obratem nebo bilanční sumou nejvýše 2 miliony EUR, jsou z požadavků na služby vyňaty. Každá země EU převedla směrnici do vlastního práva a sama rozhoduje o vymáhání a sankcích."
+            }
+          ]
+        },
+        {
+          "heading": "Co to znamená pro obrázky",
+          "blocks": [
+            {
+              "p": "Samotný EAA je formulován obecně: informace musí být vnímatelné a netextový obsah musí mít textovou alternativu. Podle článku 15 se u výrobků a služeb, které splňují harmonizovanou normu citovanou v Úředním věstníku EU, předpokládá shoda s požadavky, na které se tato norma vztahuje. Pro weby je touto normou EN 301 549. Citované vydání V3.2.1 používá WCAG 2.1 na úrovni AA. Nové vydání V4.1.1 vyšlo v září 2026 a přechází na WCAG 2.2 na úrovni AA. Vydání V3.2.1 nahradí, jakmile bude citováno v Úředním věstníku, takže pro novou práci je bezpečnějším cílem WCAG 2.2 AA. Norma je obvyklým, nikoli jediným způsobem, jak shodu prokázat. U obrázků je v obou verzích klíčovým požadavkem [kritérium úspěšnosti WCAG 1.1.1](/en/guides/wcag-alt-text-requirements/):"
+            },
+            {
+              "ul": [
+                "Informativní obrázky, včetně produktových fotografií, potřebují alternativní text, který předá stejnou informaci.",
+                "Obrázky v odkazech a tlačítkách potřebují alternativní text, který popisuje akci.",
+                "[Dekorativní obrázky](/en/guides/decorative-images-empty-alt-text/) potřebují prázdný alt, aby se přeskočily.",
+                "[Grafy a infografiky](/en/guides/alt-text-for-charts-and-graphs/) potřebují krátkou alternativu a k tomu data v textové podobě."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Praktický plán",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/eaa-plan.svg",
+                "width": 800,
+                "height": 410,
+                "alt": "Pět kroků v pořadí, jak připravit obrázky na Evropský akt o přístupnosti, který se uplatňuje od 28. června 2025: najděte nedostatky na klíčových stránkách; opravte šablony, jako jsou loga, ikony a tlačítka; opravte obsah, jako jsou produkty a články; předcházejte novým nedostatkům vyplňováním alternativního textu při nahrávání; zveřejněte prohlášení o přístupnosti, které uvádí, jak nahlásit problémy.",
+                "caption": "Praktické pořadí prací pro soulad obrázků s EAA."
+              }
+            },
+            {
+              "ol": [
+                "**Najděte nedostatky.** Zkontrolujte klíčové stránky: úvodní stránku, stránky kategorií, produktové stránky a pokladnu. [Rozšíření prohlížeče AltVision](/en/guides/find-missing-alt-text/) na jakékoli stránce zvýrazní obrázky bez alternativního textu.",
+                "**Opravte šablony.** Loga, ikony a tlačítka ve vaší šabloně se zobrazují na každé stránce, takže když je opravíte jednou, opravíte je všude.",
+                "**Opravte obsah.** Projděte obrázky produktů a článků, počínaje nejnavštěvovanějšími. Viz [alternativní text pro produktové obrázky](/en/guides/alt-text-for-product-images/).",
+                "**Zabraňte novým nedostatkům.** Udělejte z alternativního textu součást publikování, aby se nové obrázky bez něj nedostaly ven.",
+                "**Zveřejněte prohlášení o přístupnosti,** které vysvětlí, jak vaše služba požadavky splňuje a jak mohou lidé nahlásit problémy."
+              ]
+            },
+            {
+              "p": "Alternativní text je jen jednou částí přístupnosti. Záleží také na barevném kontrastu, ovládání klávesnicí, formulářích a titulcích u videa. Rozšíření AltVision kontroluje také barevný kontrast podle WCAG a simuluje barvoslepost a slabozrakost."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kdy Evropský akt o přístupnosti nabyl účinnosti?",
+          "a": "Jeho požadavky se uplatňují od 28. června 2025. Některé služby, které už byly na trhu, mají přechodná období, ale nové weby a aplikace musí požadavky splňovat už nyní."
+        },
+        {
+          "q": "Vztahuje se EAA na můj web?",
+          "a": "Vztahuje se na vás, pokud prodáváte spotřebitelům v EU služby, na které se akt vztahuje, například elektronický obchod, a nejste mikropodnik (méně než 10 zaměstnanců a roční obrat nebo roční bilanční suma nejvýše 2 miliony EUR). Ověřte si prováděcí zákon ve své zemi, a pokud si nejste jisti, obraťte se na právníka."
+        },
+        {
+          "q": "Jakou úroveň WCAG EAA vyžaduje?",
+          "a": "EAA sám žádnou verzi WCAG neuvádí. Splnění harmonizované normy EN 301 549 zakládá předpoklad shody. Dosud citované vydání V3.2.1 používá WCAG 2.1 na úrovni AA. Nové vydání V4.1.1 (září 2026) používá WCAG 2.2 na úrovni AA a začne platit, jakmile bude citováno v Úředním věstníku EU. Zaměřte se na WCAG 2.2 AA."
+        }
+      ],
+      "category": "standards-testing"
+    }
+  ]
+}
