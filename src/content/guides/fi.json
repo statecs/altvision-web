@@ -1,0 +1,988 @@
+{
+  "source": {
+    "shared": "be39e0720ea4d2e7",
+    "how-to-add-alt-text-in-wordpress": "cb2eff85ea0dfa42",
+    "wcag-alt-text-requirements": "a977e6fdd405143a",
+    "how-to-write-good-alt-text": "7b858294ff7af31d",
+    "find-missing-alt-text": "ee28bd32016edc37",
+    "decorative-images-empty-alt-text": "fcda37a53017ba09",
+    "alt-text-for-seo": "af4c31a9fdae6fe7",
+    "alt-text-for-product-images": "3475f1ccc24c7a41",
+    "alt-text-for-charts-and-graphs": "736d8dd9b51acdc9",
+    "alt-text-vs-caption-vs-title": "cdf48546274121fd",
+    "european-accessibility-act-images": "375fa0a81b4f595e"
+  },
+  "categories": [
+    {
+      "id": "writing",
+      "title": "Alt-tekstin kirjoittaminen",
+      "description": "Mitä kirjoittaa valokuviin, koristekuviin, kaavioihin ja kuvateksteihin.",
+      "image": {
+        "src": "/illustrations/category-writing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Hyvä alt-teksti kertoo, mitä kuva merkitsee juuri sillä sivulla. Nämä oppaat käsittelevät tavallisimmat tilanteet: valokuvat, ohitettavat koristekuvat, kaaviot ja infografiikat sekä sen, miten alt-teksti eroaa kuvatekstistä ja title-määritteestä."
+    },
+    {
+      "id": "wordpress-stores-seo",
+      "title": "WordPress, verkkokaupat ja hakukoneoptimointi",
+      "description": "Alt-tekstien lisääminen WordPressissä, tuotekuvien kuvaaminen ja kuvahaku.",
+      "image": {
+        "src": "/illustrations/category-wordpress-stores-seo.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Useimmat kuvat ovat julkaisujärjestelmässä tai verkkokaupassa. Näistä oppaista näet, mihin alt-teksti WordPressissä kirjoitetaan, miten tuotekuvat kuvataan koko valikoimassa ja miten alt-teksti auttaa kuvia löytymään hauissa."
+    },
+    {
+      "id": "standards-testing",
+      "title": "Standardit ja testaus",
+      "description": "Mitä WCAG ja Euroopan esteettömyyssäädös vaativat ja miten sivuston voi tarkistaa.",
+      "image": {
+        "src": "/illustrations/category-standards-testing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Mitä säännöt edellyttävät ja miten voit tarkistaa, että täytät ne: WCAG:n onnistumiskriteeri 1.1.1, Euroopan esteettömyyssäädös sekä nopeat keinot löytää kuvat, joilta alt-teksti puuttuu."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "how-to-add-alt-text-in-wordpress",
+      "title": "Näin lisäät kuviin alt-tekstin WordPressissä",
+      "description": "Lisää alt-teksti käsin WordPressin mediakirjastossa ja lohkoeditorissa tai luo se automaattisesti uusille ja olemassa oleville kuville AltVision-lisäosalla.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "WordPressissä alt-teksti asetetaan kuvan Vaihtoehtoinen teksti -kenttään – joko mediakirjastossa tai Kuva-lohkon sivupalkissa. Ilmainen AltVision-lisäosa lisää kumpaankin Generate Alt Text -painikkeen, kirjoittaa kuvaukset kuvan ja sitä ympäröivän tekstin perusteella ja listaa yhteen paikkaan kaikki kuvat, joilta alt-teksti puuttuu.",
+      "sections": [
+        {
+          "heading": "Alt-tekstin lisääminen käsin",
+          "blocks": [
+            {
+              "p": "WordPress tallentaa alt-tekstin jokaiseen kuvaan. Sen voi asettaa kahdessa paikassa:"
+            },
+            {
+              "ol": [
+                "**Mediakirjasto:** valitse Media → Kirjasto, napsauta kuvaa ja täytä Liitteen tiedot -näkymän Vaihtoehtoinen teksti -kenttä. Tästä tulee oletus aina, kun kuva lisätään sisältöön.",
+                "**Lohkoeditori:** valitse Kuva-lohko, avaa lohkon asetusten sivupalkki ja muokkaa Vaihtoehtoinen teksti -kenttää. Tämä koskee vain kuvan tätä yhtä sijoitusta."
+              ]
+            },
+            {
+              "p": "Nämä kaksi ovat erillisiä: Kuva-lohko säilyttää sen alt-tekstin, joka kuvalla oli lisäyshetkellä. Jos päivität kuvaa mediakirjastossa myöhemmin, tarkista artikkelit, joissa sitä jo käytetään."
+            },
+            {
+              "p": "Jätä kenttä tyhjäksi vain puhtaasti koristeellisissa kuvissa – WordPress tulostaa silloin `alt=\"\"`, ja ruudunlukuohjelmat ohittavat kuvan. Oppaasta [WCAG:n alt-tekstivaatimukset](/en/guides/wcag-alt-text-requirements/) näet, milloin se on oikein."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/wordpress-alt-text-fields.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Kaksi WordPress-näkymää. Vasemmalla mediakirjaston liitteen tiedot kuvalle bridge.jpg, ja Vaihtoehtoinen teksti -kenttään on kirjoitettu ”Juoksijoita ylittämässä siltaa”. Oikealla Kuva-lohko editorissa, ja lohkon sivupalkissa on sama alt-teksti.",
+                "caption": "Mediakirjasto asettaa oletusarvoisen alt-tekstin, Kuva-lohko asettaa sen yhdelle sijoitukselle."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Alt-tekstin luominen AltVision-lisäosalla",
+          "blocks": [
+            {
+              "p": "[AltVision – AI Alt Text Generator](https://wordpress.org/plugins/altvision-ai-alt-text-generator/) on ilmainen lisäosa WordPress.orgin lisäosahakemistosta. Se tarkastelee kuvaa sekä sen lähellä sivulla olevia otsikoita, kappaleita ja kuvatekstejä, joten kuvaus sopii siihen, mitä kuva sisällössä tekee."
+            },
+            {
+              "ol": [
+                "Valitse ohjausnäkymässä Lisäosat → Lisää uusi, hae **AltVision**, asenna se ja ota se käyttöön. Ilmaisversio ei tarvitse API-avainta.",
+                "Avaa **Asetukset → AltVision** ja valitse luotujen alt-tekstien oletuskieli (tuettuja kieliä on 31) sekä se, käytetäänkö sivun ympäröivää tekstiä kontekstina.",
+                "Avaa mediakirjastossa kuva ja napsauta **Generate Alt Text**. Valitse lohkoeditorissa Kuva-lohko ja käytä sivupalkin Alt Text Generator -paneelin painiketta **Generate alternative text**.",
+                "Lue ehdotus ja muokkaa sitä tarvittaessa – se tallennetaan kuvan Vaihtoehtoinen teksti -kenttään kuten mikä tahansa itse kirjoittamasi alt-teksti."
+              ]
+            },
+            {
+              "p": "Lisäosa toimii myös Elementor-editorissa ja CDN:n kautta tarjottavien kuvien kanssa, kunhan kuvan URL-osoite on julkisesti saatavilla. Se tukee JPG-, PNG-, WebP-, GIF- ja AVIF-muotoja."
+            }
+          ]
+        },
+        {
+          "heading": "Alt-tekstien korjaaminen koko mediakirjastossa",
+          "blocks": [
+            {
+              "p": "AltVision lisää hallintavalikkoon kohdan **Alt Text Manager** (alt-tekstien hallinta). Se listaa jokaisen kuvan nykyisen alt-tekstin ja ehdotetun alt-tekstin sekä näyttää kaikkien tiedostojen, alt-tekstillisten ja alt-tekstittömien tiedostojen määrät."
+            },
+            {
+              "ul": [
+                "Napsauta **No Alt Text**, niin näet tarkalleen, mitkä kuvat kaipaavat työtä.",
+                "Valitse kuvat, luo niille ehdotetut alt-tekstit, tarkista ne taulukossa ja ota käyttöön ne, jotka hyväksyt.",
+                "Premium-paketit käsittelevät monta kuvaa kerralla, myös koko kirjaston, ja voivat luoda alt-tekstin automaattisesti, kun kuva ladataan."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Ilmaisversion ja premiumin rajat",
+          "blocks": [
+            {
+              "p": "Ilmainen lisäosa luo alt-tekstin 10 kuvalle päivässä, yhdelle kerrallaan. Premium nostaa rajan 500 kuvaan päivässä ja tuo mukanaan joukkokäsittelyn, luomisen latauksen yhteydessä ja mukautetun tyylin tuotetulle tekstille. Voit myös ostaa krediittejä ilman tilausta."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Missä alt-tekstikenttä on WordPressissä?",
+          "a": "Avaa mediakirjastossa kuva ja käytä Liitteen tiedot -näkymän Vaihtoehtoinen teksti -kenttää. Valitse lohkoeditorissa Kuva-lohko, niin löydät Vaihtoehtoinen teksti -kentän lohkon asetusten sivupalkista."
+        },
+        {
+          "q": "Päivittääkö alt-tekstin muuttaminen mediakirjastossa olemassa olevat artikkelit?",
+          "a": "Ei. Kuva-lohko säilyttää sen alt-tekstin, joka kuvalla oli lisäyshetkellä. Päivitä lohko jokaisessa artikkelissa tai lisää kuva uudelleen."
+        },
+        {
+          "q": "Voiko WordPress luoda alt-tekstin automaattisesti?",
+          "a": "Ei itsestään. AltVisionin kaltainen lisäosa luo alt-tekstin kuvan ja sitä ympäröivän sisällön perusteella joko kuva kerrallaan tai premium-paketeissa automaattisesti latauksen yhteydessä ja joukkona."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "wcag-alt-text-requirements",
+      "title": "WCAG:n alt-tekstivaatimukset selitettynä",
+      "description": "Mitä WCAG:n onnistumiskriteeri 1.1.1 edellyttää kuvien alt-teksteiltä: informatiiviset, koristeelliset, toiminnalliset, tekstiä esittävät ja monimutkaiset kuvat esimerkkeineen sekä yleisimmät virheet.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "WCAG:n onnistumiskriteeri 1.1.1 Ei-tekstuaalinen sisältö (taso A) edellyttää, että jokaisella tietoa välittävällä kuvalla on tekstivastine, joka palvelee samaa tarkoitusta. Koristekuvat on piilotettava avustavalta teknologialta tyhjällä alt-määritteellä (alt=\"\"). Sääntö on sama WCAG 2.1:ssä ja 2.2:ssa.",
+      "sections": [
+        {
+          "heading": "Mitä onnistumiskriteeri 1.1.1 sanoo",
+          "blocks": [
+            {
+              "p": "1.1.1 Ei-tekstuaalinen sisältö on A-tason kriteeri, eli se kuuluu WCAG-vaatimustenmukaisuuden perustasoon. Kaikella käyttäjälle esitettävällä ei-tekstuaalisella sisällöllä on oltava tekstivastine, joka palvelee vastaavaa tarkoitusta. Poikkeuksia on muutama, kuten koristeet, CAPTCHA-tarkistukset ja testit. Verkon kuvissa tekstivastine on lähes aina `alt`-määrite."
+            },
+            {
+              "p": "Saavutettavuuslait ja -standardit, jotka viittaavat WCAG 2.1:n tai 2.2:n AA-tasoon – kuten Euroopan esteettömyyssäädökseen liittyvä EN 301 549 ja Yhdysvaltain oikeusministeriön ADA:n osastoa II (Title II) koskeva sääntö – sisältävät kriteerin 1.1.1, koska AA-taso sisältää kaikki A-tason kriteerit."
+            }
+          ]
+        },
+        {
+          "heading": "Mitä kirjoittaa kullekin kuvatyypille",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/wcag-image-types.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Viisi kuvatyyppiä ja mitä WCAG 1.1.1 edellyttää kultakin. Informatiivinen: kuvaa, mitä siinä näkyy. Koristeellinen: tyhjä alt. Toiminnallinen, kuten hakupainike: kerro, mitä se tekee. Kuvassa oleva teksti, kuten alennusmyyntibanneri: toista teksti. Monimutkainen, kuten kaavio: lyhyt alt sekä data sivulla.",
+                "caption": "Mitä kirjoittaa kullekin kuvatyypille WCAG 1.1.1:n mukaan."
+              }
+            },
+            {
+              "ul": [
+                "**Informatiiviset kuvat** (valokuvat ja piirrokset, jotka tuovat merkitystä): kuvaa, mitä kuva viestii asiayhteydessään. `alt=\"Vapaaehtoisia istuttamassa puita joen rantaan\"`",
+                "**Koristekuvat** (erottimet, taustakoristeet ja kuvat, joiden sisältö on jo viereisessä tekstissä): käytä tyhjää alt-määritettä, `alt=\"\"`. Älä jätä määritettä pois.",
+                "**Toiminnalliset kuvat** (kuva, joka on linkki tai painike): kuvaa toiminto tai kohde, ei kuvaa. Suurennuslasipainike saa määritteen `alt=\"Hae\"`; etusivulle linkittävä logo saa määritteen `alt=\"AltVision etusivu\"`.",
+                "**Tekstiä esittävät kuvat**: alt-tekstissä on samat sanat. Käytä mahdollisuuksien mukaan oikeaa tekstiä – sitä edellyttää kriteeri 1.4.5 Tekstiä esittävät kuvat (AA).",
+                "**Monimutkaiset kuvat** (kaaviot, diagrammit, kartat): anna lyhyt alt-teksti, joka kertoo, mikä kuva on ja mikä on sen pääasia, ja laita koko data tai selitys lähellä olevaan tekstiin tai taulukkoon."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Yleisimmät virheet",
+          "blocks": [
+            {
+              "ul": [
+                "**Puuttuva alt-määrite.** Ruudunlukuohjelmat lukevat silloin usein tiedostonimen, esimerkiksi ”IMG alaviiva 4021 piste JPEG”.",
+                "**Alt-teksti, joka ei vastaa tarkoitusta,** esimerkiksi logon värien kuvaaminen sen yrityksen nimeämisen sijaan, jonka sivuille logo linkittää.",
+                "**Tiedostonimet tai avainsanat alt-tekstinä**, kuten `alt=\"hero-banner-final-v2\"` tai luettelo hakukoneoptimoinnin termejä.",
+                "**Tarpeettomat ilmaukset** kuten ”kuva, jossa” tai ”valokuva, jossa” – ruudunlukuohjelmat kertovat jo, että kyseessä on kuva.",
+                "**Kuvatekstin toistaminen** sanasta sanaan alt-tekstissä, jolloin ruudunlukuohjelman käyttäjät kuulevat sen kahdesti."
+              ]
+            },
+            {
+              "p": "WCAG ei aseta enimmäispituutta. Pidä alt-teksti asiassa – yleensä yhden virkkeen mittaisena – ja siirrä pidemmät selitykset sivulle."
+            }
+          ]
+        },
+        {
+          "heading": "Sivun tarkistaminen kriteeriä 1.1.1 vasten",
+          "blocks": [
+            {
+              "p": "Automaattiset tarkistustyökalut löytävät kuvat, joilla ei ole alt-määritettä, mutta vain ihminen pystyy arvioimaan, palveleeko alt-teksti samaa tarkoitusta kuin kuva. Käytännöllinen työtapa on etsiä puuttuvat automaattisesti ja tarkistaa sitten jokainen kuva asiayhteydessään. [Näin löydät verkkosivuston puuttuvat alt-tekstit](/en/guides/find-missing-alt-text/) käy läpi molemmat."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Vaatiiko WCAG alt-tekstiä?",
+          "a": "Kyllä. Onnistumiskriteeri 1.1.1 Ei-tekstuaalinen sisältö (taso A) edellyttää tekstivastinetta jokaiselle tietoa välittävälle kuvalle ja tyhjää alt-määritettä (alt=\"\") koristekuville."
+        },
+        {
+          "q": "Pitäisikö koristekuvilla olla alt-teksti?",
+          "a": "Niillä pitää olla tyhjä alt-määrite, alt=\"\", jotta ruudunlukuohjelmat ohittavat ne. Määritteen jättäminen kokonaan pois on virhe, koska monet ruudunlukuohjelmat lukevat silloin tiedostonimen."
+        },
+        {
+          "q": "Kuinka pitkä alt-tekstin pitäisi olla WCAG:n mukaan?",
+          "a": "WCAG ei aseta merkkirajaa. Kirjoita lyhin teksti, joka palvelee samaa tarkoitusta kuin kuva, tyypillisesti yksi virke, ja laita monimutkaisten kuvien pidemmät kuvaukset itse sivulle."
+        },
+        {
+          "q": "Muuttiko WCAG 2.2 alt-tekstisääntöjä?",
+          "a": "Ei. Onnistumiskriteeri 1.1.1 on sama WCAG 2.0:ssa, 2.1:ssä ja 2.2:ssa."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "how-to-write-good-alt-text",
+      "title": "Näin kirjoitat hyvän alt-tekstin – esimerkkien kanssa",
+      "description": "Käytännön säännöt alt-tekstille, joka auttaa ruudunlukuohjelman käyttäjiä ja kuvahakua: aloita tärkeimmästä, hyödynnä kontekstia ja jätä pois ”kuva, jossa”. Mukana esimerkkejä ennen ja jälkeen.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Hyvä alt-teksti kertoo, mitä kuva merkitsee juuri sillä sivulla, ei kaikkea, mitä siinä näkyy. Aloita tärkeimmästä yksityiskohdasta, pidä teksti noin virkkeen mittaisena, päätä ympäröivän sisällön perusteella, mikä on olennaista, ja jätä pois ”kuva, jossa”. Sama valokuva voi tarvita eri sivuilla eri alt-tekstin.",
+      "sections": [
+        {
+          "heading": "Kuusi sääntöä, jotka kattavat useimmat kuvat",
+          "blocks": [
+            {
+              "ol": [
+                "**Kuvaa tarkoitus, älä pikseleitä.** Kysy: jos kuva katoaisi, mitä lukijalta jäisi paitsi?",
+                "**Hyödynnä kontekstia.** Punaisen sohvan valokuva tarvitsee huonekalun tuotesivulla eri alt-tekstin kuin sisävalaistusta käsittelevässä artikkelissa.",
+                "**Aloita tärkeimmästä.** Ruudunlukuohjelman käyttäjät eivät voi silmäillä, joten kerro keskeinen aihe ensin.",
+                "**Pidä se lyhyenä.** Yleensä yksi virke. Laita pitkät selitykset sivulle.",
+                "**Jätä pois ”kuva, jossa” ja ”valokuva, jossa”.** Sano ”Kuvakaappaus”, ”Piirros” tai ”Kaavio” vain silloin, kun itse muodolla on merkitystä.",
+                "**Kirjoita kuvassa oleva teksti.** Jos kuvassa on sanoja, joita ihmiset tarvitsevat, kirjoita ne alt-tekstiin."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/same-image-different-alt.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Sama valokuva punaisesta sohvasta kahdella eri alt-tekstillä. Huonekalun tuotesivulla: ”Punainen samettinen kolmen istuttava sohva, jossa pyöristetyt käsinojat”. Valaistusta käsittelevässä artikkelissa: ”Iltapäivän aurinko paistaa korkeasta ikkunasta sohvan poikki”.",
+                "caption": "Kuvaa ympäröivä sivu ratkaisee, mitä sen alt-tekstin pitää kertoa."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Ennen ja jälkeen",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Sadetakin tuotesivu",
+                  "bad": "IMG_4021.jpg",
+                  "good": "Tummansininen sadetakki huppu päässä, kuvattu sivulta niin, että teipattu vetoketju näkyy"
+                },
+                {
+                  "context": "Uutisartikkeli kaupungin maratonista",
+                  "bad": "Kuva juoksevista ihmisistä",
+                  "good": "Juoksijoita ylittämässä Västerbron siltaa Tukholman maratonilla"
+                },
+                {
+                  "context": "Ylätunnisteen logo, joka linkittää etusivulle",
+                  "bad": "Sininen ympyrälogo",
+                  "good": "AltVision etusivu"
+                },
+                {
+                  "context": "Pylväskaavio neljännesvuosiraportissa",
+                  "bad": "Kaavio",
+                  "good": "Pylväskaavio: rekisteröitymiset kasvoivat Q3:lla joka kuukausi, heinäkuun 1 200:sta syyskuun 2 050:een"
+                },
+                {
+                  "context": "Osioiden välissä oleva koristeellinen aaltoerotin",
+                  "bad": "Sininen aaltografiikka",
+                  "good": "(tyhjä) alt=\"\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Alt-teksti ja hakukoneoptimointi",
+          "blocks": [
+            {
+              "p": "Hakukoneet käyttävät alt-tekstiä kuvien ymmärtämiseen, joten tarkka alt-teksti auttaa myös kuvahaussa. Kuvaa kuva luontevasti ja ota mukaan aiheeseen liittyvä termi, kun se todella sopii – avainsanaluettelot haittaavat ruudunlukuohjelman käyttäjiä eivätkä auta sijoituksessa."
+            },
+            {
+              "p": "AltVisionissa voit lisätä omia hakukoneoptimoinnin avainsanoja ennen tekstin luomista, ja se sisällyttää ne kuvaukseen vain siellä, missä ne ovat luontevia."
+            }
+          ]
+        },
+        {
+          "heading": "Alt-tekstien kirjoittaminen suuressa mittakaavassa",
+          "blocks": [
+            {
+              "p": "Oikealla sivustolla vaikeinta on määrä. AltVision lukee jokaisen kuvan yhdessä sitä ympäröivien otsikoiden, kappaleiden ja kuvatekstien kanssa – juuri sen kontekstin, jota nämä säännöt käskevät käyttämään – ja kirjoittaa ensimmäisen luonnoksen millä tahansa 31 kielestä. Tarkista ehdotukset – tavoitteena on hyvä ensimmäinen luonnos sekunneissa, ja ihminen päättää, mikä julkaistaan."
+            },
+            {
+              "p": "Katso [miten lisäät alt-tekstin WordPressissä](/en/guides/how-to-add-alt-text-in-wordpress/) tai kokeile generaattoria [AltVisionin etusivulla](/en/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Mikä tekee alt-tekstistä hyvän?",
+          "a": "Se välittää, mitä kuva merkitsee juuri sillä sivulla, alkaa tärkeimmästä yksityiskohdasta, on noin virkkeen mittainen eikä ala sanoilla ”kuva, jossa”."
+        },
+        {
+          "q": "Pitäisikö alt-tekstiin lisätä avainsanoja hakukoneoptimointia varten?",
+          "a": "Vain silloin, kun avainsana kuvaa kuvaa luontevasti. Alt-teksti on ensisijaisesti ihmisiä varten; avainsanojen ahtaminen tekee siitä huonomman ruudunlukuohjelman käyttäjille eikä auta haussa."
+        },
+        {
+          "q": "Voiko tekoäly kirjoittaa alt-tekstin?",
+          "a": "Kyllä. AltVisionin kaltaiset työkalut analysoivat kuvan ja sitä ympäröivän tekstin ja luonnostelevat kontekstiin sopivan alt-tekstin. Ihmisen pitää silti tarkistaa se, erityisesti kuvissa, joiden tarkoitus ei ole ilmeinen."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "find-missing-alt-text",
+      "title": "Näin löydät verkkosivuston puuttuvat alt-tekstit",
+      "description": "Löydä kuvat, joilta puuttuu alt-teksti, millä tahansa verkkosivulla ilmaisella selainlaajennuksella tai yhden rivin konsolitarkistuksella, ja luo ja tarkista niille korvaavat tekstit.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Löydät kuvat, joilta puuttuu alt-teksti, ajamalla nopean tarkistuksen selaimen konsolissa tai asentamalla ilmaisen AltVision-laajennuksen Chromeen tai Firefoxiin. Laajennus merkitsee sivun jokaiseen kuvaan sen alt-tekstin ja liputtaa kuvat, joilla sitä ei ole. Liputettua kuvaa napsauttamalla saat ehdotuksen kuvaukseksi.",
+      "sections": [
+        {
+          "heading": "Nopea tarkistus selaimen konsolissa",
+          "blocks": [
+            {
+              "p": "Avaa sivu, avaa kehittäjätyökalut painamalla F12 (tai Macilla Cmd+Option+I) ja suorita tämä Console-välilehdellä:"
+            },
+            {
+              "code": "document.querySelectorAll('img:not([alt])')"
+            },
+            {
+              "p": "Se listaa jokaisen `<img>`-elementin, jolla ei ole alt-määritettä. Kuvia, joilla on `alt=\"\"`, ei listata, koska tyhjä alt on oikein koristekuville – tarkista ne silmämääräisesti."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/find-missing-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Blogisivu, jolla on kolme kuvaa. Kaksi läpäisee tarkistuksen: toisella on kuvaileva alt-teksti ja toisella tyhjä alt, koska se on koristeellinen. Keskimmäisellä kuvalla ei ole alt-määritettä, ja se on liputettu merkinnällä ”Missing alt”. Alla selaimen konsoli ajaa tarkistuksen ja löytää 1 kuvan ilman alt-määritettä.",
+                "caption": "Konsolitarkistus listaa kuvat, joilla ei ole alt-määritettä, mutta ei koristekuvia, joilla on tyhjä alt."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Tarkista mikä tahansa sivu AltVision-laajennuksella",
+          "blocks": [
+            {
+              "ol": [
+                "Asenna AltVision [Chrome Web Storesta](https://chromewebstore.google.com/detail/altvision-ai-alt-text-acc/iogpbgncdhijknmmhkllijfaioecfcoa) tai [Firefox Add-onsista](https://addons.mozilla.org/firefox/addon/alt-vision/).",
+                "Avaa sivu, jonka haluat tarkistaa, ja napsauta työkalupalkin AltVision-painiketta.",
+                "Ota käyttöön **Enable alt text tooltips** (alt-tekstien työkaluvihjeet). Jokaisen kuvan kohdalla näkyy sen alt-teksti; kuvissa, joilta se puuttuu, näkyy **No alt text – click to generate**.",
+                "Napsauta liputettua kuvaa, niin saat ehdotuksen, joka perustuu kuvaan ja sen viereiseen tekstiin. Kopioi se sitten julkaisujärjestelmääsi. Tekstien luominen vaatii premium-lisenssin, krediittejä tai oman OpenAI- tai Claude-API-avaimen; itse tarkistukset ovat ilmaisia."
+              ]
+            },
+            {
+              "p": "Laajennus muuttaa vain sitä, mitä näet omassa selaimessasi; itse sivustoon se ei koske. Mitään ei lähetetä minnekään ennen kuin napsautat luodaksesi kuvalle alt-tekstin."
+            },
+            {
+              "p": "**Batch Alt Text Manager** (alt-tekstien joukkohallinta) listaa sivun kuvat, joten voit valita ne, luoda niille alt-tekstit yhdellä kertaa ja tarkistaa tulokset rinnakkain. Ilmaisversio näyttää viisi ensimmäistä kuvaa, premium-versio kaikki."
+            }
+          ]
+        },
+        {
+          "heading": "Tarkista samalla muutkin asiat",
+          "blocks": [
+            {
+              "p": "Puuttuva alt-teksti tulee harvoin yksin. Samassa laajennuksessa on työkalut myös muihin tavallisiin tarkistuksiin:"
+            },
+            {
+              "ul": [
+                "**Show ARIA attributes** näyttää nimet, jotka ruudunlukuohjelmat lukevat painikkeille ja linkeille.",
+                "**Highlight Headers** auttaa tarkistamaan, että otsikkorakenne on järkevä.",
+                "**Focus Finder** ja **Tab order** auttavat seuraamaan näppäimistöllä liikkumista sivulla.",
+                "**Vision Simulator** näyttää sivun esikatseluna protanopian, deuteranopian, tritanopian, akromatopsian, sumean näön tai heikkonäköisyyden kannalta.",
+                "**Contrast Ratio Checker** pipettityökaluineen arvioi kontrastin WCAG:n AA- ja AAA-tasojen mukaan tavalliselle ja suurelle tekstille."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Korjaa ongelma lähteellä",
+          "blocks": [
+            {
+              "p": "Jos sivusto toimii WordPressillä, korjaa alt-tekstit siellä, mihin ne on tallennettu, äläkä sivu kerrallaan – katso [miten lisäät alt-tekstin WordPressissä](/en/guides/how-to-add-alt-text-in-wordpress/). Mitä kunkin kuvan pitäisi kertoa, siitä kerrotaan oppaassa [miten kirjoitat hyvän alt-tekstin](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Miten löydän kuvat, joilta puuttuu alt-teksti?",
+          "a": "Suorita document.querySelectorAll('img:not([alt])') selaimen konsolissa tai asenna AltVision-laajennus ja ota käyttöön alt-tekstien työkaluvihjeet, jotka liputtavat jokaisen kuvan, jolta alt-teksti puuttuu."
+        },
+        {
+          "q": "Onko tyhjä alt-määrite sama asia kuin puuttuva alt-teksti?",
+          "a": "Ei. alt=\"\" merkitsee kuvan tarkoituksella koristeelliseksi, jotta ruudunlukuohjelmat ohittavat sen. Puuttuva alt-määrite on virhe, ja ruudunlukuohjelmat saattavat lukea sen sijaan tiedostonimen."
+        },
+        {
+          "q": "Onko AltVision-laajennus ilmainen?",
+          "a": "Kyllä, tarkistustyökalut – alt-tekstien työkaluvihjeet, ARIA-määritteet, otsikot, kohdistus ja sarkainjärjestys, näkösimulaattori ja kontrastin tarkistus – ovat ilmaisia. Alt-tekstien luominen vaatii premium-lisenssin, ennakkoon maksettuja krediittejä tai oman OpenAI- tai Claude-API-avaimen."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "decorative-images-empty-alt-text",
+      "title": "Koristekuvat: milloin alt-teksti jätetään tyhjäksi",
+      "description": "Milloin kuvalla pitää olla alt=\"\" kuvauksen sijaan, miten koristekuvat erotetaan informatiivisista kuvista ja miten ne merkitään HTML:ssä ja WordPressissä.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Kuva on koristeellinen, jos sen poistaminen ei hävittäisi mitään tietoa. Anna sille tyhjä alt-määrite (`alt=\"\"`), jotta ruudunlukuohjelmat ohittavat sen. Älä koskaan jätä määritettä pois: jos alt-määritettä ei ole lainkaan, monet ruudunlukuohjelmat lukevat sen sijaan tiedostonimen.",
+      "sections": [
+        {
+          "heading": "Koristeellinen vai informatiivinen?",
+          "blocks": [
+            {
+              "p": "Kysy yksi kysymys: **jos tätä kuvaa ei olisi, jäisikö lukijalta jotain paitsi?** Jos ei, kuva on koristeellinen. Jos se tuo tietoa, pohjustaa tekstiä tai tekee jotain napsautettaessa, se tarvitsee kuvauksen."
+            },
+            {
+              "ul": [
+                "**Koristeelliset:** taustatekstuurit, erottimet ja koristeet, pelkkää tunnelmaa luovat kuvapankkikuvat, kuvakkeet tekstin vieressä, joka sanoo jo saman asian.",
+                "**Informatiiviset:** tuotekuvat, kaaviot, vaiheita näyttävät kuvakaappaukset, valokuvat, jotka ovat artikkelin aihe, ja kaikki kuvat, joissa on lukijan tarvitsemaa tekstiä.",
+                "**Toiminnalliset:** kuva, joka on linkin tai painikkeen ainoa sisältö. Sen alt-teksti kertoo, minne linkki vie tai mitä painike tekee. Jos linkissä tai painikkeessa on myös näkyvä teksti, joka sanoo saman asian, kuva ei tuo mitään lisää, ja sille voi antaa määritteen `alt=\"\"`."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/decorative-decision-tree.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Päätöspuu. Onko kuva linkin tai painikkeen ainoa sisältö? Jos on, kerro, minne se vie tai mitä se tekee. Jos ei: jäisikö lukijalta jotain paitsi, jos kuvaa ei olisi? Jos jäisi, kuvaa, mitä kuvassa näkyy. Jos ei, kuva on koristeellinen: käytä alt=\"\".",
+                "caption": "Kaksi kysymystä ratkaisee, tarvitseeko kuva kuvauksen vai tyhjän alt-määritteen."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Tyhjä alt vs. puuttuva alt",
+          "blocks": [
+            {
+              "p": "Nämä näyttävät samanlaisilta, mutta toimivat aivan eri tavalla:"
+            },
+            {
+              "code": "<!-- Koristeellinen: ruudunlukuohjelmat ohittavat sen -->\n<img src=\"wave.svg\" alt=\"\">\n\n<!-- Puuttuu: monet ruudunlukuohjelmat lukevat \"wave piste s v g\" -->\n<img src=\"wave.svg\">"
+            },
+            {
+              "p": "Tyhjä alt on tietoinen päätös. Puuttuva alt on virhe, jonka automaattiset tarkistustyökalut merkitsevät WCAG:n onnistumiskriteerin 1.1.1 perusteella."
+            },
+            {
+              "p": "Pelkät CSS-taustat avustava teknologia ohittaa jo valmiiksi, joten ne eivät tarvitse alt-tekstiä lainkaan. Koristeena käytettäviin upotettuihin SVG-kuviin lisää `aria-hidden=\"true\"`."
+            }
+          ]
+        },
+        {
+          "heading": "Hankalat tapaukset",
+          "blocks": [
+            {
+              "ul": [
+                "**Kuvake, jolla on tekstiselite** (puhelinkuvake tekstin ”Soita meille” vieressä): koristeellinen, `alt=\"\"`. Jos kuvake kuvattaisiin, ruudunlukuohjelma sanoisi saman asian kahdesti.",
+                "**Pelkästä kuvakkeesta koostuva painike** (suurennuslasi, joka lähettää haun): toiminnallinen. Käytä määritettä `alt=\"Hae\"`, ei ”suurennuslasi”.",
+                "**Blogikirjoituksen pääkuva:** usein koristeellinen. Jos siinä näkyy jotain, mitä artikkelissa käsitellään, kuvaa se.",
+                "**Kuva, jonka kuvateksti jo kuvaa sen:** jos kuvateksti kertoo kaiken, mitä kuvassa näkyy, `alt=\"\"` estää saman asian lukemisen kahdesti. Jos kuvassa näkyy enemmän kuin kuvateksti kertoo, kirjoita alt-teksti siitä, mitä kuvateksti jättää kertomatta."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Kuvien merkitseminen koristeelliseksi WordPressissä",
+          "blocks": [
+            {
+              "p": "Kun WordPressissä jätät mediakirjaston tai kuvalohkon **Vaihtoehtoinen teksti** -kentän tyhjäksi, tulokseksi tulee `alt=\"\"`, mikä on oikein koristekuville. Riskinä on, että tyhjä kenttä näyttää samalta riippumatta siitä, onko joku päättänyt kuvan olevan koristeellinen vai vain unohtanut täyttää sen."
+            },
+            {
+              "p": "[AltVisionin WordPress-lisäosa](/en/guides/how-to-add-alt-text-in-wordpress/) listaa kaikki kuvat, joilla ei ole alt-tekstiä, joten voit käydä ne kerralla läpi, kuvata informatiiviset kuvat ja jättää koristekuvat tarkoituksella tyhjiksi."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Millainen alt-teksti koristekuvalla pitää olla?",
+          "a": "Tyhjä alt-määrite: alt=\"\". Se kertoo ruudunlukuohjelmille, että kuva ohitetaan. Älä poista määritettä äläkä kirjoita siihen ”koriste” tai ”välike”."
+        },
+        {
+          "q": "Haittaako tyhjä alt-teksti hakukoneoptimointia?",
+          "a": "Ei. Koristekuvilla ei ole merkitystä, joten hakukoneet eivät hyötyisi niiden kuvaamisesta mitenkään. Käytä kuvaamisen vaiva niihin kuviin, joilla on merkitystä."
+        },
+        {
+          "q": "Voiko linkissä oleva kuva koskaan olla koristeellinen?",
+          "a": "Vain jos linkissä on myös teksti, joka kertoo, minne linkki vie. Jos kuva on linkin ainoa sisältö, sen alt-tekstin on kerrottava linkin kohde."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-for-seo",
+      "title": "Alt-teksti ja hakukoneoptimointi: mikä oikeasti auttaa kuvahaussa",
+      "description": "Miten hakukoneet käyttävät alt-tekstiä, miten avainsanoja käytetään ilman avainsanojen ahtamista ja miksi ihmisille kirjoitettu alt-teksti on myös se, joka sijoittuu kuvahaussa.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Google käyttää alt-tekstiä yhdessä kuvaa ympäröivän sivun kanssa ymmärtääkseen, mitä kuvassa on. Tarkka ja täsmällinen alt-teksti auttaa kuvia sijoittumaan kuvahaussa ja voi auttaa myös sivua. Avainsanaluetteloista ei ole apua, ja ne tekevät sivusta huonomman ruudunlukuohjelman käyttäjille.",
+      "sections": [
+        {
+          "heading": "Miten hakukoneet käyttävät alt-tekstiä",
+          "blocks": [
+            {
+              "p": "Googlen kuvia koskevien ohjeiden mukaan se käyttää alt-tekstiä yhdessä konenäön ja sivun sisällön kanssa ymmärtääkseen kuvan. Alt-teksti on yksi vahvimmista yksittäiseen kuvaan liittyvistä tekstisignaaleista. Sillä on eniten merkitystä, kun kuva on juuri se, mitä ihmiset etsivät: tuotteet, reseptit, paikat, kaaviot."
+            },
+            {
+              "p": "Alt-teksti ei ole oikotie koko sivun sijoitukseen. Se auttaa, kun se tekee sivusta selkeämmän, ja toimii parhaiten sivulla, jonka teksti jo käsittelee samaa aihetta."
+            }
+          ]
+        },
+        {
+          "heading": "Avainsanat ilman ahtamista",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/seo-keywords-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Kaksi alt-tekstiä suklaakakkua esittävälle valokuvalle. Vääräksi merkitty: avainsanaluettelo ”vegaaninen kakku, suklaakakku, paras vegaaninen suklaakakku resepti, helppo kakku”. Oikeaksi merkitty: ”Pala vegaanista suklaakakkua, päällä tumma ganache ja tuoreita vadelmia”, jossa ilmaus ”vegaanista suklaakakkua” on korostettu.",
+                "caption": "Avainsana sopii luontevasti, koska se kuvaa sitä, mitä kuvassa on."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Vegaanisen suklaakakun reseptisivu",
+                  "bad": "vegaaninen kakku, suklaakakku, paras vegaaninen suklaakakku resepti, helppo kakku",
+                  "good": "Pala vegaanista suklaakakkua, päällä tumma ganache ja tuoreita vadelmia"
+                },
+                {
+                  "context": "Polkujuoksukenkien tuotesivu",
+                  "bad": "kengät",
+                  "good": "Oranssi polkujuoksukenkä, jossa syvät kuminastat, sivulta kuvattuna"
+                },
+                {
+                  "context": "Blogikirjoitus Tukholman vanhasta kaupungista",
+                  "bad": "Tukholma matkailu Tukholma hotellit Gamla Stan",
+                  "good": "Kapea mukulakivikatu Gamla Stanissa Tukholmassa, reunoilla okranvärisiä rakennuksia"
+                }
+              ]
+            },
+            {
+              "p": "Paremmissa versioissa on sanat, joita hakija kirjoittaisi (”vegaaninen suklaakakku”, ”polkujuoksukenkä”, ”Gamla Stan”), koska ne todella kuvaavat kuvaa. Se on koko testi: **avainsana kuuluu alt-tekstiin vain, jos se pitää paikkansa kuvan kohdalla.**"
+            }
+          ]
+        },
+        {
+          "heading": "Kuvien hakukoneoptimoinnin muut osat",
+          "blocks": [
+            {
+              "ul": [
+                "**Kuvaavat tiedostonimet:** `orange-trail-running-shoe.webp`, ei `IMG_4021.webp`.",
+                "**Sijoita kuvat aiheeseen liittyvän tekstin lähelle:** kuvan vieressä olevia otsikoita ja kuvatekstejä käytetään myös kuvan ymmärtämiseen.",
+                "**Käytä sisältökuville aitoja `<img>`-elementtejä.** CSS-taustakuvia ei indeksoida kuvina.",
+                "**Tarjoa kuvat moderneissa muodoissa ja järkevän kokoisina** (WebP tai AVIF) ja määritä leveys ja korkeus, jotta sivu ei hypi latautuessaan.",
+                "**Listaa tärkeät kuvat sivustokarttaan** tai varmista, että niihin pääsee indeksoitavilta sivuilta."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Avainsanojen lisääminen AltVisionilla",
+          "blocks": [
+            {
+              "p": "AltVisionissa voit lisätä omat hakukoneoptimoinnin avainsanasi ennen kuin se luo alt-tekstin. Se sisällyttää ne kuvaukseen vain siellä, missä ne sopivat kuvaan, joten saat alt-tekstin, joka on luontevaa kuunneltavaa ruudunlukuohjelman käyttäjille ja sisältää silti sinulle tärkeät termit. Sen noudattamat säännöt löydät oppaasta [miten kirjoitat hyvän alt-tekstin](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Auttaako alt-teksti hakukoneoptimoinnissa?",
+          "a": "Kyllä, lähinnä kuvahaussa. Google käyttää alt-tekstiä yhdessä ympäröivän sivusisällön kanssa kuvien ymmärtämiseen. Siitä on eniten apua sivuilla, joilla ihmiset etsivät nimenomaan kuvia, kuten tuotteita ja reseptejä."
+        },
+        {
+          "q": "Kuinka pitkä alt-tekstin pitäisi olla hakukoneoptimoinnin kannalta?",
+          "a": "Niin pitkä kuin kuvan tarkka kuvaaminen vaatii, mikä on yleensä yksi virke, enintään noin 125 merkkiä. Pidemmästä tekstistä ei palkita, ja sen kuunteleminen on raskasta."
+        },
+        {
+          "q": "Rangaistaanko avainsanojen ahtamisesta alt-tekstiin?",
+          "a": "Googlen roskapostikäytännöissä avainsanojen ahtaminen mainitaan, ja sen kuvia koskevat ohjeet varoittavat täyttämästä alt-määritteitä avainsanoilla. Parhaimmillaan se jätetään huomiotta, pahimmillaan se heikentää sivun arviota, ja ruudunlukuohjelman käyttäjille siitä on aina haittaa."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-product-images",
+      "title": "Alt-teksti verkkokaupan tuotekuville",
+      "description": "Näin kirjoitat alt-tekstit verkkokaupan ja WooCommercen tuotekuville: mitä kertoa, miten käsitellä kuvagalleriat ja tuotevariaatiot ja miten kattaa koko tuotevalikoima.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Tuotekuvan alt-tekstin pitää kertoa ostajalle, joka ei näe kuvaa, se mitä kuvasta saisi selville: mikä tuote on ja mitä yksityiskohtia kuvassa näkyy, kuten väri, materiaali, kuvakulma tai tuote käytössä. Galleriassa jokaisen kuvan pitää kertoa, mikä juuri siinä kuvassa on erilaista.",
+      "sections": [
+        {
+          "heading": "Mitä kertoa",
+          "blocks": [
+            {
+              "ol": [
+                "**Tuotetyyppi ja nimi** lyhyesti: ”Pellavapaita”, ei koko tuoteluettelon nimeä tuotekoodeineen.",
+                "**Mitä tämä kuva näyttää**, mitä muut eivät: takaa kuvattuna, lähikuva saumoista, mallin päällä, kannettavan tietokoneen vieressä koon havainnollistamiseksi.",
+                "**Näkyvät ominaisuudet, joista ostaja välittää:** väri, kuvio, materiaali, pintakäsittely.",
+                "**Tuotteessa oleva teksti**, jos sillä on merkitystä, esimerkiksi painettu iskulause tai etiketti."
+              ]
+            },
+            {
+              "p": "Jätä pois hinta, ”osta nyt” ja kaikki, mitä kuvassa ei ole. Ne kuuluvat sivun tekstiin."
+            }
+          ]
+        },
+        {
+          "heading": "Galleriat ja variaatiot",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/product-gallery-alt-text.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Neljä galleriakuvaa tammisesta ruokapöydästä, jokaisella oma alt-tekstinsä: edestä, ”Täystamminen ruokapöytä edestä kuvattuna, kuudelle hengelle”; lähikuva, ”Öljytty tammipöytälevy, jossa näkyy puun luonnollinen syykuvio”; koko, ”Pöytä, jonka päällä on kannettava tietokone koon havainnollistamiseksi”; käytössä, ”Illallista varten katettu pöytä, jonka ääressä istuu neljä ihmistä”.",
+                "caption": "Jokainen galleriakuva kertoo, mitä juuri se kuva tuo lisää."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Galleriakuva 1/4, edestä",
+                  "bad": "Tamminen ruokapöytä",
+                  "good": "Täystamminen ruokapöytä kapenevin jaloin, edestä kuvattuna, kuudelle hengelle"
+                },
+                {
+                  "context": "Galleriakuva 2/4, lähikuva",
+                  "bad": "Tamminen ruokapöytä",
+                  "good": "Lähikuva öljytystä tammipöytälevystä, jossa näkyy puun luonnollinen syykuvio"
+                },
+                {
+                  "context": "Värivaihtoehdon värimalli",
+                  "bad": "Värimalli",
+                  "good": "Salvianvihreä"
+                },
+                {
+                  "context": "Tunnelmakuva",
+                  "bad": "Onnellinen perhe",
+                  "good": "Tamminen ruokapöytä katettuna illallista varten valoisassa keittiössä, pöydän ääressä istuu neljä ihmistä"
+                }
+              ]
+            },
+            {
+              "p": "Sama alt-teksti jokaisessa galleriakuvassa on yksi tuotesivujen yleisimmistä ongelmista. Ruudunlukuohjelman käyttäjä kuulee saman lauseen neljä kertaa eikä saa tietää mitään uutta."
+            }
+          ]
+        },
+        {
+          "heading": "Koko tuotevalikoiman kattaminen",
+          "blocks": [
+            {
+              "p": "Verkkokaupoissa on usein tuhansia kuvia, ja monet niistä ovat toimittajien lataamia ilman minkäänlaista alt-tekstiä. Etene tässä järjestyksessä:"
+            },
+            {
+              "ol": [
+                "Myydyimpien tuotteiden päätuotekuvat.",
+                "Loput päätuotekuvat.",
+                "Galleriakuvat, alkaen kuvakulmista, joissa näkyy yksityiskohtia, joita tuotekuvauksessa ei mainita.",
+                "Kategoriabannerit ja markkinointikuvat."
+              ]
+            },
+            {
+              "p": "WooCommercessa tuotekuvat ovat tavallisia kuvia WordPressin mediakirjastossa, joten [AltVisionin WordPress-lisäosa](/en/guides/how-to-add-alt-text-in-wordpress/) löytää ne, joilta alt-teksti puuttuu, ja luonnostelee niille kuvaukset. Se lukee kunkin kuvan ympärillä olevan sisällön, joten tuotekuva saa tuotteeseen sopivan alt-tekstin. Premium-versio tuo mukanaan joukkokäsittelyn suuria kirjastoja varten. Tarkista luonnokset ennen kuin julkaiset ne."
+            }
+          ]
+        },
+        {
+          "heading": "Miksi sillä on merkitystä verkkokaupalle",
+          "blocks": [
+            {
+              "p": "Saavutettavat tuotesivut ovat nyt lakisääteinen vaatimus monille EU:n verkkokaupoille [Euroopan esteettömyyssäädöksen](/en/guides/european-accessibility-act-images/) nojalla. Kuvailevat alt-tekstit auttavat tuotekuvia myös näkymään kuvahaussa, josta ostajat usein aloittavat."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Pitäisikö tuotekuvan alt-tekstissä mainita merkki ja malli?",
+          "a": "Mainitse ne, kun ne auttavat tunnistamaan, mitä kuvassa on, mutta pidä teksti lyhyenä. Tuotteen koko nimi on jo sivulla, joten alt-tekstin ei tarvitse toistaa sitä kokonaan."
+        },
+        {
+          "q": "Tarvitsevatko pikkukuvat alt-tekstin?",
+          "a": "Jos pikkukuva on linkki tai painike, joka avaa suuremman kuvan, sen alt-tekstin pitää kertoa, minkä kuvan se avaa, esimerkiksi ”Takaa”. Jos sama kuva on vieressä alt-tekstin kanssa, pikkukuva voi kuvata pelkän eron."
+        },
+        {
+          "q": "Voinko käyttää tuotteen nimeä jokaisen kuvan alt-tekstinä?",
+          "a": "Se on parempi kuin ei mitään, mutta silloin kaikki galleriakuvat kuulostavat samalta. Lisää, mitä kukin kuva näyttää toisin kuin muut."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-charts-and-graphs",
+      "title": "Alt-teksti kaavioille, diagrammeille ja infografiikoille",
+      "description": "Näin kuvaat kaaviot, diagrammit ja infografiikat ruudunlukuohjelman käyttäjille: lyhyt alt-teksti pääasiasta sekä pidempi kuvaus tai datataulukko.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Kaavion alt-tekstin pitää kertoa sen pääasia, ei lukea ääneen jokaista lukua. Kerro, millainen kaavio on, mitä se mittaa ja mitä se osoittaa. Laita sitten koko data paikkaan, josta kaikki löytävät sen, esimerkiksi taulukkoon tai kappaleeseen kaavion viereen.",
+      "sections": [
+        {
+          "heading": "Kaksi kerrosta: lyhyt alt ja pitkä kuvaus",
+          "blocks": [
+            {
+              "p": "Monimutkaiset kuvat tarvitsevat kaksi asiaa:"
+            },
+            {
+              "ol": [
+                "**Lyhyen alt-tekstin,** joka kertoo pääasian yhdellä tai kahdella virkkeellä.",
+                "**Kaikki yksityiskohdat** itse sivulla datataulukkona, luettelona tai kappaleena. Tästä on hyötyä myös näkeville lukijoille, jotka haluavat tarkat luvut."
+              ]
+            },
+            {
+              "p": "Yhdistä nämä kaksi, jos ne ovat kaukana toisistaan. `aria-describedby` voi liittää kuvan pitkään kuvaukseen, mutta sivulla näkyvä teksti toimii kaikille, joten suosi sitä."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/chart-alt-text-layers.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Pylväskaavio kolmannen neljänneksen rekisteröitymisistä ja sen vieressä kaksi tekstikerrosta. Lyhyt alt-teksti: ”Pylväskaavio: rekisteröitymiset kasvoivat Q3:lla joka kuukausi, heinäkuun 1 200:sta syyskuun 2 050:een”. Data sivulla taulukkona: heinäkuu 1 200, elokuu 1 600, syyskuu 2 050.",
+                "caption": "Lyhyt alt-teksti kertoo pääasian, sivulla oleva taulukko antaa luvut."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Esimerkkejä kaaviotyypeittäin",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Viivakaavio vuosikertomuksessa",
+                  "bad": "Viivakaavio liikevaihdosta",
+                  "good": "Viivakaavio: liikevaihto kasvoi joka vuosi vuosina 2021–2025, 1,2 miljoonasta eurosta 3,4 miljoonaan euroon, ja suurin hyppäys oli vuonna 2024"
+                },
+                {
+                  "context": "Ympyräkaavio kyselyn vastauksista",
+                  "bad": "Ympyräkaavio, jossa näkyvät tulokset",
+                  "good": "Ympyräkaavio: vastaajista 62 % käyttää ruudunlukuohjelmaa päivittäin, 23 % viikoittain ja 15 % harvoin"
+                },
+                {
+                  "context": "Prosessikaavio",
+                  "bad": "Kaavio",
+                  "good": "Kaavio julkaisuprosessista: luonnos, tarkastus, saavutettavuustarkistus ja sitten julkaisu. Kaikki vaiheet on kuvattu alla."
+                },
+                {
+                  "context": "Infografiikka, jossa on paljon tilastoja",
+                  "bad": "Infografiikka saavutettavuudesta",
+                  "good": "Infografiikka: tärkeimmät faktat verkon saavutettavuudesta. Tekstiversio on kuvan jälkeen."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Muistilista mille tahansa kaaviolle",
+          "blocks": [
+            {
+              "ul": [
+                "Kerro kaavion tyyppi, kun siitä on apua: viiva-, pylväs- tai ympyräkaavio, kartta.",
+                "Kerro, mitä mitataan ja millä aikavälillä.",
+                "Sano johtopäätös, jota kaavio on tukemassa.",
+                "Mainitse poikkeamat ja käännekohdat, joihin tekstissä viitataan.",
+                "Älä luota pelkkään väriin, ei kaaviossa eikä kuvauksessa. ”Punainen viiva” ei kerro mitään sille, joka ei näe sitä."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Kaaviot kuvina vai aitona HTML:nä",
+          "blocks": [
+            {
+              "p": "HTML:llä tai SVG:llä tehdyn kaavion, jonka tekstit ovat koodissa, ruudunlukuohjelmat pystyvät lukemaan suoraan. Kuvakaappausta kaaviosta ne eivät pysty lukemaan, joten sen alt-tekstin ja viereisen kuvauksen on hoidettava kaikki. Taulukkolaskentaohjelmista ja esityksistä viedyt kaaviot ovat lähes aina kuvakaappauksia."
+            },
+            {
+              "p": "AltVision lukee kuvan yhdessä sitä ympäröivän tekstin kanssa, joten se osaa luonnostella lyhyen kaaviokuvauksen, joka vastaa artikkelin pointtia. Tarkista sen mainitsemat luvut lähdedatasta. Yleiset säännöt löydät oppaasta [miten kirjoitat hyvän alt-tekstin](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kuinka pitkä kaavion alt-teksti saa olla?",
+          "a": "Pidä itse alt-teksti virkkeen tai kahden mittaisena ja kerro siinä pääasia. Laita yksityiskohdat sivulle taulukkona tai kappaleena, älä hyvin pitkään alt-määritteeseen, jota ei voi silmäillä eikä kopioida."
+        },
+        {
+          "q": "Entä longdesc?",
+          "a": "longdesc-määrite on HTML:ssä vanhentunut, ja sen tuki on heikko. Käytä sen sijaan sivulla näkyvää tekstiä, linkkiä tekstiversioon tai aria-describedby-määritettä."
+        },
+        {
+          "q": "Koskeeko WCAG 1.1.1 kaavioita?",
+          "a": "Kyllä. Kaavio on ei-tekstuaalista sisältöä, joten se tarvitsee tekstivastineen, joka palvelee samaa tarkoitusta. Kaavioissa se tarkoittaa yleensä lyhyttä yhteenvetoa ja dataa."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-vs-caption-vs-title",
+      "title": "Alt-teksti, kuvateksti ja title-määrite: erot",
+      "description": "Alt-tekstin, kuvatekstin ja title-määritteen erot, kuka kunkin näkee ja mitä niistä kannattaa käyttää saavutettavuuden ja hakukoneoptimoinnin kannalta.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Alt-teksti korvaa kuvan niille, jotka eivät näe sitä. Kuvateksti on näkyvää tekstiä, joka täydentää kuvaa kaikille. Title-määrite on hiiren osoittimen alle ilmestyvä työkaluvihje, jota useimmat eivät koskaan näe. Käytä alt-tekstiä jokaisessa merkityksellisessä kuvassa, lisää kuvateksti, kun kaikki tarvitsevat lisätietoa, äläkä luota title-määritteeseen.",
+      "sections": [
+        {
+          "heading": "Rinnakkain",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/alt-caption-title.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Valokuva, jonka alla on kuvateksti ja päällä hiiren osoittimella avautuva työkaluvihje. Merkinnät selittävät kunkin: alt-tekstin ruudunlukuohjelmat lukevat ja se korvaa kuvan; kuvateksti näkyy kaikille; title-työkaluvihje tulee näkyviin vain, kun hiiren osoitin viedään kuvan päälle, ei kosketusnäytöillä eikä näppäimistöllä.",
+                "caption": "Alt-teksti, kuvateksti ja title-määrite tavoittavat eri ihmiset."
+              }
+            },
+            {
+              "ul": [
+                "**Alt-teksti (`alt`)** – ruudunlukuohjelmat lukevat sen, se näytetään, jos kuva ei lataudu, ja hakukoneet käyttävät sitä. Tarkoitus: mitä kuva esittää tai tekee.",
+                "**Kuvateksti (`<figcaption>`)** – näkyy kaikille, ja ruudunlukuohjelmat lukevat sen. Tarkoitus: lisätieto, kuvaajan tai lähteen maininta tai kommentti kuvasta.",
+                "**Title-määrite (`title`)** – työkaluvihje, joka näkyy, kun hiiren osoitin viedään kuvan päälle. Se ei näy kosketusnäytöillä eikä näppäimistön käyttäjille, ja ruudunlukuohjelmat lukevat sen epäjohdonmukaisesti. Tarkoitus: harvoin oikea työkalu."
+              ]
+            },
+            {
+              "code": "<figure>\n  <img src=\"bridge.jpg\"\n       alt=\"Juoksijoita ylittämässä Västerbron siltaa Tukholman maratonilla\">\n  <figcaption>Tänä vuonna mukana oli noin 20 000 juoksijaa. Kuva: A. Larsson</figcaption>\n</figure>"
+            }
+          ]
+        },
+        {
+          "heading": "Älä toista samaa tekstiä kahdesti",
+          "blocks": [
+            {
+              "p": "Kun alt-teksti ja kuvateksti sanovat saman asian, ruudunlukuohjelman käyttäjät kuulevat sen kahdesti. Anna kummankin hoitaa oma tehtävänsä: alt kuvaa kuvan, ja kuvateksti kertoo sen, mitä kuva ei pysty näyttämään, kuten nimen, päivämäärän, lähteen tai sen, miksi asialla on merkitystä."
+            },
+            {
+              "p": "Jos kuvateksti kuvaa kuvan kokonaan, voit käyttää määritettä `alt=\"\"`, jotta ruudunlukuohjelman käyttäjät eivät kuule samaa kuvausta kahdesti: kuvateksti antaa heille jo tiedon. Jos kuvassa näkyy jotain, mitä kuvateksti ei kerro, kuten miltä henkilö näyttää tai mitä kaavio osoittaa, kuvaa se alt-tekstissä."
+            }
+          ]
+        },
+        {
+          "heading": "WordPressissä",
+          "blocks": [
+            {
+              "p": "Mediakirjastossa on erilliset kentät **Vaihtoehtoinen teksti**, **Kuvateksti**, **Otsikko** ja **Kuvaus**. Vain Vaihtoehtoinen teksti päätyy `alt`-määritteeksi. Otsikko-kenttää käytetään lähinnä hallintapaneelin sisällä, eikä se korvaa alt-tekstiä. Kuvateksti näkyy kuvan alla, jos teema tai lohko näyttää sen."
+            },
+            {
+              "p": "Täytä Vaihtoehtoinen teksti jokaiseen merkitykselliseen kuvaan – siihen kenttään AltVision myös kirjoittaa. Katso opas [miten lisäät alt-tekstin WordPressissä](/en/guides/how-to-add-alt-text-in-wordpress/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Onko kuvan otsikko sama kuin alt-teksti?",
+          "a": "Ei. Title-määrite on työkaluvihje, ja WordPressin Otsikko-kenttä on sisäinen nimilappu. Kumpikaan ei korvaa alt-tekstiä, ja ruudunlukuohjelmat ja hakukoneet nojaavat alt-tekstiin."
+        },
+        {
+          "q": "Korvaako kuvateksti alt-tekstin?",
+          "a": "Vain silloin, kun kuvateksti kuvaa kuvan kokonaan. Silloin tyhjä alt estää toiston. Jos kuvassa näkyy enemmän kuin kuvateksti kertoo, kuva tarvitsee siitä silti alt-tekstin, eikä sen pidä toistaa kuvatekstiä."
+        },
+        {
+          "q": "Millä on merkitystä hakukoneoptimoinnissa: alt-tekstillä, kuvatekstillä vai title-määritteellä?",
+          "a": "Alt-teksti on tärkein kuvaan liittyvä signaali, ja kuvan lähellä oleva kuvateksti auttaa myös hakukoneita ymmärtämään sen. Title-määritteellä on vähän tai ei lainkaan vaikutusta."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "european-accessibility-act-images",
+      "title": "Euroopan esteettömyyssäädös ja kuvien alt-tekstit",
+      "description": "Mitä Euroopan esteettömyyssäädös (European Accessibility Act, EAA) tarkoittaa verkkosivustojen ja verkkokauppojen kuville: keitä se koskee, mihin WCAG-standardiin se perustuu ja miten alt-tekstit saadaan kuntoon.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Euroopan esteettömyyssäädöstä on sovellettu 28. kesäkuuta 2025 alkaen. Se kattaa monia EU:ssa myytäviä kuluttajapalveluja, myös verkkokaupan. Verkkosivustojen, jotka täyttävät yhdenmukaistetun standardin EN 301 549, oletetaan täyttävän säädöksen verkkosisältöä koskevat vaatimukset. Standardi perustuu WCAG:n AA-tasoon, joten kuvilla on oltava asianmukaiset tekstivastineet. Palveluja tarjoavat mikroyritykset on vapautettu vaatimuksista.",
+      "sections": [
+        {
+          "heading": "Keitä EAA koskee",
+          "blocks": [
+            {
+              "p": "EAA (direktiivi (EU) 2019/882) asettaa esteettömyysvaatimuksia tuotteille ja palveluille, joita myydään kuluttajille EU:ssa. Sen kattamia palveluja ovat muun muassa:"
+            },
+            {
+              "ul": [
+                "sähköinen kaupankäynti: verkkokaupat sekä verkkosivustot ja sovellukset, joilla myydään kuluttajille",
+                "kuluttajille tarjottavat pankkipalvelut",
+                "e-kirjat ja niiden lukemiseen käytettävät ohjelmistot",
+                "sähköinen viestintä sekä osa henkilöliikennepalveluista, kuten verkkosivustot, sovellukset ja lipunmyynti"
+              ]
+            },
+            {
+              "p": "Se koskee myös EU:n ulkopuolisia yrityksiä, jos ne myyvät näitä palveluja EU:n kuluttajille. Palveluja tarjoavat mikroyritykset eli yritykset, joilla on alle 10 työntekijää ja joiden vuosiliikevaihto tai taseen loppusumma on enintään 2 miljoonaa euroa, on vapautettu palveluja koskevista vaatimuksista. Jokainen EU-maa on saattanut direktiivin osaksi omaa lainsäädäntöään ja päättää itse sen valvonnasta ja seuraamuksista."
+            }
+          ]
+        },
+        {
+          "heading": "Mitä se tarkoittaa kuville",
+          "blocks": [
+            {
+              "p": "EAA on itsessään kirjoitettu yleisellä tasolla: tiedon on oltava havaittavissa, ja ei-tekstuaalisella sisällöllä on oltava tekstivastine. Artiklan 15 mukaan tuotteiden ja palvelujen, jotka täyttävät Euroopan unionin virallisessa lehdessä julkaistun yhdenmukaistetun standardin, oletetaan olevan vaatimusten mukaisia niiden vaatimusten osalta, jotka standardi kattaa. Verkkosivustoilla tämä standardi on EN 301 549. Viitattu versio V3.2.1 perustuu WCAG 2.1:n AA-tasoon. Uusi versio V4.1.1 julkaistiin syyskuussa 2026, ja se siirtyy WCAG 2.2:n AA-tasoon. Se korvaa version V3.2.1, kun siihen on viitattu virallisessa lehdessä, joten WCAG 2.2 AA on uusissa projekteissa varmempi tavoite. Standardi on tavallisin tapa osoittaa vaatimustenmukaisuus, mutta ei ainoa. Kuvien osalta keskeinen vaatimus molemmissa versioissa on [WCAG:n onnistumiskriteeri 1.1.1](/en/guides/wcag-alt-text-requirements/):"
+            },
+            {
+              "ul": [
+                "Informatiiviset kuvat, myös tuotekuvat, tarvitsevat alt-tekstin, joka välittää saman tiedon.",
+                "Linkeissä ja painikkeissa olevat kuvat tarvitsevat alt-tekstin, joka kuvaa toiminnon.",
+                "[Koristekuvat](/en/guides/decorative-images-empty-alt-text/) tarvitsevat tyhjän alt-määritteen, jotta ne ohitetaan.",
+                "[Kaaviot ja infografiikat](/en/guides/alt-text-for-charts-and-graphs/) tarvitsevat lyhyen tekstivastineen sekä datan tekstinä."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Käytännön suunnitelma",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/eaa-plan.svg",
+                "width": 800,
+                "height": 410,
+                "alt": "Viisi vaihetta järjestyksessä kuvien saattamiseksi Euroopan esteettömyyssäädöksen mukaisiksi; säädöstä on sovellettu 28. kesäkuuta 2025 alkaen: etsi puutteet tärkeimmiltä sivuilta; korjaa sivupohjat, kuten logot, kuvakkeet ja painikkeet; korjaa sisältö, kuten tuotteet ja artikkelit; estä uudet puutteet lisäämällä alt-teksti latauksen yhteydessä; julkaise saavutettavuusseloste, jossa kerrotaan, miten ongelmista voi ilmoittaa.",
+                "caption": "Käytännöllinen työjärjestys, jolla kuvat saadaan EAA:n mukaisiksi."
+              }
+            },
+            {
+              "ol": [
+                "**Etsi puutteet.** Tarkista tärkeimmät sivut: etusivu, kategoriasivut, tuotesivut ja kassa. [AltVision-selainlaajennus](/en/guides/find-missing-alt-text/) korostaa millä tahansa sivulla kuvat, joilta puuttuu alt-teksti.",
+                "**Korjaa sivupohjat.** Teeman logot, kuvakkeet ja painikkeet näkyvät jokaisella sivulla, joten kun korjaat ne kerran, ne korjaantuvat kaikkialla.",
+                "**Korjaa sisältö.** Käy läpi tuote- ja artikkelikuvat aloittaen eniten vierailluista. Katso [alt-teksti tuotekuville](/en/guides/alt-text-for-product-images/).",
+                "**Estä uudet puutteet.** Tee alt-tekstistä osa julkaisuprosessia, jotta uudet kuvat eivät päädy julkisiksi ilman sitä.",
+                "**Julkaise saavutettavuusseloste**, jossa kerrotaan, miten palvelusi täyttää vaatimukset ja miten ihmiset voivat ilmoittaa ongelmista."
+              ]
+            },
+            {
+              "p": "Alt-teksti on vain yksi osa saavutettavuutta. Myös värikontrastilla, näppäimistöllä käytettävyydellä, lomakkeilla ja videoiden tekstityksillä on merkitystä. AltVision-laajennus tarkistaa myös värikontrastin WCAG:n mukaan ja simuloi värisokeutta ja heikkonäköisyyttä."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Milloin Euroopan esteettömyyssäädös tuli voimaan?",
+          "a": "Sen vaatimuksia on sovellettu 28. kesäkuuta 2025 alkaen. Joillakin jo markkinoilla olleilla palveluilla on siirtymäaikoja, mutta uusien verkkosivustojen ja sovellusten on oltava vaatimusten mukaisia jo nyt."
+        },
+        {
+          "q": "Koskeeko EAA minun verkkosivustoani?",
+          "a": "Se koskee sinua, jos myyt säädöksen kattamia palveluja, kuten verkkokauppaa, kuluttajille EU:ssa etkä ole mikroyritys (alle 10 työntekijää ja vuosiliikevaihto tai taseen loppusumma enintään 2 miljoonaa euroa). Tarkista oman maasi kansallinen täytäntöönpanolaki ja hanki oikeudellista neuvontaa, jos olet epävarma."
+        },
+        {
+          "q": "Mitä WCAG-tasoa EAA edellyttää?",
+          "a": "EAA ei itse mainitse mitään WCAG-versiota. Yhdenmukaistetun standardin EN 301 549 täyttäminen luo vaatimustenmukaisuusolettaman. Tähän asti viitattu versio V3.2.1 perustuu WCAG 2.1:n AA-tasoon. Uusi versio V4.1.1 (syyskuu 2026) perustuu WCAG 2.2:n AA-tasoon, ja sitä sovelletaan, kun siihen on viitattu Euroopan unionin virallisessa lehdessä. Tavoittele WCAG 2.2 AA -tasoa."
+        }
+      ],
+      "category": "standards-testing"
+    }
+  ]
+}

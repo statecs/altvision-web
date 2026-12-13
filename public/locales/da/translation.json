@@ -158,5 +158,46 @@
     "error": "Fejl",
     "retry": "Prøv igen",
     "readMore": "læs mere"
+  },
+  "guides": {
+    "label": "Guider",
+    "title": "Guider til alt-tekst",
+    "intro": "Praktiske guider til at skrive, kontrollere og generere alt-tekst – til WordPress-sites, WCAG-overholdelse og det daglige arbejde med websider.",
+    "metaDescription": "Praktiske guider til at skrive, kontrollere og generere alt-tekst til WordPress, WCAG-overholdelse og det daglige arbejde med websider.",
+    "searchLabel": "Søg i guiderne",
+    "searchPlaceholder": "Søg i guiderne – prøv »WordPress«, »diagram« eller »WCAG«",
+    "clearSearch": "Ryd søgning",
+    "resultCount": "Resultater for »{{query}}«: {{count}}",
+    "noResults": "Ingen guider matcher »{{query}}«. Prøv et bredere ord, eller",
+    "browseTopics": "gennemse emnerne",
+    "guideCount": "Guider: {{count}}",
+    "otherTopics": "Andre emner",
+    "updated": "Opdateret",
+    "minRead": "Læsetid: {{count}} min.",
+    "onThisPage": "På denne side",
+    "questions": "Spørgsmål",
+    "moreIn": "Mere om {{category}}",
+    "otherGuides": "Andre guider",
+    "notFound": "Guiden blev ikke fundet",
+    "seeAll": "Se alle guider",
+    "weak": "Svag",
+    "better": "Bedre",
+    "categoryMetaDescription": "{{description}} Praktiske guider fra AltVision.",
+    "translatedNotice": "Denne guide er oversat fra engelsk ved hjælp af AI.",
+    "readOriginal": "Læs originalen",
+    "topics": {
+      "writing": {
+        "title": "Skriv alt-tekst",
+        "description": "Hvad du skal skrive til fotos, dekorative billeder, diagrammer og billedtekster."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, webshops og SEO",
+        "description": "Sådan tilføjer du alt-tekst i WordPress, beskriver produktfotos og bliver fundet i billedsøgning."
+      },
+      "standards-testing": {
+        "title": "Standarder og test",
+        "description": "Hvad WCAG og European Accessibility Act kræver, og hvordan du tjekker et website."
+      }
+    }
   }
 }

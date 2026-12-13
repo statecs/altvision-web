@@ -158,5 +158,46 @@
     "error": "Hiba",
     "retry": "Újrapróbálkozás",
     "readMore": "olvass tovább"
+  },
+  "guides": {
+    "label": "Útmutatók",
+    "title": "Útmutatók az alt szövegekhez",
+    "intro": "Gyakorlati útmutatók az alt szövegek megírásához, ellenőrzéséhez és generálásához – WordPress-oldalakhoz, a WCAG-megfeleléshez és a mindennapi webes munkához.",
+    "metaDescription": "Gyakorlati útmutatók az alt szövegek megírásához, ellenőrzéséhez és generálásához WordPresshez, a WCAG-megfeleléshez és a mindennapi webes munkához.",
+    "searchLabel": "Keresés az útmutatókban",
+    "searchPlaceholder": "Keresés az útmutatókban – próbálja ki: „WordPress”, „diagram” vagy „WCAG”",
+    "clearSearch": "Keresés törlése",
+    "resultCount": "Találatok erre: „{{query}}” – {{count}}",
+    "noResults": "Egyetlen útmutató sem felel meg ennek: „{{query}}”. Próbáljon tágabb kifejezést, vagy",
+    "browseTopics": "böngésszen a témák között",
+    "guideCount": "Útmutatók: {{count}}",
+    "otherTopics": "További témák",
+    "updated": "Frissítve",
+    "minRead": "Olvasási idő: {{count}} perc",
+    "onThisPage": "Ezen az oldalon",
+    "questions": "Kérdések",
+    "moreIn": "További útmutatók – {{category}}",
+    "otherGuides": "További útmutatók",
+    "notFound": "Az útmutató nem található",
+    "seeAll": "Összes útmutató",
+    "weak": "Gyenge",
+    "better": "Jobb",
+    "categoryMetaDescription": "{{description}} Gyakorlati útmutatók az AltVisiontől.",
+    "translatedNotice": "Ezt az útmutatót mesterséges intelligencia segítségével fordítottuk angolról.",
+    "readOriginal": "Az eredeti elolvasása",
+    "topics": {
+      "writing": {
+        "title": "Alt szövegek írása",
+        "description": "Mit írjunk fotókhoz, dekoratív képekhez, diagramokhoz és képaláírásokhoz."
+      },
+      "wordpress-stores-seo": {
+        "title": "WordPress, webáruházak és SEO",
+        "description": "Alt szöveg hozzáadása WordPressben, termékfotók leírása és képkeresés."
+      },
+      "standards-testing": {
+        "title": "Szabványok és tesztelés",
+        "description": "Mit ír elő a WCAG és az európai akadálymentesítési irányelv, és hogyan ellenőrizhető egy webhely."
+      }
+    }
   }
 }

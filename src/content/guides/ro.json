@@ -1,0 +1,988 @@
+{
+  "source": {
+    "shared": "be39e0720ea4d2e7",
+    "how-to-add-alt-text-in-wordpress": "cb2eff85ea0dfa42",
+    "wcag-alt-text-requirements": "a977e6fdd405143a",
+    "how-to-write-good-alt-text": "7b858294ff7af31d",
+    "find-missing-alt-text": "ee28bd32016edc37",
+    "decorative-images-empty-alt-text": "fcda37a53017ba09",
+    "alt-text-for-seo": "af4c31a9fdae6fe7",
+    "alt-text-for-product-images": "3475f1ccc24c7a41",
+    "alt-text-for-charts-and-graphs": "736d8dd9b51acdc9",
+    "alt-text-vs-caption-vs-title": "cdf48546274121fd",
+    "european-accessibility-act-images": "375fa0a81b4f595e"
+  },
+  "categories": [
+    {
+      "id": "writing",
+      "title": "Scrierea textului alternativ",
+      "description": "Ce să scrii pentru fotografii, imagini decorative, grafice și legende.",
+      "image": {
+        "src": "/illustrations/category-writing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Un text alternativ bun spune ce înseamnă imaginea pe pagina respectivă. Aceste ghiduri acoperă situațiile obișnuite: fotografii, imagini decorative care ar trebui ignorate, grafice și infografice, precum și diferența dintre textul alternativ, legende și titluri."
+    },
+    {
+      "id": "wordpress-stores-seo",
+      "title": "WordPress, magazine online și SEO",
+      "description": "Adăugarea textului alternativ în WordPress, descrierea fotografiilor de produs și căutarea de imagini.",
+      "image": {
+        "src": "/illustrations/category-wordpress-stores-seo.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Majoritatea imaginilor se află într-un CMS sau într-un magazin online. Aceste ghiduri arată unde se pune textul alternativ în WordPress, cum descrii fotografiile de produs dintr-un catalog întreg și cum îi ajută textul alternativ pe utilizatori să găsească imaginile în căutări."
+    },
+    {
+      "id": "standards-testing",
+      "title": "Standarde și testare",
+      "description": "Ce cer WCAG și Actul european privind accesibilitatea și cum verifici un site.",
+      "image": {
+        "src": "/illustrations/category-standards-testing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Ce cer regulile și cum verifici că le respecți: criteriul de succes WCAG 1.1.1, Actul european privind accesibilitatea și metode rapide de a găsi imaginile fără text alternativ."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "how-to-add-alt-text-in-wordpress",
+      "title": "Cum adaugi text alternativ imaginilor în WordPress",
+      "description": "Adaugă manual text alternativ în biblioteca media WordPress și în editorul de blocuri sau generează-l automat pentru imaginile noi și existente cu modulul AltVision.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "În WordPress, textul alternativ se setează în câmpul Text alternativ al unei imagini — în biblioteca media sau în bara laterală a blocului Imagine. Modulul gratuit AltVision adaugă în ambele locuri un buton Generate Alt Text, scrie descrieri pe baza imaginii și a textului din jurul ei și afișează într-un singur loc toate imaginile fără text alternativ.",
+      "sections": [
+        {
+          "heading": "Adaugă manual textul alternativ",
+          "blocks": [
+            {
+              "p": "WordPress stochează textul alternativ pentru fiecare imagine. Îl poți seta în două locuri:"
+            },
+            {
+              "ol": [
+                "**Biblioteca media:** mergi la Media → Bibliotecă, dă clic pe o imagine și completează câmpul Text alternativ din detaliile atașamentului. Acesta devine valoarea implicită de fiecare dată când imaginea este inserată.",
+                "**Editorul de blocuri:** selectează un bloc Imagine, deschide bara laterală cu setările blocului și editează câmpul Text alternativ. Acesta se aplică doar acelei plasări a imaginii."
+              ]
+            },
+            {
+              "p": "Cele două sunt separate: un bloc Imagine păstrează textul alternativ pe care îl avea când a fost inserată imaginea. Dacă actualizezi ulterior o imagine în biblioteca media, verifică articolele care o folosesc deja."
+            },
+            {
+              "p": "Lasă câmpul gol doar pentru imaginile pur decorative — WordPress generează atunci `alt=\"\"`, iar cititoarele de ecran ignoră imaginea. Vezi [cerințele WCAG pentru textul alternativ](/en/guides/wcag-alt-text-requirements/) ca să afli când este corect acest lucru."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/wordpress-alt-text-fields.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Două ecrane WordPress. În stânga: detaliile atașamentului bridge.jpg din biblioteca media, cu câmpul Text alternativ completat cu „Alergători traversând un pod”. În dreapta: un bloc Imagine în editor, cu același text alternativ în bara laterală a blocului.",
+                "caption": "Biblioteca media setează textul alternativ implicit; blocul Imagine îl setează pentru o singură plasare."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Generează text alternativ cu modulul AltVision",
+          "blocks": [
+            {
+              "p": "[AltVision – AI Alt Text Generator](https://wordpress.org/plugins/altvision-ai-alt-text-generator/) este un modul gratuit din directorul WordPress.org. Analizează imaginea, precum și titlurile, paragrafele și legendele din apropierea ei de pe pagină, astfel încât descrierea să se potrivească rolului pe care îl are imaginea în conținut."
+            },
+            {
+              "ol": [
+                "În panoul de control, mergi la Module → Adaugă modul nou, caută **AltVision**, apoi instalează-l și activează-l. Pentru versiunea gratuită nu ai nevoie de cheie API.",
+                "Deschide **Setări → AltVision** ca să alegi limba implicită pentru textul alternativ generat (sunt acceptate 31 de limbi) și dacă textul din jur de pe pagină este folosit drept context.",
+                "În biblioteca media, deschide o imagine și dă clic pe **Generate Alt Text** (generează text alternativ). În editorul de blocuri, selectează un bloc Imagine și folosește **Generate alternative text** din panoul Alt Text Generator din bara laterală.",
+                "Citește propunerea și editeaz-o dacă e nevoie — este salvată în câmpul Text alternativ al imaginii, ca orice text alternativ pe care îl scrii tu."
+              ]
+            },
+            {
+              "p": "Modulul funcționează și în editorul Elementor și cu imagini livrate printr-un CDN, atâta timp cât URL-ul imaginii este accesibil public. Acceptă JPG, PNG, WebP, GIF și AVIF."
+            }
+          ]
+        },
+        {
+          "heading": "Corectează textul alternativ din toată biblioteca media",
+          "blocks": [
+            {
+              "p": "AltVision adaugă în meniul de administrare elementul **Alt Text Manager**. Acesta afișează fiecare imagine cu textul alternativ actual și cu unul propus, împreună cu numărul total de fișiere, al celor cu text alternativ și al celor fără."
+            },
+            {
+              "ul": [
+                "Dă clic pe **No Alt Text** ca să vezi exact ce imagini trebuie lucrate.",
+                "Selectează imaginile, generează textul alternativ propus, verifică-l în tabel și aplică-le pe cele pe care le accepți.",
+                "Planurile premium procesează multe imagini deodată, inclusiv toată biblioteca, și pot genera automat text alternativ la încărcarea unei imagini."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Limitele versiunilor gratuită și premium",
+          "blocks": [
+            {
+              "p": "Modulul gratuit generează text alternativ pentru 10 imagini pe zi, câte una pe rând. Versiunea premium crește limita la 500 de imagini pe zi și adaugă procesarea în masă, generarea la încărcare și un stil de ieșire personalizat. Poți cumpăra și credite fără abonament."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Unde este câmpul pentru textul alternativ în WordPress?",
+          "a": "În biblioteca media, deschide o imagine și folosește câmpul Text alternativ din detaliile atașamentului. În editorul de blocuri, selectează blocul Imagine și găsește Text alternativ în bara laterală cu setările blocului."
+        },
+        {
+          "q": "Dacă schimb textul alternativ în biblioteca media, se actualizează articolele existente?",
+          "a": "Nu. Un bloc Imagine păstrează textul alternativ pe care îl avea când a fost inserată imaginea. Actualizează blocul din fiecare articol sau inserează din nou imaginea."
+        },
+        {
+          "q": "Poate WordPress să genereze automat text alternativ?",
+          "a": "Nu de unul singur. Un modul precum AltVision generează text alternativ pe baza imaginii și a conținutului din jurul ei, fie pentru fiecare imagine în parte, fie, în planurile premium, automat la încărcare și în masă."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "wcag-alt-text-requirements",
+      "title": "Cerințele WCAG pentru textul alternativ, pe înțelesul tuturor",
+      "description": "Ce cere criteriul de succes WCAG 1.1.1 pentru textul alternativ al imaginilor: imagini informative, decorative, funcționale, imagini cu text și imagini complexe, cu exemple și greșeli frecvente.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Criteriul de succes WCAG 1.1.1 Conținut non-text (nivelul A) cere ca fiecare imagine care transmite informații să aibă o alternativă text care servește aceluiași scop. Imaginile decorative trebuie ascunse de tehnologiile asistive cu un atribut alt gol (alt=\"\"). Regula este aceeași în WCAG 2.1 și 2.2.",
+      "sections": [
+        {
+          "heading": "Ce spune criteriul de succes 1.1.1",
+          "blocks": [
+            {
+              "p": "1.1.1 Conținut non-text este un criteriu de nivel A, cel mai elementar nivel de conformitate WCAG. Tot conținutul non-text prezentat utilizatorului are nevoie de o alternativă text care servește unui scop echivalent, cu câteva excepții, cum ar fi elementele decorative, CAPTCHA și testele. Pentru imaginile de pe web, alternativa text este aproape întotdeauna atributul `alt`."
+            },
+            {
+              "p": "Legile și standardele de accesibilitate care fac trimitere la WCAG 2.1 sau 2.2 nivelul AA — cum ar fi EN 301 549 în cadrul Actului european privind accesibilitatea și regula Departamentului de Justiție al SUA privind Titlul II din ADA — includ criteriul 1.1.1, pentru că nivelul AA include toate criteriile de nivel A."
+            }
+          ]
+        },
+        {
+          "heading": "Ce să scrii pentru fiecare tip de imagine",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/wcag-image-types.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Cinci tipuri de imagini și ce cere WCAG 1.1.1 pentru fiecare. Informativă: descrie ce arată. Decorativă: alt gol. Funcțională, de exemplu un buton de căutare: spune ce face. Text într-o imagine, de exemplu un banner de reduceri: repetă textul. Complexă, de exemplu un grafic: un alt scurt plus datele în pagină.",
+                "caption": "Ce să scrii pentru fiecare tip de imagine conform WCAG 1.1.1."
+              }
+            },
+            {
+              "ul": [
+                "**Imagini informative** (fotografii, ilustrații care adaugă sens): descrie ce comunică imaginea în context. `alt=\"Voluntari plantând copaci de-a lungul malului râului\"`",
+                "**Imagini decorative** (separatoare, ornamente de fundal, imagini al căror conținut se află deja în textul de lângă ele): folosește un alt gol, `alt=\"\"`. Nu omite atributul.",
+                "**Imagini funcționale** (o imagine care este un link sau un buton): descrie acțiunea sau destinația, nu imaginea. Un buton cu lupă primește `alt=\"Caută\"`; un logo cu link către pagina principală primește `alt=\"AltVision – pagina principală\"`.",
+                "**Imagini cu text**: textul alternativ conține aceleași cuvinte. Preferă textul real acolo unde poți — 1.4.5 Imagini cu text (AA) îți cere asta.",
+                "**Imagini complexe** (grafice, diagrame, hărți): oferă un alt scurt care spune ce este imaginea și ideea ei principală, apoi pune datele complete sau explicația în textul din apropiere ori într-un tabel."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Greșeli frecvente",
+          "blocks": [
+            {
+              "ul": [
+                "**Atributul alt lipsește.** Cititoarele de ecran recurg adesea la citirea numelui fișierului, de exemplu „IMG underscore 4021 punct JPEG”.",
+                "**Text alternativ care nu corespunde scopului,** de exemplu descrierea culorilor unui logo în loc de numele companiei către care duce linkul.",
+                "**Nume de fișiere sau cuvinte cheie ca text alternativ**, de exemplu `alt=\"hero-banner-final-v2\"` sau o listă de termeni SEO.",
+                "**Formulări redundante** precum „imagine cu” sau „poză cu” — cititoarele de ecran anunță deja că este o imagine.",
+                "**Repetarea legendei** cuvânt cu cuvânt în alt, așa că utilizatorii de cititoare de ecran o aud de două ori."
+              ]
+            },
+            {
+              "p": "WCAG nu stabilește o lungime maximă. Păstrează textul alternativ la obiect — de obicei o propoziție — și mută explicațiile mai lungi în pagină."
+            }
+          ]
+        },
+        {
+          "heading": "Cum verifici o pagină conform criteriului 1.1.1",
+          "blocks": [
+            {
+              "p": "Verificatoarele automate pot găsi imaginile fără atribut alt, dar doar un om poate judeca dacă textul alternativ servește aceluiași scop ca imaginea. Un mod de lucru practic este să găsești automat imaginile fără alt, apoi să verifici fiecare imagine în context. [Cum găsești textul alternativ lipsă de pe un site](/en/guides/find-missing-alt-text/) le explică pe amândouă."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Este textul alternativ obligatoriu conform WCAG?",
+          "a": "Da. Criteriul de succes 1.1.1 Conținut non-text (nivelul A) cere o alternativă text pentru fiecare imagine care transmite informații și un alt gol (alt=\"\") pentru imaginile decorative."
+        },
+        {
+          "q": "Ar trebui imaginile decorative să aibă text alternativ?",
+          "a": "Ar trebui să aibă un atribut alt gol, alt=\"\", ca cititoarele de ecran să le ignore. Omiterea completă a atributului este o neconformitate, pentru că multe cititoare de ecran citesc atunci numele fișierului."
+        },
+        {
+          "q": "Cât de lung ar trebui să fie textul alternativ conform WCAG?",
+          "a": "WCAG nu stabilește o limită de caractere. Scrie cel mai scurt text care servește aceluiași scop ca imaginea, de obicei o propoziție, și pune descrierile mai lungi ale imaginilor complexe chiar în pagină."
+        },
+        {
+          "q": "A schimbat WCAG 2.2 regulile pentru textul alternativ?",
+          "a": "Nu. Criteriul de succes 1.1.1 a rămas neschimbat în WCAG 2.0, 2.1 și 2.2."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "how-to-write-good-alt-text",
+      "title": "Cum scrii un text alternativ bun, cu exemple",
+      "description": "Reguli practice pentru scrierea unui text alternativ care îi ajută pe utilizatorii de cititoare de ecran și căutarea de imagini: începe cu ce contează, folosește contextul, renunță la „imagine cu”, cu exemple înainte și după.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Un text alternativ bun spune ce înseamnă imaginea pe pagina respectivă, nu tot ce conține. Începe cu detaliul important, limitează-te la aproximativ o propoziție, folosește conținutul din jur ca să decizi ce contează și renunță la „imagine cu”. Aceeași fotografie poate avea nevoie de texte alternative diferite pe pagini diferite.",
+      "sections": [
+        {
+          "heading": "Șase reguli care acoperă majoritatea imaginilor",
+          "blocks": [
+            {
+              "ol": [
+                "**Descrie scopul, nu pixelii.** Întreabă-te: dacă imaginea ar dispărea, ce i-ar lipsi cititorului?",
+                "**Folosește contextul.** O fotografie cu o canapea roșie are nevoie de un alt text alternativ pe pagina de produs a unui magazin de mobilă decât într-un articol despre iluminatul interior.",
+                "**Începe cu ce contează.** Utilizatorii de cititoare de ecran nu pot parcurge rapid textul, așa că pune subiectul principal primul.",
+                "**Fii concis.** De obicei, o propoziție. Pune explicațiile lungi în pagină.",
+                "**Renunță la „imagine cu” și „fotografie cu”.** Scrie „Captură de ecran”, „Ilustrație” sau „Grafic” doar când formatul în sine contează.",
+                "**Scrie textul care apare în imagine.** Dacă imaginea conține cuvinte de care oamenii au nevoie, pune-le în textul alternativ."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/same-image-different-alt.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "O fotografie cu o canapea roșie, cu două texte alternative diferite. Pe pagina de produs a unui magazin de mobilă: „Canapea roșie din catifea, cu trei locuri și brațe rotunjite”. Într-un articol despre iluminat: „Soarele de după-amiază intră pe o fereastră înaltă și cade peste canapea”.",
+                "caption": "Pagina din jurul unei imagini decide ce ar trebui să spună textul ei alternativ."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Înainte și după",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Pagină de produs pentru o geacă de ploaie",
+                  "bad": "IMG_4021.jpg",
+                  "good": "Geacă de ploaie bleumarin cu gluga ridicată, văzută din lateral ca să se vadă fermoarul etanș"
+                },
+                {
+                  "context": "Știre despre un maraton urban",
+                  "bad": "Imagine cu oameni care aleargă",
+                  "good": "Alergători traversând podul Västerbron în timpul Maratonului de la Stockholm"
+                },
+                {
+                  "context": "Logo în antet, cu link către pagina principală",
+                  "bad": "Logo cu un cerc albastru",
+                  "good": "AltVision – pagina principală"
+                },
+                {
+                  "context": "Grafic cu bare într-un raport trimestrial",
+                  "bad": "Grafic",
+                  "good": "Grafic cu bare: înscrierile au crescut în fiecare lună din T3, de la 1.200 în iulie la 2.050 în septembrie"
+                },
+                {
+                  "context": "Separator decorativ în formă de val între secțiuni",
+                  "bad": "Grafică cu un val albastru",
+                  "good": "(gol) alt=\"\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Textul alternativ și SEO",
+          "blocks": [
+            {
+              "p": "Motoarele de căutare folosesc textul alternativ pentru a înțelege imaginile, așa că un text alternativ precis ajută și în căutarea de imagini. Descrie imaginea firesc și include un termen relevant atunci când se potrivește cu adevărat — listele de cuvinte cheie îi dezavantajează pe utilizatorii de cititoare de ecran și nu ajută la clasare."
+            },
+            {
+              "p": "AltVision îți permite să adaugi cuvinte cheie SEO personalizate înainte de generare și le integrează în descriere doar acolo unde sună firesc."
+            }
+          ]
+        },
+        {
+          "heading": "Scrierea textului alternativ la scară mare",
+          "blocks": [
+            {
+              "p": "Partea dificilă pe un site real este volumul. AltVision citește fiecare imagine împreună cu titlurile, paragrafele și legendele din jurul ei, adică exact contextul pe care aceste reguli îți cer să-l folosești, și scrie o primă variantă în oricare dintre cele 31 de limbi. Verifică propunerile — scopul este o primă variantă bună în câteva secunde, iar un om decide ce se publică."
+            },
+            {
+              "p": "Vezi [cum adaugi text alternativ în WordPress](/en/guides/how-to-add-alt-text-in-wordpress/) sau încearcă generatorul pe [pagina principală AltVision](/en/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ce face ca un text alternativ să fie bun?",
+          "a": "Transmite ce înseamnă imaginea pe pagina respectivă, începe cu cel mai important detaliu, are cam o propoziție și nu începe cu „imagine cu”."
+        },
+        {
+          "q": "Ar trebui textul alternativ să includă cuvinte cheie pentru SEO?",
+          "a": "Doar când un cuvânt cheie descrie în mod firesc imaginea. Textul alternativ este în primul rând pentru oameni; supraîncărcarea cu cuvinte cheie îl face mai prost pentru utilizatorii de cititoare de ecran și nu ajută în căutare."
+        },
+        {
+          "q": "Poate AI să scrie text alternativ?",
+          "a": "Da. Instrumente precum AltVision analizează imaginea și textul din jurul ei pentru a redacta un text alternativ adaptat contextului. Un om ar trebui totuși să-l verifice, mai ales în cazul imaginilor al căror scop nu este evident."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "find-missing-alt-text",
+      "title": "Cum găsești textul alternativ lipsă de pe un site",
+      "description": "Găsește imaginile fără text alternativ de pe orice pagină web cu o extensie de browser gratuită sau cu o verificare de o linie în consolă, apoi generează și verifică textele de înlocuire.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "Ca să găsești imaginile fără text alternativ, rulează o verificare rapidă în consola browserului sau instalează extensia gratuită AltVision pentru Chrome sau Firefox. Aceasta marchează fiecare imagine de pe pagină cu textul ei alternativ și le semnalează pe cele care nu au. Un clic pe o imagine semnalată generează o descriere propusă.",
+      "sections": [
+        {
+          "heading": "Verificare rapidă în consola browserului",
+          "blocks": [
+            {
+              "p": "Deschide pagina, apasă F12 (sau Cmd+Option+I pe Mac) ca să deschizi instrumentele pentru dezvoltatori și rulează asta în Console:"
+            },
+            {
+              "code": "document.querySelectorAll('img:not([alt])')"
+            },
+            {
+              "p": "Comanda afișează fiecare `<img>` fără atribut alt. Imaginile cu `alt=\"\"` nu sunt afișate, pentru că un alt gol este corect pentru imaginile decorative — pe acestea verifică-le cu ochiul liber."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/find-missing-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "O pagină de blog cu trei imagini. Două trec verificarea: una are un text alternativ descriptiv, iar alta are un alt gol, pentru că este decorativă. Imaginea din mijloc nu are atribut alt și este semnalată cu „Missing alt”. Dedesubt, consola browserului rulează verificarea și găsește 1 imagine fără alt.",
+                "caption": "Verificarea din consolă afișează imaginile fără atribut alt, dar nu și imaginile decorative cu alt gol."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Verifică orice pagină cu extensia AltVision",
+          "blocks": [
+            {
+              "ol": [
+                "Instalează AltVision din [Chrome Web Store](https://chromewebstore.google.com/detail/altvision-ai-alt-text-acc/iogpbgncdhijknmmhkllijfaioecfcoa) sau din [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/alt-vision/).",
+                "Deschide pagina pe care vrei să o verifici și dă clic pe butonul AltVision din bara de instrumente.",
+                "Activează **Enable alt text tooltips** (afișarea textului alternativ în tooltipuri). Fiecare imagine își afișează textul alternativ; imaginile fără text alternativ afișează **No alt text – click to generate**.",
+                "Dă clic pe o imagine semnalată ca să generezi o propunere pe baza imaginii și a textului de lângă ea, apoi copiaz-o în CMS. Generarea necesită o licență premium, credite sau propria cheie API OpenAI ori Claude; verificările în sine sunt gratuite."
+              ]
+            },
+            {
+              "p": "Extensia schimbă doar ce vezi în propriul browser; site-ul în sine rămâne neatins. Nu se trimite nimic nicăieri până nu dai clic pentru a genera textul alternativ al unei imagini."
+            },
+            {
+              "p": "**Batch Alt Text Manager** afișează imaginile de pe pagină, ca să le poți selecta, să generezi text alternativ pentru toate odată și să compari rezultatele unul lângă altul. Versiunea gratuită afișează primele cinci imagini; versiunea premium le afișează pe toate."
+            }
+          ]
+        },
+        {
+          "heading": "Verifică și restul, dacă tot ești acolo",
+          "blocks": [
+            {
+              "p": "Textul alternativ lipsă vine rareori singur. Aceeași extensie include instrumente pentru celelalte verificări obișnuite:"
+            },
+            {
+              "ul": [
+                "**Show ARIA attributes**, ca să vezi etichetele pe care cititoarele de ecran le anunță pentru butoane și linkuri.",
+                "**Highlight Headers**, ca să verifici dacă structura titlurilor are sens.",
+                "**Focus Finder** și **Tab order**, ca să urmărești navigarea de la tastatură prin pagină.",
+                "**Vision Simulator**, ca să previzualizezi pagina cu protanopie, deuteranopie, tritanopie, acromatopsie, vedere încețoșată sau vedere slabă.",
+                "**Contrast Ratio Checker**, cu o pipetă, evaluat conform WCAG AA și AAA pentru text normal și text mare."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Corectarea la sursă",
+          "blocks": [
+            {
+              "p": "Dacă site-ul rulează pe WordPress, corectează textul alternativ acolo unde este stocat, nu pagină cu pagină — vezi [cum adaugi text alternativ în WordPress](/en/guides/how-to-add-alt-text-in-wordpress/). Pentru ce ar trebui să spună fiecare imagine, vezi [cum scrii un text alternativ bun](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Cum găsesc imaginile fără text alternativ?",
+          "a": "Rulează document.querySelectorAll('img:not([alt])') în consola browserului sau instalează extensia AltVision și activează tooltipurile cu text alternativ, care semnalează fiecare imagine fără text alternativ."
+        },
+        {
+          "q": "Un atribut alt gol este același lucru cu textul alternativ lipsă?",
+          "a": "Nu. alt=\"\" marchează intenționat o imagine ca decorativă, astfel încât cititoarele de ecran să o ignore. Un atribut alt lipsă este o eroare, iar cititoarele de ecran pot citi în schimb numele fișierului."
+        },
+        {
+          "q": "Este gratuită extensia AltVision?",
+          "a": "Da, instrumentele de verificare — tooltipurile cu text alternativ, atributele ARIA, titlurile, focusul și ordinea tab, simulatorul de vedere și verificatorul de contrast — sunt gratuite. Generarea textului alternativ folosește o licență premium, credite preplătite sau propria cheie API OpenAI ori Claude."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "decorative-images-empty-alt-text",
+      "title": "Imagini decorative: când să folosești text alternativ gol",
+      "description": "Când o imagine ar trebui să aibă alt=\"\" în loc de o descriere, cum deosebești imaginile decorative de cele informative și cum le marchezi în HTML și în WordPress.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "O imagine este decorativă când eliminarea ei nu ar duce la pierderea niciunei informații. Dă-i un atribut alt gol (`alt=\"\"`), ca cititoarele de ecran să o ignore. Nu omite niciodată atributul: fără alt, multe cititoare de ecran citesc în schimb numele fișierului.",
+      "sections": [
+        {
+          "heading": "Decorativă sau informativă?",
+          "blocks": [
+            {
+              "p": "Pune o singură întrebare: **dacă imaginea ar dispărea, i-ar lipsi ceva cititorului?** Dacă nu, este decorativă. Dacă adaugă informații, introduce textul sau face ceva când dai clic pe ea, are nevoie de o descriere."
+            },
+            {
+              "ul": [
+                "**Decorative:** texturi de fundal, separatoare și ornamente, fotografii de stoc care doar creează atmosferă, pictograme de lângă o etichetă text care spune deja același lucru.",
+                "**Informative:** fotografii de produs, grafice, capturi de ecran care arată un pas, fotografii care sunt subiectul articolului, orice imagine care conține text de care oamenii au nevoie.",
+                "**Funcționale:** o imagine care este singurul conținut al unui link sau al unui buton. Textul ei alternativ descrie unde duce linkul sau ce face butonul. Dacă linkul sau butonul are și un text vizibil care spune același lucru, imaginea nu adaugă nimic și poate folosi `alt=\"\"`."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/decorative-decision-tree.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Arbore decizional. Este imaginea singurul conținut al unui link sau al unui buton? Dacă da, descrie unde duce sau ce face. Dacă nu: i-ar lipsi ceva cititorului dacă imaginea ar dispărea? Dacă da, descrie ce arată. Dacă nu, este decorativă: folosește alt=\"\".",
+                "caption": "Două întrebări decid dacă o imagine are nevoie de o descriere sau de un alt gol."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Alt gol vs. alt lipsă",
+          "blocks": [
+            {
+              "p": "Arată la fel, dar se comportă foarte diferit:"
+            },
+            {
+              "code": "<!-- Decorativă: cititoarele de ecran o ignoră -->\n<img src=\"wave.svg\" alt=\"\">\n\n<!-- Lipsă: multe cititoare de ecran citesc „wave punct s v g” -->\n<img src=\"wave.svg\">"
+            },
+            {
+              "p": "Un alt gol este o decizie deliberată. Un alt lipsă este o eroare pe care verificatoarele automate o semnalează în baza criteriului de succes WCAG 1.1.1."
+            },
+            {
+              "p": "Fundalurile realizate doar din CSS sunt deja ignorate de tehnologiile asistive, așa că nu au nevoie deloc de alt. Pentru SVG-urile inline folosite ca decor, adaugă `aria-hidden=\"true\"`."
+            }
+          ]
+        },
+        {
+          "heading": "Cazurile dificile",
+          "blocks": [
+            {
+              "ul": [
+                "**Pictogramă cu etichetă text** (o pictogramă de telefon lângă „Sună-ne”): decorativă, `alt=\"\"`. Dacă ai descrie-o, cititoarele de ecran ar spune același lucru de două ori.",
+                "**Buton doar cu pictogramă** (o lupă care trimite căutarea): funcțional. Folosește `alt=\"Caută\"`, nu „lupă”.",
+                "**Fotografia principală a unui articol de blog:** adesea decorativă. Dacă arată ceva despre care se vorbește în articol, descrie acel lucru.",
+                "**Imagine cu o legendă care o descrie deja:** dacă legenda spune tot ce arată imaginea, `alt=\"\"` evită citirea aceluiași lucru de două ori. Dacă imaginea arată mai mult decât spune legenda, scrie text alternativ pentru ce lasă legenda pe dinafară."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Marcarea imaginilor ca decorative în WordPress",
+          "blocks": [
+            {
+              "p": "În WordPress, dacă lași gol câmpul **Text alternativ** în biblioteca media sau în blocul Imagine, rezultatul este `alt=\"\"`, ceea ce este corect pentru imaginile decorative. Riscul este că un câmp gol arată la fel indiferent dacă cineva a decis că imaginea e decorativă sau pur și simplu a uitat."
+            },
+            {
+              "p": "[Modulul AltVision pentru WordPress](/en/guides/how-to-add-alt-text-in-wordpress/) afișează toate imaginile care nu au text alternativ, așa că le poți parcurge o singură dată, poți descrie imaginile informative și le poți lăsa goale intenționat pe cele decorative."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ce text alternativ ar trebui să aibă o imagine decorativă?",
+          "a": "Un atribut alt gol: alt=\"\". Acesta le spune cititoarelor de ecran să ignore imaginea. Nu elimina atributul și nu scrie în el „decorativ” sau „spacer”."
+        },
+        {
+          "q": "Textul alternativ gol afectează SEO?",
+          "a": "Nu. Imaginile decorative nu au sens, așa că motoarele de căutare nu au nimic de câștigat dacă le descrii. Investește efortul de descriere în imaginile care contează."
+        },
+        {
+          "q": "Poate fi decorativă o imagine dintr-un link?",
+          "a": "Doar dacă linkul conține și text care spune unde duce. Dacă imaginea este singurul conținut al linkului, textul ei alternativ trebuie să descrie destinația linkului."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-for-seo",
+      "title": "Textul alternativ și SEO: ce ajută cu adevărat în căutarea de imagini",
+      "description": "Cum folosesc motoarele de căutare textul alternativ, cum incluzi cuvinte cheie fără să le înghesui și de ce textul alternativ scris pentru oameni este și cel care se clasează bine în căutarea de imagini.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Google folosește textul alternativ, împreună cu pagina din jurul imaginii, pentru a înțelege ce arată o imagine. Un text alternativ precis și specific ajută imaginile să se claseze în căutarea de imagini și poate ajuta și pagina. Listele de cuvinte cheie nu ajută și fac pagina mai greu de folosit pentru utilizatorii de cititoare de ecran.",
+      "sections": [
+        {
+          "heading": "Cum folosesc motoarele de căutare textul alternativ",
+          "blocks": [
+            {
+              "p": "Recomandările Google pentru imagini spun că folosește textul alternativ, alături de viziunea computerizată și de conținutul paginii, pentru a înțelege o imagine. Textul alternativ este unul dintre cele mai puternice semnale text legate de o singură imagine. Asta contează cel mai mult atunci când imaginea este chiar ceea ce caută oamenii: produse, rețete, locuri, diagrame."
+            },
+            {
+              "p": "Textul alternativ nu este o scurtătură pentru clasarea paginii în ansamblu. Ajută atunci când face pagina mai clară și funcționează cel mai bine pe o pagină al cărei text tratează deja același subiect."
+            }
+          ]
+        },
+        {
+          "heading": "Cuvinte cheie fără supraîncărcare",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/seo-keywords-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Două texte alternative pentru o fotografie cu un tort de ciocolată. Marcat greșit: o listă de cuvinte cheie, „tort vegan, tort de ciocolată, cea mai bună rețetă de tort vegan de ciocolată, tort ușor”. Marcat corect: „Felie de tort vegan de ciocolată cu ganache închis la culoare și zmeură proaspătă”, cu expresia „tort vegan de ciocolată” evidențiată.",
+                "caption": "Cuvântul cheie se potrivește firesc, pentru că descrie ce apare în fotografie."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Pagină cu rețetă de tort vegan de ciocolată",
+                  "bad": "tort vegan, tort de ciocolată, cea mai bună rețetă de tort vegan de ciocolată, tort ușor",
+                  "good": "Felie de tort vegan de ciocolată cu ganache închis la culoare și zmeură proaspătă"
+                },
+                {
+                  "context": "Pagină de produs pentru pantofi de alergare trail",
+                  "bad": "pantofi",
+                  "good": "Pantof portocaliu de alergare trail, cu crampoane adânci din cauciuc, vedere laterală"
+                },
+                {
+                  "context": "Articol de blog despre orașul vechi din Stockholm",
+                  "bad": "Stockholm călătorie Stockholm hoteluri Gamla Stan",
+                  "good": "Stradă îngustă, pavată cu piatră cubică, în Gamla Stan, Stockholm, mărginită de clădiri ocru"
+                }
+              ]
+            },
+            {
+              "p": "Variantele mai bune folosesc cuvintele pe care le-ar tasta cineva care caută („tort vegan de ciocolată”, „pantof de alergare trail”, „Gamla Stan”), pentru că descriu cu adevărat imaginea. Acesta e testul: **un cuvânt cheie își are locul în textul alternativ doar dacă e adevărat despre imagine.**"
+            }
+          ]
+        },
+        {
+          "heading": "Restul optimizării SEO pentru imagini",
+          "blocks": [
+            {
+              "ul": [
+                "**Nume de fișiere descriptive:** `orange-trail-running-shoe.webp`, nu `IMG_4021.webp`.",
+                "**Plasează imaginile lângă textul relevant:** titlurile și legendele de lângă o imagine sunt folosite și ele pentru a o înțelege.",
+                "**Folosește elemente `<img>` reale** pentru imaginile de conținut. Imaginile de fundal CSS nu sunt indexate ca imagini.",
+                "**Livrează formate moderne la dimensiuni rezonabile** (WebP sau AVIF) și setează lățimea și înălțimea, ca pagina să nu se deplaseze în timp ce se încarcă.",
+                "**Include imaginile importante în sitemap** sau asigură-te că pot fi accesate din pagini care pot fi parcurse de crawlere."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Adăugarea cuvintelor cheie cu AltVision",
+          "blocks": [
+            {
+              "p": "AltVision îți permite să adaugi propriile cuvinte cheie SEO înainte să genereze textul alternativ. Le integrează în descriere doar acolo unde se potrivesc imaginii, așa că obții un text alternativ care sună firesc pentru utilizatorii de cititoare de ecran și folosește totuși termenii care contează pentru tine. Vezi [cum scrii un text alternativ bun](/en/guides/how-to-write-good-alt-text/) pentru regulile pe care le urmează."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ajută textul alternativ la SEO?",
+          "a": "Da, mai ales în căutarea de imagini. Google folosește textul alternativ împreună cu conținutul paginii din jur pentru a înțelege imaginile. Ajută cel mai mult pe paginile unde imaginile sunt ceea ce caută oamenii, cum ar fi produsele și rețetele."
+        },
+        {
+          "q": "Cât de lung ar trebui să fie textul alternativ pentru SEO?",
+          "a": "Cât e nevoie pentru a descrie imaginea cu precizie, adică de obicei o propoziție de cel mult aproximativ 125 de caractere. Un text mai lung nu este recompensat și e obositor de ascultat."
+        },
+        {
+          "q": "Este penalizată supraîncărcarea textului alternativ cu cuvinte cheie?",
+          "a": "Politicile Google privind spamul includ supraîncărcarea cu cuvinte cheie, iar recomandările sale pentru imagini avertizează împotriva umplerii atributelor alt cu cuvinte cheie. În cel mai bun caz este ignorată; în cel mai rău caz afectează modul în care este evaluată pagina și îi dezavantajează întotdeauna pe utilizatorii de cititoare de ecran."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-product-images",
+      "title": "Text alternativ pentru imaginile de produs din magazinele online",
+      "description": "Cum scrii textul alternativ pentru fotografiile de produs din e-commerce și WooCommerce: ce să incluzi, cum tratezi galeriile și variantele și cum acoperi un catalog întreg.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Textul alternativ al unei imagini de produs trebuie să-i spună unui cumpărător care nu vede fotografia ce ar afla din ea: ce produs este și detaliile pe care le arată fotografia, cum ar fi culoarea, materialul, unghiul sau produsul în folosință. Fiecare fotografie dintr-o galerie trebuie să spună ce are diferit acea imagine.",
+      "sections": [
+        {
+          "heading": "Ce să incluzi",
+          "blocks": [
+            {
+              "ol": [
+                "**Tipul și numele produsului,** pe scurt: „Cămașă din in”, nu titlul complet din catalog, cu cod SKU.",
+                "**Ce arată această fotografie** și celelalte nu: vedere din spate, prim-plan cu cusăturile, purtat de un model, lângă un laptop pentru comparație de dimensiune.",
+                "**Atributele vizibile care contează pentru cumpărător:** culoare, model, material, finisaj.",
+                "**Orice text de pe produs** care contează, cum ar fi un slogan imprimat sau o etichetă."
+              ]
+            },
+            {
+              "p": "Lasă deoparte prețul, „cumpără acum” și orice nu apare în fotografie. Acestea își au locul în textul paginii."
+            }
+          ]
+        },
+        {
+          "heading": "Galerii și variante",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/product-gallery-alt-text.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Patru fotografii de galerie ale unei mese de dining din stejar, fiecare cu propriul text alternativ: vedere din față, „Masă de dining din stejar masiv, vedere din față, pentru șase persoane”; prim-plan, „Blat din stejar uleiat, cu fibra naturală a lemnului”; dimensiune, „Masă cu un laptop deasupra, pentru comparație”; în folosință, „Masă pregătită pentru cină, cu patru persoane așezate”.",
+                "caption": "Fiecare fotografie din galerie descrie ce aduce în plus acea imagine."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Fotografia 1 din 4 din galerie, vedere din față",
+                  "bad": "Masă de dining din stejar",
+                  "good": "Masă de dining din stejar masiv, cu picioare conice, vedere din față, pentru șase persoane"
+                },
+                {
+                  "context": "Fotografia 2 din 4 din galerie, prim-plan",
+                  "bad": "Masă de dining din stejar",
+                  "good": "Prim-plan al blatului din stejar uleiat, cu fibra naturală a lemnului"
+                },
+                {
+                  "context": "Mostră de culoare pentru o variantă",
+                  "bad": "Mostră",
+                  "good": "Verde salvie"
+                },
+                {
+                  "context": "Fotografie lifestyle",
+                  "bad": "Familie fericită",
+                  "good": "Masă de dining din stejar pregătită pentru cină într-o bucătărie luminoasă, cu patru persoane așezate"
+                }
+              ]
+            },
+            {
+              "p": "Același text alternativ pe toate imaginile din galerie este una dintre cele mai frecvente probleme de pe paginile de produs. Un utilizator de cititor de ecran aude aceeași propoziție de patru ori și nu află nimic nou."
+            }
+          ]
+        },
+        {
+          "heading": "Cum acoperi un catalog întreg",
+          "blocks": [
+            {
+              "p": "Magazinele online au adesea mii de imagini, multe încărcate de furnizori fără niciun text alternativ. Lucrează în această ordine:"
+            },
+            {
+              "ol": [
+                "Imaginile principale ale celor mai vândute produse.",
+                "Restul imaginilor principale de produs.",
+                "Imaginile din galerii, începând cu unghiurile care arată detalii nemenționate în descriere.",
+                "Bannerele de categorie și imaginile de marketing."
+              ]
+            },
+            {
+              "p": "În WooCommerce, fotografiile de produs sunt imagini obișnuite din biblioteca media WordPress, așa că [modulul AltVision pentru WordPress](/en/guides/how-to-add-alt-text-in-wordpress/) poate găsi imaginile fără text alternativ și poate redacta descrieri pentru ele. Citește contextul din jurul fiecărei imagini, astfel încât o fotografie de produs primește un text alternativ potrivit produsului. Versiunea Premium adaugă procesarea în masă pentru biblioteci mari. Verifică propunerile înainte să le publici."
+            }
+          ]
+        },
+        {
+          "heading": "De ce contează pentru un magazin online",
+          "blocks": [
+            {
+              "p": "Paginile de produs accesibile sunt acum o obligație legală pentru multe magazine online din UE, în temeiul [Actului european privind accesibilitatea](/en/guides/european-accessibility-act-images/). Un text alternativ descriptiv pentru produse ajută totodată fotografiile să apară în căutarea de imagini, de unde pornesc adesea cumpărătorii."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Textul alternativ al unui produs ar trebui să includă marca și modelul?",
+          "a": "Include-le atunci când ajută la identificarea a ceea ce apare în fotografie, dar păstrează textul scurt. Titlul complet al produsului este deja pe pagină, așa că textul alternativ nu trebuie să-l repete în întregime."
+        },
+        {
+          "q": "Miniaturile au nevoie de text alternativ?",
+          "a": "Dacă o miniatură este un link sau un buton care deschide o imagine mai mare, textul ei alternativ trebuie să spună ce fotografie deschide, de exemplu „Vedere din spate”. Dacă aceeași imagine apare alături, cu text alternativ, miniatura poate descrie doar diferența."
+        },
+        {
+          "q": "Pot folosi titlul produsului ca text alternativ pentru toate imaginile?",
+          "a": "E mai bine decât nimic, dar atunci toate imaginile din galerie sună la fel. Adaugă ce arată diferit fiecare fotografie."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-charts-and-graphs",
+      "title": "Text alternativ pentru grafice, diagrame și infografice",
+      "description": "Cum descrii graficele, diagramele și infograficele pentru utilizatorii de cititoare de ecran: un text alternativ scurt pentru ideea principală, plus o descriere mai lungă sau un tabel de date.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Textul alternativ al unui grafic trebuie să transmită ideea principală, nu să citească fiecare număr. Spune ce tip de grafic este, ce măsoară și ce arată. Apoi pune datele complete într-un loc accesibil tuturor, de exemplu un tabel sau un paragraf lângă grafic.",
+      "sections": [
+        {
+          "heading": "Două niveluri: text alternativ scurt și descriere lungă",
+          "blocks": [
+            {
+              "p": "Imaginile complexe au nevoie de două lucruri:"
+            },
+            {
+              "ol": [
+                "**Un text alternativ scurt** care transmite ideea principală în una sau două propoziții.",
+                "**Detaliile complete** chiar în pagină, sub formă de tabel de date, listă sau paragraf. Acest lucru îi ajută și pe cititorii care văd și vor cifrele exacte."
+              ]
+            },
+            {
+              "p": "Leagă-le pe cele două dacă sunt departe una de alta. `aria-describedby` poate face legătura dintre imagine și descrierea lungă, dar textul vizibil pe pagină funcționează pentru toată lumea, așa că preferă-l."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/chart-alt-text-layers.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Un grafic cu bare al înscrierilor din T3, alături de cele două niveluri de text. Textul alternativ scurt: „Grafic cu bare: înscrierile au crescut în fiecare lună din T3, de la 1.200 în iulie la 2.050 în septembrie”. Datele din pagină, sub formă de tabel: iulie 1.200, august 1.600, septembrie 2.050.",
+                "caption": "Textul alternativ scurt transmite ideea principală; un tabel din pagină oferă cifrele."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Exemple în funcție de tipul de grafic",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Grafic liniar într-un raport anual",
+                  "bad": "Grafic liniar al veniturilor",
+                  "good": "Grafic liniar: veniturile au crescut în fiecare an din 2021 până în 2025, de la 1,2 mil. € la 3,4 mil. €, cu cel mai mare salt în 2024"
+                },
+                {
+                  "context": "Grafic circular cu răspunsurile la un sondaj",
+                  "bad": "Grafic circular cu rezultate",
+                  "good": "Grafic circular: 62% dintre respondenți folosesc zilnic un cititor de ecran, 23% săptămânal și 15% rar"
+                },
+                {
+                  "context": "Diagramă de proces",
+                  "bad": "Diagramă",
+                  "good": "Diagrama fluxului de publicare: ciornă, revizuire, verificare a accesibilității, apoi publicare. Pașii completi sunt descriși mai jos."
+                },
+                {
+                  "context": "Infografic cu multe statistici",
+                  "bad": "Infografic despre accesibilitate",
+                  "good": "Infografic: date esențiale despre accesibilitatea web. Versiunea text urmează după imagine."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Listă de verificare pentru orice grafic",
+          "blocks": [
+            {
+              "ul": [
+                "Spune ce tip de grafic este, atunci când tipul ajută: liniar, cu bare, circular, hartă.",
+                "Precizează ce se măsoară și perioada de timp.",
+                "Formulează concluzia pe care graficul trebuie să o susțină.",
+                "Menționează valorile atipice sau punctele de cotitură la care se referă textul.",
+                "Nu te baza doar pe culoare, nici în grafic, nici în descriere. „Linia roșie” nu înseamnă nimic pentru cineva care nu o poate vedea."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Grafice ca imagini vs. HTML real",
+          "blocks": [
+            {
+              "p": "Un grafic realizat în HTML sau SVG, cu textul în cod, poate fi citit direct de cititoarele de ecran. O captură de ecran a unui grafic nu poate, așa că textul alternativ și descrierea de lângă el trebuie să facă toată treaba. Graficele exportate din foi de calcul și prezentări sunt aproape întotdeauna capturi de ecran."
+            },
+            {
+              "p": "AltVision citește imaginea împreună cu textul din jurul ei, așa că poate redacta o descriere scurtă a graficului care se potrivește cu ideea din articol. Verifică orice cifră inclusă comparând-o cu datele sursă. Pentru regulile generale, vezi [cum scrii un text alternativ bun](/en/guides/how-to-write-good-alt-text/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Cât de lung poate fi textul alternativ al unui grafic?",
+          "a": "Limitează textul alternativ propriu-zis la una sau două propoziții cu ideea principală. Pune detaliile în pagină, ca tabel sau paragraf, în loc de un atribut alt foarte lung, care nu poate fi parcurs rapid sau copiat."
+        },
+        {
+          "q": "Ce se întâmplă cu longdesc?",
+          "a": "Atributul longdesc este învechit în HTML și slab suportat. Folosește în schimb text vizibil pe pagină, un link către o versiune text sau aria-describedby."
+        },
+        {
+          "q": "Intră graficele sub incidența WCAG 1.1.1?",
+          "a": "Da. Un grafic este conținut non-text, deci are nevoie de o alternativă text care servește aceluiași scop. Pentru grafice, asta înseamnă de obicei un rezumat scurt plus datele."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-vs-caption-vs-title",
+      "title": "Text alternativ vs. legendă vs. atributul title",
+      "description": "Diferența dintre textul alternativ, legendele imaginilor și atributul title, cine vede fiecare dintre ele și pe care să-l folosești pentru accesibilitate și SEO.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Textul alternativ înlocuiește imaginea pentru cei care nu o pot vedea. Legenda este un text vizibil care completează imaginea pentru toată lumea. Atributul title este un tooltip afișat la trecerea mouse-ului, pe care majoritatea oamenilor nu îl văd niciodată. Folosește text alternativ pentru fiecare imagine cu sens, adaugă o legendă când toată lumea are nevoie de context și nu te baza pe title.",
+      "sections": [
+        {
+          "heading": "Comparație directă",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/alt-caption-title.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "O fotografie cu o legendă dedesubt și un tooltip afișat la trecerea mouse-ului. Etichetele explică fiecare element: alt este citit de cititoarele de ecran și înlocuiește imaginea; legenda este vizibilă pentru toată lumea; tooltipul title apare doar când treci cu mouse-ul, nu pe ecrane tactile și nici la folosirea tastaturii.",
+                "caption": "Textul alternativ, legendele și atributele title ajung la oameni diferiți."
+              }
+            },
+            {
+              "ul": [
+                "**Textul alternativ (`alt`)** — citit de cititoarele de ecran, afișat când imaginea nu se încarcă, folosit de motoarele de căutare. Scop: ce arată sau ce face imaginea.",
+                "**Legenda (`<figcaption>`)** — vizibilă pentru toată lumea și citită de cititoarele de ecran. Scop: context suplimentar, credit sau un comentariu despre imagine.",
+                "**Atributul title (`title`)** — un tooltip afișat la trecerea mouse-ului. Nu apare pe ecranele tactile sau pentru utilizatorii de tastatură și este citit inconsecvent de cititoarele de ecran. Scop: rareori instrumentul potrivit."
+              ]
+            },
+            {
+              "code": "<figure>\n  <img src=\"bridge.jpg\"\n       alt=\"Alergători traversând podul Västerbron la Maratonul de la Stockholm\">\n  <figcaption>Anul acesta au participat aproximativ 20.000 de alergători. Foto: A. Larsson</figcaption>\n</figure>"
+            }
+          ]
+        },
+        {
+          "heading": "Nu repeta același text de două ori",
+          "blocks": [
+            {
+              "p": "Când textul alternativ și legenda spun același lucru, utilizatorii de cititoare de ecran îl aud de două ori. Lasă-le pe fiecare să-și facă treaba: textul alternativ descrie imaginea, iar legenda adaugă ce nu poate arăta imaginea, cum ar fi un nume, o dată, o sursă sau de ce contează."
+            },
+            {
+              "p": "Dacă legenda descrie complet imaginea, poți folosi `alt=\"\"`, ca utilizatorii de cititoare de ecran să nu audă aceeași descriere de două ori: legenda le oferă deja informația. Dacă imaginea arată ceva ce legenda nu spune, de exemplu cum arată o persoană sau ce arată un grafic, descrie acel lucru în textul alternativ."
+            }
+          ]
+        },
+        {
+          "heading": "În WordPress",
+          "blocks": [
+            {
+              "p": "Biblioteca media are câmpuri separate pentru **Text alternativ**, **Legendă**, **Titlu** și **Descriere**. Doar Text alternativ devine atributul `alt`. Câmpul Titlu este folosit mai ales în interfața de administrare și nu înlocuiește textul alternativ. Legenda apare sub imagine când tema sau blocul o afișează."
+            },
+            {
+              "p": "Completează Text alternativ pentru fiecare imagine cu sens; acesta este câmpul în care scrie AltVision. Vezi [cum adaugi text alternativ în WordPress](/en/guides/how-to-add-alt-text-in-wordpress/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Titlul imaginii este același lucru cu textul alternativ?",
+          "a": "Nu. Atributul title este un tooltip, iar câmpul Titlu din WordPress este o etichetă internă. Niciunul nu înlocuiește textul alternativ, iar cititoarele de ecran și motoarele de căutare se bazează pe alt."
+        },
+        {
+          "q": "Legenda înlocuiește textul alternativ?",
+          "a": "Doar când legenda descrie complet imaginea. Atunci un alt gol evită repetarea. Dacă imaginea arată mai mult decât spune legenda, imaginea are în continuare nevoie de text alternativ pentru acel lucru, iar textul nu trebuie să repete legenda."
+        },
+        {
+          "q": "Ce contează pentru SEO: alt, legenda sau title?",
+          "a": "Textul alternativ este principalul semnal pentru imagini, iar o legendă lângă imagine le ajută și ea pe motoarele de căutare să o înțeleagă. Atributul title are un efect mic sau deloc."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "european-accessibility-act-images",
+      "title": "Actul european privind accesibilitatea și textul alternativ al imaginilor",
+      "description": "Ce înseamnă Actul european privind accesibilitatea (European Accessibility Act, EAA) pentru imaginile de pe site-uri și din magazinele online: cui se aplică, standardul WCAG din spatele lui și cum pui în ordine textul alternativ.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Actul european privind accesibilitatea se aplică din 28 iunie 2025. Acoperă multe servicii destinate consumatorilor care sunt vândute în UE, inclusiv comerțul electronic. Site-urile care respectă standardul armonizat EN 301 549 sunt prezumate a îndeplini cerințele actului pentru web. Acest standard se bazează pe nivelul AA din WCAG, așa că imaginile au nevoie de alternative text corecte. Microîntreprinderile care furnizează servicii sunt exceptate.",
+      "sections": [
+        {
+          "heading": "Cui se aplică EAA",
+          "blocks": [
+            {
+              "p": "EAA (Directiva (UE) 2019/882) stabilește cerințe de accesibilitate pentru produsele și serviciile vândute consumatorilor în UE. Printre serviciile acoperite se numără:"
+            },
+            {
+              "ul": [
+                "comerțul electronic: magazinele online și site-urile și aplicațiile folosite pentru vânzarea către consumatori",
+                "serviciile bancare pentru consumatori",
+                "cărțile electronice și software-ul folosit pentru citirea lor",
+                "comunicațiile electronice și unele componente ale serviciilor de transport de călători, cum ar fi site-urile, aplicațiile și emiterea biletelor"
+              ]
+            },
+            {
+              "p": "Se aplică și companiilor din afara UE, dacă vând aceste servicii consumatorilor din UE. Microîntreprinderile care furnizează servicii, adică cele cu mai puțin de 10 angajați și o cifră de afaceri anuală sau un bilanț anual de cel mult 2 milioane €, sunt exceptate de la cerințele privind serviciile. Fiecare țară din UE a transpus directiva în propria legislație și își stabilește propriile reguli de aplicare și sancțiuni."
+            }
+          ]
+        },
+        {
+          "heading": "Ce înseamnă pentru imagini",
+          "blocks": [
+            {
+              "p": "EAA în sine este formulat în termeni generali: informațiile trebuie să fie perceptibile, iar conținutul non-text trebuie să aibă o alternativă text. Conform articolului 15, produsele și serviciile care respectă un standard armonizat publicat în Jurnalul Oficial al UE sunt prezumate a fi conforme, pentru cerințele acoperite de acel standard. Pentru site-uri, acest standard este EN 301 549. Ediția publicată, V3.2.1, folosește WCAG 2.1 nivelul AA. O nouă ediție, V4.1.1, a fost publicată în septembrie 2026 și trece la WCAG 2.2 nivelul AA. Aceasta va înlocui V3.2.1 după ce va fi publicată în Jurnalul Oficial, așa că WCAG 2.2 AA este ținta mai sigură pentru proiectele noi. Standardul este calea obișnuită de a demonstra conformitatea, nu singura. Pentru imagini, cerința esențială în ambele versiuni este [criteriul de succes WCAG 1.1.1](/en/guides/wcag-alt-text-requirements/):"
+            },
+            {
+              "ul": [
+                "Imaginile informative, inclusiv fotografiile de produs, au nevoie de un text alternativ care transmite aceeași informație.",
+                "Imaginile din linkuri și butoane au nevoie de un text alternativ care descrie acțiunea.",
+                "[Imaginile decorative](/en/guides/decorative-images-empty-alt-text/) au nevoie de un alt gol, ca să fie ignorate.",
+                "[Graficele și infograficele](/en/guides/alt-text-for-charts-and-graphs/) au nevoie de o alternativă scurtă plus datele sub formă de text."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Un plan practic",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/eaa-plan.svg",
+                "width": 800,
+                "height": 410,
+                "alt": "Cinci pași, în ordine, pentru pregătirea imaginilor în vederea Actului european privind accesibilitatea, care se aplică din 28 iunie 2025: găsește lipsurile de pe paginile cheie; corectează șabloanele, cum ar fi logourile, pictogramele și butoanele; corectează conținutul, cum ar fi produsele și articolele; previne noi lipsuri, cu text alternativ la încărcare; publică o declarație de accesibilitate care explică cum pot fi raportate problemele.",
+                "caption": "O ordine practică de lucru pentru conformitatea imaginilor cu EAA."
+              }
+            },
+            {
+              "ol": [
+                "**Găsește lipsurile.** Verifică paginile cheie: pagina principală, paginile de categorie, paginile de produs, finalizarea comenzii. [Extensia de browser AltVision](/en/guides/find-missing-alt-text/) evidențiază pe orice pagină imaginile fără text alternativ.",
+                "**Corectează șabloanele.** Logourile, pictogramele și butoanele din temă apar pe fiecare pagină, așa că, dacă le corectezi o dată, le corectezi peste tot.",
+                "**Corectează conținutul.** Parcurge imaginile produselor și ale articolelor, începând cu cele mai vizitate. Vezi [textul alternativ pentru imaginile de produs](/en/guides/alt-text-for-product-images/).",
+                "**Oprește apariția de noi lipsuri.** Fă din textul alternativ o parte a procesului de publicare, ca imaginile noi să nu fie publicate fără el.",
+                "**Publică o declarație de accesibilitate** care explică modul în care serviciul tău îndeplinește cerințele și cum pot oamenii raporta problemele."
+              ]
+            },
+            {
+              "p": "Textul alternativ este doar o parte a accesibilității. Contează și contrastul culorilor, accesul de la tastatură, formularele și subtitrările pentru video. Extensia AltVision verifică și contrastul culorilor conform WCAG și simulează daltonismul și vederea slabă."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Când a intrat în vigoare Actul european privind accesibilitatea?",
+          "a": "Cerințele sale se aplică din 28 iunie 2025. Unele servicii aflate deja pe piață beneficiază de perioade de tranziție, dar site-urile și aplicațiile noi trebuie să fie conforme de acum."
+        },
+        {
+          "q": "Se aplică EAA site-ului meu?",
+          "a": "Se aplică dacă vinzi servicii acoperite de act, cum ar fi comerțul electronic, consumatorilor din UE și nu ești o microîntreprindere (mai puțin de 10 angajați și o cifră de afaceri anuală sau un total al bilanțului anual de cel mult 2 milioane €). Verifică legea de transpunere din țara ta și cere consultanță juridică dacă nu ești sigur."
+        },
+        {
+          "q": "Ce nivel WCAG cere EAA?",
+          "a": "EAA nu numește în sine o versiune WCAG. Respectarea standardului armonizat EN 301 549 creează o prezumție de conformitate. Ediția publicată până acum, V3.2.1, folosește WCAG 2.1 nivelul AA. Noua ediție, V4.1.1 (septembrie 2026), folosește WCAG 2.2 nivelul AA și se aplică după ce este publicată în Jurnalul Oficial al UE. Țintește WCAG 2.2 AA."
+        }
+      ],
+      "category": "standards-testing"
+    }
+  ]
+}

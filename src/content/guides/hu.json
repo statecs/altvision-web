@@ -1,0 +1,988 @@
+{
+  "source": {
+    "shared": "be39e0720ea4d2e7",
+    "how-to-add-alt-text-in-wordpress": "cb2eff85ea0dfa42",
+    "wcag-alt-text-requirements": "a977e6fdd405143a",
+    "how-to-write-good-alt-text": "7b858294ff7af31d",
+    "find-missing-alt-text": "ee28bd32016edc37",
+    "decorative-images-empty-alt-text": "fcda37a53017ba09",
+    "alt-text-for-seo": "af4c31a9fdae6fe7",
+    "alt-text-for-product-images": "3475f1ccc24c7a41",
+    "alt-text-for-charts-and-graphs": "736d8dd9b51acdc9",
+    "alt-text-vs-caption-vs-title": "cdf48546274121fd",
+    "european-accessibility-act-images": "375fa0a81b4f595e"
+  },
+  "categories": [
+    {
+      "id": "writing",
+      "title": "Alt szövegek írása",
+      "description": "Mit írjunk fotókhoz, dekoratív képekhez, diagramokhoz és képaláírásokhoz.",
+      "image": {
+        "src": "/illustrations/category-writing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "A jó alt szöveg azt mondja el, mit jelent a kép az adott oldalon. Ezek az útmutatók a mindennapi eseteket veszik sorra: fotók, kihagyandó dekoratív képek, diagramok és infografikák, valamint az, hogy miben különbözik az alt szöveg a képaláírástól és a title attribútumtól."
+    },
+    {
+      "id": "wordpress-stores-seo",
+      "title": "WordPress, webáruházak és SEO",
+      "description": "Alt szöveg hozzáadása WordPressben, termékfotók leírása és képkeresés.",
+      "image": {
+        "src": "/illustrations/category-wordpress-stores-seo.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "A legtöbb kép egy tartalomkezelő rendszerben vagy egy webáruházban található. Ezek az útmutatók megmutatják, hol kell megadni az alt szöveget WordPressben, hogyan írhatók le a termékfotók egy teljes katalógusban, és hogyan segíti az alt szöveg, hogy a képek megjelenjenek a keresési találatok között."
+    },
+    {
+      "id": "standards-testing",
+      "title": "Szabványok és tesztelés",
+      "description": "Mit ír elő a WCAG és az európai akadálymentesítési irányelv, és hogyan ellenőrizhető egy webhely.",
+      "image": {
+        "src": "/illustrations/category-standards-testing.svg",
+        "width": 800,
+        "height": 500
+      },
+      "intro": "Mit követelnek meg a szabályok, és hogyan ellenőrizheti, hogy megfelel-e nekik: a WCAG 1.1.1-es sikerességi kritériuma, az európai akadálymentesítési irányelv (European Accessibility Act), valamint gyors módszerek a hiányzó alt szövegű képek megtalálására."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "how-to-add-alt-text-in-wordpress",
+      "title": "Hogyan adjunk alt szöveget a képekhez WordPressben",
+      "description": "Adjon meg alt szöveget kézzel a WordPress médiatárában és a blokkszerkesztőben, vagy generálja automatikusan új és meglévő képekhez az AltVision bővítménnyel.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "WordPressben az alt szöveget a kép Alternatív szöveg mezőjében lehet megadni – a médiatárban vagy a Kép blokk oldalsávjában. Az ingyenes AltVision bővítmény mindkét helyre hozzáad egy Generate Alt Text (alt szöveg generálása) gombot, a kép és a körülötte lévő szöveg alapján ír leírást, és egy helyen kilistáz minden olyan képet, amelyről hiányzik az alt szöveg.",
+      "sections": [
+        {
+          "heading": "Alt szöveg megadása kézzel",
+          "blocks": [
+            {
+              "p": "A WordPress minden képnél külön tárolja az alt szöveget. Két helyen adhatja meg:"
+            },
+            {
+              "ol": [
+                "**Médiatár:** lépjen a Média → Médiatár menüpontra, kattintson egy képre, és töltse ki az Alternatív szöveg mezőt a csatolmány részleteinél. Ez lesz az alapértelmezett érték, valahányszor beilleszti a képet.",
+                "**Blokkszerkesztő:** jelöljön ki egy Kép blokkot, nyissa meg a blokkbeállítások oldalsávját, és szerkessze az Alternatív szöveg mezőt. Ez csak a kép adott elhelyezésére vonatkozik."
+              ]
+            },
+            {
+              "p": "A kettő független egymástól: a Kép blokk megtartja azt az alt szöveget, amely a kép beillesztésekor volt megadva. Ha később módosítja a képet a médiatárban, ellenőrizze azokat a bejegyzéseket, amelyek már használják."
+            },
+            {
+              "p": "A mezőt csak tisztán dekoratív képeknél hagyja üresen – ilyenkor a WordPress `alt=\"\"` kimenetet ad, és a képernyőolvasók átugorják a képet. Hogy ez mikor helyes, azt [A WCAG alt szövegre vonatkozó követelményei](/en/guides/wcag-alt-text-requirements/) című útmutatóban olvashatja."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/wordpress-alt-text-fields.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Két WordPress-képernyő. Bal oldalon: a médiatárban a bridge.jpg csatolmány részletei, az Alternatív szöveg mezőben a „Futók kelnek át egy hídon” szöveggel. Jobb oldalon: egy Kép blokk a szerkesztőben, ugyanezzel az alt szöveggel a blokk oldalsávjában.",
+                "caption": "A médiatár az alapértelmezett alt szöveget állítja be, a Kép blokk pedig egyetlen elhelyezéshez."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Alt szöveg generálása az AltVision bővítménnyel",
+          "blocks": [
+            {
+              "p": "Az [AltVision – AI Alt Text Generator](https://wordpress.org/plugins/altvision-ai-alt-text-generator/) egy ingyenes bővítmény a WordPress.org bővítménytárából. Megvizsgálja a képet, valamint az oldalon a közelében lévő címsorokat, bekezdéseket és képaláírásokat, így a leírás illeszkedik ahhoz, amit a kép a tartalomban betölt."
+            },
+            {
+              "ol": [
+                "A vezérlőpulton lépjen a Bővítmények → Új hozzáadása menüpontra, keressen rá az **AltVision** bővítményre, majd telepítse és kapcsolja be. Az ingyenes verzióhoz nem kell API-kulcs.",
+                "Nyissa meg a **Beállítások → AltVision** oldalt, és válassza ki a generált alt szövegek alapértelmezett nyelvét (31 nyelv támogatott), valamint azt, hogy a bővítmény kontextusként felhasználja-e az oldal környező szövegét.",
+                "A médiatárban nyisson meg egy képet, és kattintson a **Generate Alt Text** (alt szöveg generálása) gombra. A blokkszerkesztőben jelöljön ki egy Kép blokkot, és az oldalsáv Alt Text Generator paneljén használja a **Generate alternative text** gombot.",
+                "Olvassa el a javaslatot, és ha kell, szerkessze – ugyanúgy a kép Alternatív szöveg mezőjébe kerül, mint bármely alt szöveg, amelyet saját maga ír be."
+              ]
+            },
+            {
+              "p": "A bővítmény az Elementor szerkesztőben és CDN-ről kiszolgált képekkel is működik, feltéve, hogy a kép URL-je nyilvánosan elérhető. Támogatja a JPG, PNG, WebP, GIF és AVIF formátumot."
+            }
+          ]
+        },
+        {
+          "heading": "Alt szövegek javítása a teljes médiatárban",
+          "blocks": [
+            {
+              "p": "Az AltVision egy **Alt Text Manager** menüpontot ad az adminisztrációs menühöz. Ez kilistáz minden képet a jelenlegi és egy javasolt alt szöveggel együtt, és megmutatja az összes fájl, az alt szöveggel rendelkezők és az alt szöveg nélküliek számát."
+            },
+            {
+              "ul": [
+                "Kattintson a **No Alt Text** szűrőre, hogy pontosan lássa, mely képekkel van még teendő.",
+                "Jelöljön ki képeket, generáljon hozzájuk alt szövegjavaslatot, nézze át őket a táblázatban, és alkalmazza azokat, amelyeket elfogad.",
+                "A prémium csomagok egyszerre sok képet is feldolgoznak, akár a teljes médiatárat, és feltöltéskor automatikusan is generálhatnak alt szöveget."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Az ingyenes és a prémium verzió korlátai",
+          "blocks": [
+            {
+              "p": "Az ingyenes bővítmény naponta 10 képhez generál alt szöveget, egyenként. A prémium verzió ezt napi 500 képre emeli, és tömeges feldolgozást, feltöltéskori generálást és egyéni kimeneti stílust is kínál. Előfizetés nélkül is vásárolhat krediteket."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hol található az alt szöveg mező WordPressben?",
+          "a": "A médiatárban nyisson meg egy képet, és használja az Alternatív szöveg mezőt a csatolmány részleteinél. A blokkszerkesztőben jelölje ki a Kép blokkot, és az Alternatív szöveg mezőt a blokkbeállítások oldalsávjában találja."
+        },
+        {
+          "q": "Frissülnek-e a meglévő bejegyzések, ha a médiatárban módosítom az alt szöveget?",
+          "a": "Nem. A Kép blokk megtartja azt az alt szöveget, amely a kép beillesztésekor volt megadva. Frissítse a blokkot minden bejegyzésben, vagy illessze be újra a képet."
+        },
+        {
+          "q": "Tud-e a WordPress automatikusan alt szöveget generálni?",
+          "a": "Önmagában nem. Egy bővítmény, például az AltVision, a kép és a környező tartalom alapján generál alt szöveget – képenként, vagy prémium csomagokkal feltöltéskor automatikusan és tömegesen is."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "wcag-alt-text-requirements",
+      "title": "A WCAG alt szövegre vonatkozó követelményei – érthetően",
+      "description": "Mit ír elő a WCAG 1.1.1-es sikerességi kritériuma a képek alt szövegére: informatív, dekoratív, funkcionális, szöveget tartalmazó és összetett képek, példákkal és gyakori hibákkal.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "A WCAG 1.1.1-es, Nem szöveges tartalom című sikerességi kritériuma (A szint) előírja, hogy minden információt közvetítő képnek legyen olyan szöveges alternatívája, amely ugyanazt a célt szolgálja. A dekoratív képeket üres alt attribútummal (alt=\"\") el kell rejteni a kisegítő technológiák elől. A szabály a WCAG 2.1-ben és a 2.2-ben is ugyanaz.",
+      "sections": [
+        {
+          "heading": "Mit mond az 1.1.1-es sikerességi kritérium",
+          "blocks": [
+            {
+              "p": "Az 1.1.1 Nem szöveges tartalom A szintű kritérium, vagyis a WCAG-megfelelőség legalapvetőbb szintjéhez tartozik. A felhasználónak megjelenített minden nem szöveges tartalomhoz olyan szöveges alternatíva szükséges, amely egyenértékű célt szolgál – néhány kivétellel, ilyen például a díszítés, a CAPTCHA és a tesztek. A weben megjelenő képeknél a szöveges alternatíva szinte mindig az `alt` attribútum."
+            },
+            {
+              "p": "Azok az akadálymentességi jogszabályok és szabványok, amelyek a WCAG 2.1 vagy 2.2 AA szintjére hivatkoznak – például az európai akadálymentesítési irányelvhez (European Accessibility Act) kapcsolódó EN 301 549 szabvány vagy az amerikai igazságügyi minisztérium ADA Title II-re vonatkozó szabálya –, tartalmazzák az 1.1.1-es kritériumot is, mert az AA szint magában foglalja az összes A szintű kritériumot."
+            }
+          ]
+        },
+        {
+          "heading": "Mit írjunk az egyes képtípusokhoz",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/wcag-image-types.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Öt képtípus, és hogy a WCAG 1.1.1 mit kér mindegyiknél. Informatív: írja le, mit ábrázol. Dekoratív: üres alt. Funkcionális, például egy keresés gomb: mondja meg, mit csinál. Szöveg a képen, például egy akciós szalaghirdetés: ismételje meg a szöveget. Összetett, például egy diagram: rövid alt, az adatok pedig az oldalon.",
+                "caption": "Mit írjunk az egyes képtípusokhoz a WCAG 1.1.1 szerint."
+              }
+            },
+            {
+              "ul": [
+                "**Informatív képek** (jelentést hordozó fotók, illusztrációk): írja le, mit közvetít a kép az adott kontextusban. `alt=\"Önkéntesek fát ültetnek a folyóparton\"`",
+                "**Dekoratív képek** (elválasztók, háttérdíszítések, olyan képek, amelyek tartalma már szerepel a mellettük lévő szövegben): használjon üres alt attribútumot, `alt=\"\"`. Az attribútumot ne hagyja el.",
+                "**Funkcionális képek** (hivatkozásként vagy gombként működő kép): a műveletet vagy a célt írja le, ne magát a képet. Egy nagyító ikonos gomb `alt=\"Keresés\"` értéket kap; a kezdőlapra mutató logó pedig `alt=\"AltVision kezdőlap\"` értéket.",
+                "**Szöveget tartalmazó képek**: az alt szöveg ugyanazokat a szavakat tartalmazza. Ahol csak lehet, használjon valódi szöveget – az 1.4.5 Szöveget tartalmazó képek (AA) kritérium ezt kéri.",
+                "**Összetett képek** (diagramok, ábrák, térképek): adjon rövid alt szöveget, amely megmondja, mi a kép és mi a fő mondanivalója, a teljes adatsort vagy magyarázatot pedig helyezze el a közeli szövegben vagy egy táblázatban."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Gyakori hibák",
+          "blocks": [
+            {
+              "ul": [
+                "**Hiányzó alt attribútum.** A képernyőolvasók ilyenkor gyakran a fájlnevet olvassák fel, például: „IMG aláhúzás 4021 pont JPEG”.",
+                "**A céllal nem egyező alt szöveg,** például amikor egy logó színeit írja le ahelyett, hogy megnevezné a céget, amelyre hivatkozik.",
+                "**Fájlnevek vagy kulcsszavak alt szövegként**, például `alt=\"hero-banner-final-v2\"` vagy SEO-kifejezések listája.",
+                "**Felesleges fordulatok**, mint a „kép erről” vagy a „fénykép erről” – a képernyőolvasók már bejelentik, hogy képről van szó.",
+                "**A képaláírás szó szerinti megismétlése** az alt szövegben, így a képernyőolvasót használók kétszer hallják ugyanazt."
+              ]
+            },
+            {
+              "p": "A WCAG nem határoz meg maximális hosszt. Az alt szöveg legyen lényegre törő – általában egy mondat –, a hosszabb magyarázatok pedig kerüljenek az oldal szövegébe."
+            }
+          ]
+        },
+        {
+          "heading": "Hogyan ellenőrizzünk egy oldalt az 1.1.1 alapján",
+          "blocks": [
+            {
+              "p": "Az automatikus ellenőrzők megtalálják az alt attribútum nélküli képeket, de azt, hogy az alt szöveg ugyanazt a célt szolgálja-e, mint a kép, csak ember tudja megítélni. A gyakorlatban jól bevált módszer, hogy a hiányzókat automatikusan megkeresi, majd minden képet a saját kontextusában átnéz. A [Hogyan találjuk meg a hiányzó alt szövegeket egy webhelyen](/en/guides/find-missing-alt-text/) című útmutató mindkét lépést bemutatja."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Előírja-e a WCAG az alt szöveget?",
+          "a": "Igen. Az 1.1.1 Nem szöveges tartalom sikerességi kritérium (A szint) minden információt közvetítő képhez szöveges alternatívát ír elő, a dekoratív képekhez pedig üres alt attribútumot (alt=\"\")."
+        },
+        {
+          "q": "Kell-e alt szöveg a dekoratív képekhez?",
+          "a": "Üres alt attribútummal (alt=\"\") kell rendelkezniük, hogy a képernyőolvasók átugorják őket. Ha az attribútum teljesen hiányzik, az hibának számít, mert sok képernyőolvasó ilyenkor a fájlnevet olvassa fel."
+        },
+        {
+          "q": "Milyen hosszú legyen az alt szöveg a WCAG szerint?",
+          "a": "A WCAG nem szab karakterkorlátot. A lehető legrövidebb olyan szöveget írja, amely ugyanazt a célt szolgálja, mint a kép – ez jellemzően egy mondat –, az összetett képek hosszabb leírását pedig helyezze el magán az oldalon."
+        },
+        {
+          "q": "Változtatott-e a WCAG 2.2 az alt szövegre vonatkozó szabályokon?",
+          "a": "Nem. Az 1.1.1-es sikerességi kritérium a WCAG 2.0, 2.1 és 2.2 között nem változott."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "how-to-write-good-alt-text",
+      "title": "Hogyan írjunk jó alt szöveget – példákkal",
+      "description": "Gyakorlati szabályok olyan alt szövegek írásához, amelyek a képernyőolvasót használóknak és a képkeresésnek is segítenek: a lényeg kerüljön előre, használja ki a kontextust, és hagyja el a „kép erről” fordulatot. Előtte–utána példákkal.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "A jó alt szöveg azt mondja el, mit jelent a kép az adott oldalon, nem azt, hogy mi minden látható rajta. A fontos részlettel kezdjen, nagyjából egy mondatban fogalmazzon, a környező tartalom alapján döntse el, mi a lényeges, és hagyja el a „kép erről” fordulatot. Ugyanahhoz a fotóhoz különböző oldalakon más-más alt szöveg kellhet.",
+      "sections": [
+        {
+          "heading": "Hat szabály, amely a legtöbb képre érvényes",
+          "blocks": [
+            {
+              "ol": [
+                "**A célt írja le, ne a pixeleket.** Tegye fel a kérdést: ha a kép eltűnne, mi hiányozna az olvasónak?",
+                "**Használja ki a kontextust.** Egy piros kanapé fotójához mást kell írni egy bútorbolt termékoldalán, mint egy lakásvilágításról szóló cikkben.",
+                "**A lényeg kerüljön előre.** A képernyőolvasót használók nem tudják átfutni a szöveget, ezért a fő témát említse elsőként.",
+                "**Legyen rövid.** Általában egy mondat elég. A hosszú magyarázatok az oldal szövegébe valók.",
+                "**Hagyja el a „kép erről” és a „fotó erről” fordulatot.** A „Képernyőkép”, „Illusztráció” vagy „Diagram” szót csak akkor írja ki, ha maga a formátum is számít.",
+                "**Írja le a képen szereplő szöveget.** Ha a képen olyan szavak vannak, amelyekre az olvasóknak szükségük van, szerepeljenek az alt szövegben."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/same-image-different-alt.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Egy piros kanapé fotója két különböző alt szöveggel. Egy bútorbolt termékoldalán: „Piros bársony háromszemélyes kanapé lekerekített karfával”. Egy világításról szóló cikkben: „Egy magas ablakon át beeső délutáni napfény a kanapéra vetül”.",
+                "caption": "A képet körülvevő oldal határozza meg, mit kell mondania az alt szövegnek."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Előtte és utána",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Egy esődzseki termékoldala",
+                  "bad": "IMG_4021.jpg",
+                  "good": "Sötétkék esődzseki feltett kapucnival, oldalnézetből, hogy látszódjon a vízzáró cipzár"
+                },
+                {
+                  "context": "Hírcikk egy városi maratonról",
+                  "bad": "Kép futó emberekről",
+                  "good": "Futók kelnek át a Västerbron hídon a Stockholmi Maratonon"
+                },
+                {
+                  "context": "Logó a fejlécben, amely a kezdőlapra mutat",
+                  "bad": "Kék kör alakú logó",
+                  "good": "AltVision kezdőlap"
+                },
+                {
+                  "context": "Oszlopdiagram egy negyedéves jelentésben",
+                  "bad": "Diagram",
+                  "good": "Oszlopdiagram: a regisztrációk száma a 3. negyedévben minden hónapban nőtt, a júliusi 1200-ról szeptemberre 2050-re"
+                },
+                {
+                  "context": "Dekoratív hullámos elválasztó két szakasz között",
+                  "bad": "Kék hullámos grafika",
+                  "good": "(üres) alt=\"\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Alt szöveg és SEO",
+          "blocks": [
+            {
+              "p": "A keresőmotorok az alt szöveg alapján is értelmezik a képeket, így a pontos alt szöveg a képkeresésben is segít. Írja le a képet természetesen, és csak akkor szerepeljen benne egy releváns kifejezés, ha valóban illik – a kulcsszólisták rontják a képernyőolvasót használók élményét, és a rangsorolásban sem segítenek."
+            },
+            {
+              "p": "Az AltVisionben generálás előtt saját SEO-kulcsszavakat adhat meg, és a program csak ott építi be őket a leírásba, ahol természetesen hatnak."
+            }
+          ]
+        },
+        {
+          "heading": "Alt szövegek írása nagy mennyiségben",
+          "blocks": [
+            {
+              "p": "Egy valódi webhelyen a mennyiség a nehéz rész. Az AltVision minden képet a körülötte lévő címsorokkal, bekezdésekkel és képaláírásokkal együtt olvas be – vagyis pontosan azt a kontextust veszi figyelembe, amelyet ezek a szabályok is előírnak –, és 31 nyelv bármelyikén megírja az első változatot. Nézze át a javaslatokat: a cél egy jó első változat másodpercek alatt, a végső döntést pedig egy ember hozza meg arról, mi kerül ki az oldalra."
+            },
+            {
+              "p": "Lásd: [Hogyan adjunk alt szöveget a képekhez WordPressben](/en/guides/how-to-add-alt-text-in-wordpress/), vagy próbálja ki a generátort az [AltVision kezdőlapján](/en/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Mitől jó egy alt szöveg?",
+          "a": "Azt közvetíti, mit jelent a kép az adott oldalon, a legfontosabb részlettel kezdődik, nagyjából egy mondat hosszú, és nem a „kép erről” fordulattal indul."
+        },
+        {
+          "q": "Tartalmazzon-e az alt szöveg kulcsszavakat a SEO miatt?",
+          "a": "Csak akkor, ha a kulcsszó természetes módon leírja a képet. Az alt szöveg elsősorban az embereknek szól; a kulcsszavakkal való teletömés rontja a képernyőolvasót használók élményét, és a keresésben sem segít."
+        },
+        {
+          "q": "Írhat-e alt szöveget a mesterséges intelligencia?",
+          "a": "Igen. Az olyan eszközök, mint az AltVision, elemzik a képet és a környező szöveget, és ez alapján kontextushoz illő alt szövegvázlatot készítenek. Ezt azonban egy embernek továbbra is át kell néznie, különösen azoknál a képeknél, amelyeknek a célja nem egyértelmű."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "find-missing-alt-text",
+      "title": "Hogyan találjuk meg a hiányzó alt szövegeket egy webhelyen",
+      "description": "Keresse meg az alt szöveg nélküli képeket bármely weboldalon egy ingyenes böngészőbővítménnyel vagy egy egysoros konzolparanccsal, majd generáljon és nézzen át pótló leírásokat.",
+      "published": "2026-10-03",
+      "updated": "2026-12-13",
+      "summary": "A hiányzó alt szövegű képek megtalálásához futtasson egy gyors ellenőrzést a böngésző konzoljában, vagy telepítse az ingyenes AltVision bővítményt Chrome-hoz vagy Firefoxhoz. Ez az oldal minden képét megjelöli az alt szövegével, és kiemeli azokat, amelyeknek nincs. Egy megjelölt képre kattintva leírásjavaslatot generál.",
+      "sections": [
+        {
+          "heading": "Gyors ellenőrzés a böngésző konzoljában",
+          "blocks": [
+            {
+              "p": "Nyissa meg az oldalt, nyomja meg az F12 billentyűt (Macen a Cmd+Option+I kombinációt) a fejlesztői eszközök megnyitásához, és futtassa ezt a Console (Konzol) lapon:"
+            },
+            {
+              "code": "document.querySelectorAll('img:not([alt])')"
+            },
+            {
+              "p": "Ez kilistáz minden alt attribútum nélküli `<img>` elemet. Az `alt=\"\"` értékű képek nem szerepelnek a listában, mert dekoratív képeknél az üres alt a helyes – ezeket szemmel ellenőrizze."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/find-missing-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Egy blogoldal három képpel. Kettő megfelel: az egyiknek leíró alt szövege van, a másiknak üres altja, mert dekoratív. A középső képnek nincs alt attribútuma, és „Hiányzó alt” jelölést kap. Alatta a böngésző konzolja lefuttatja az ellenőrzést, és 1 alt nélküli képet talál.",
+                "caption": "A konzolos ellenőrzés kilistázza az alt attribútum nélküli képeket, az üres altot kapott dekoratív képeket viszont nem."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Bármely oldal ellenőrzése az AltVision bővítménnyel",
+          "blocks": [
+            {
+              "ol": [
+                "Telepítse az AltVisiont a [Chrome Internetes áruházból](https://chromewebstore.google.com/detail/altvision-ai-alt-text-acc/iogpbgncdhijknmmhkllijfaioecfcoa) vagy a [Firefox kiegészítők](https://addons.mozilla.org/firefox/addon/alt-vision/) oldaláról.",
+                "Nyissa meg az ellenőrizni kívánt oldalt, és kattintson az AltVision gombra az eszköztáron.",
+                "Kapcsolja be az **Enable alt text tooltips** (alt szöveg buboréksúgók bekapcsolása) beállítást. Minden kép megjeleníti az alt szövegét; az alt szöveg nélküli képeken a **No alt text – click to generate** felirat látható.",
+                "Kattintson egy megjelölt képre, hogy a kép és a mellette lévő szöveg alapján javaslatot generáljon, majd másolja be a tartalomkezelő rendszerébe. A generáláshoz prémium licenc, kredit vagy saját OpenAI- vagy Claude API-kulcs szükséges; maguk az ellenőrzések ingyenesek."
+              ]
+            },
+            {
+              "p": "A bővítmény csak azt módosítja, amit Ön a saját böngészőjében lát; magát a webhelyet nem érinti. Semmi sem kerül elküldésre, amíg rá nem kattint egy képre, hogy alt szöveget generáljon hozzá."
+            },
+            {
+              "p": "A **Batch Alt Text Manager** kilistázza az oldal képeit, így kijelölheti őket, egyszerre generálhat hozzájuk alt szöveget, és egymás mellett nézheti át az eredményeket. Az ingyenes verzió az első öt képet mutatja; a prémium mindet."
+            }
+          ]
+        },
+        {
+          "heading": "Ha már ott van, ellenőrizze a többit is",
+          "blocks": [
+            {
+              "p": "A hiányzó alt szöveg ritkán jár egyedül. Ugyanez a bővítmény a többi gyakori ellenőrzéshez is kínál eszközöket:"
+            },
+            {
+              "ul": [
+                "**Show ARIA attributes** – megmutatja, milyen címkéket jelentenek be a képernyőolvasók a gombokhoz és hivatkozásokhoz.",
+                "**Highlight Headers** – ellenőrizheti, hogy logikus-e a címsorok szerkezete.",
+                "**Focus Finder** és **Tab order** – követheti a billentyűzetes navigációt az oldalon.",
+                "**Vision Simulator** – megnézheti, hogyan látszik az oldal protanópiával, deuteranópiával, tritanópiával, akromatopsziával, homályos látással vagy gyengénlátással.",
+                "**Contrast Ratio Checker** szemcseppentővel, amely a normál és a nagy méretű szövegre vonatkozó WCAG AA és AAA szint szerint értékel."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Javítás a forrásnál",
+          "blocks": [
+            {
+              "p": "Ha a webhely WordPressen fut, az alt szöveget ott javítsa, ahol tárolva van, ne oldalanként – lásd: [Hogyan adjunk alt szöveget a képekhez WordPressben](/en/guides/how-to-add-alt-text-in-wordpress/). Arról, hogy mit mondjon az egyes képek alt szövege, a [Hogyan írjunk jó alt szöveget](/en/guides/how-to-write-good-alt-text/) című útmutatóban olvashat."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Hogyan találom meg az alt szöveg nélküli képeket?",
+          "a": "Futtassa a document.querySelectorAll('img:not([alt])') parancsot a böngésző konzoljában, vagy telepítse az AltVision bővítményt, és kapcsolja be az alt szöveg buboréksúgókat, amelyek minden alt szöveg nélküli képet megjelölnek."
+        },
+        {
+          "q": "Ugyanaz-e az üres alt attribútum, mint a hiányzó alt szöveg?",
+          "a": "Nem. Az alt=\"\" szándékosan dekoratívként jelöli meg a képet, hogy a képernyőolvasók átugorják. A hiányzó alt attribútum hiba, és ilyenkor a képernyőolvasók a fájlnevet olvashatják fel helyette."
+        },
+        {
+          "q": "Ingyenes az AltVision bővítmény?",
+          "a": "Igen, az ellenőrző eszközök – alt szöveg buboréksúgók, ARIA-attribútumok, címsorok, fókusz és tabulátorsorrend, látásszimulátor és kontrasztellenőrző – ingyenesek. Az alt szöveg generálásához prémium licenc, előre megvásárolt kredit vagy saját OpenAI- vagy Claude API-kulcs szükséges."
+        }
+      ],
+      "category": "standards-testing"
+    },
+    {
+      "slug": "decorative-images-empty-alt-text",
+      "title": "Dekoratív képek: mikor használjunk üres alt szöveget",
+      "description": "Mikor kell egy képnek leírás helyett alt=\"\" attribútumot kapnia, hogyan különböztethetők meg a dekoratív és az informatív képek, és hogyan jelölhetők HTML-ben és WordPressben.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Egy kép akkor dekoratív, ha eltávolításával semmilyen információ nem veszne el. Adjon neki üres alt attribútumot (`alt=\"\"`), hogy a képernyőolvasók átugorják. Az attribútumot soha ne hagyja el: ha egyáltalán nincs alt, sok képernyőolvasó a fájlnevet olvassa fel helyette.",
+      "sections": [
+        {
+          "heading": "Dekoratív vagy informatív?",
+          "blocks": [
+            {
+              "p": "Egyetlen kérdést tegyen fel: **ha ez a kép nem lenne itt, hiányozna-e valami az olvasónak?** Ha nem, a kép dekoratív. Ha információt ad hozzá, előkészíti a szöveget, vagy kattintásra csinál valamit, akkor leírásra van szüksége."
+            },
+            {
+              "ul": [
+                "**Dekoratív:** háttértextúrák, elválasztók és díszítőelemek, csak hangulatot teremtő stockfotók, olyan szöveges címke melletti ikonok, amely már ugyanazt mondja.",
+                "**Informatív:** termékfotók, diagramok, egy lépést bemutató képernyőképek, a cikk témáját ábrázoló fotók, és minden olyan kép, amelyen az olvasók számára szükséges szöveg szerepel.",
+                "**Funkcionális:** olyan kép, amely egy hivatkozás vagy gomb egyetlen tartalma. Az alt szövege azt írja le, hová vezet a hivatkozás, vagy mit csinál a gomb. Ha a hivatkozáson vagy gombon látható szöveg is van, amely ugyanezt mondja, a kép semmit sem tesz hozzá, és kaphat `alt=\"\"` értéket."
+              ]
+            },
+            {
+              "figure": {
+                "src": "/illustrations/decorative-decision-tree.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Döntési fa. A kép egy hivatkozás vagy gomb egyetlen tartalma? Ha igen, írja le, hová vezet, vagy mit csinál. Ha nem: hiányozna-e valami az olvasónak, ha a kép nem lenne ott? Ha igen, írja le, mit ábrázol. Ha nem, a kép dekoratív: használjon alt=\"\" értéket.",
+                "caption": "Két kérdés dönti el, hogy egy képnek leírásra vagy üres alt attribútumra van-e szüksége."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Üres alt kontra hiányzó alt",
+          "blocks": [
+            {
+              "p": "A kettő hasonlónak tűnik, de nagyon eltérően működik:"
+            },
+            {
+              "code": "<!-- Dekoratív: a képernyőolvasók átugorják -->\n<img src=\"wave.svg\" alt=\"\">\n\n<!-- Hiányzó: sok képernyőolvasó azt olvassa fel, hogy „wave pont s v g” -->\n<img src=\"wave.svg\">"
+            },
+            {
+              "p": "Az üres alt tudatos döntés. A hiányzó alt hiba, amelyet az automatikus ellenőrzők a WCAG 1.1.1-es sikerességi kritériuma alapján jeleznek."
+            },
+            {
+              "p": "A tisztán CSS-sel megadott háttereket a kisegítő technológiák eleve figyelmen kívül hagyják, így ezekhez egyáltalán nem kell alt. A díszítésként használt, beágyazott (inline) SVG-khez adja hozzá az `aria-hidden=\"true\"` attribútumot."
+            }
+          ]
+        },
+        {
+          "heading": "A nehéz esetek",
+          "blocks": [
+            {
+              "ul": [
+                "**Ikon szöveges címkével** (egy telefonikon a „Hívjon minket” felirat mellett): dekoratív, `alt=\"\"`. Ha leírná, a képernyőolvasók kétszer mondanák el ugyanazt.",
+                "**Csak ikonból álló gomb** (egy nagyító, amely elküldi a keresést): funkcionális. Használja az `alt=\"Keresés\"` értéket, ne azt, hogy „nagyító”.",
+                "**Kiemelt fotó egy blogbejegyzés tetején:** gyakran dekoratív. Ha olyasmit ábrázol, amiről a cikk szól, azt írja le.",
+                "**Kép olyan képaláírással, amely már leírja:** ha a képaláírás mindent elmond, ami a képen látható, az `alt=\"\"` elkerüli, hogy ugyanaz kétszer hangozzék el. Ha a kép többet mutat, mint amit a képaláírás mond, az alt szövegben azt írja le, ami a képaláírásból kimaradt."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Képek megjelölése dekoratívként WordPressben",
+          "blocks": [
+            {
+              "p": "WordPressben ha az **Alternatív szöveg** mezőt üresen hagyja a médiatárban vagy a Kép blokkban, a kimenet `alt=\"\"` lesz, ami dekoratív képeknél helyes. A kockázat az, hogy az üres mező ugyanúgy néz ki, akár valaki tudatosan döntötte el, hogy a kép dekoratív, akár egyszerűen elfelejtette kitölteni."
+            },
+            {
+              "p": "Az [AltVision WordPress-bővítmény](/en/guides/how-to-add-alt-text-in-wordpress/) kilistáz minden alt szöveg nélküli képet, így egyszer végigmehet rajtuk: az informatív képeket leírja, a dekoratívakat pedig szándékosan üresen hagyja."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Milyen alt szöveget kapjon egy dekoratív kép?",
+          "a": "Üres alt attribútumot: alt=\"\". Ez jelzi a képernyőolvasóknak, hogy ugorják át a képet. Ne távolítsa el az attribútumot, és ne írja bele, hogy „dekoratív” vagy „térköz”."
+        },
+        {
+          "q": "Árt-e a SEO-nak az üres alt szöveg?",
+          "a": "Nem. A dekoratív képek nem hordoznak jelentést, így a keresőmotorok semmit sem nyernek a leírásukkal. A leírásra fordított energiát azokra a képekre fordítsa, amelyek számítanak."
+        },
+        {
+          "q": "Lehet-e dekoratív egy hivatkozásban lévő kép?",
+          "a": "Csak akkor, ha a hivatkozás olyan szöveget is tartalmaz, amely megmondja, hová vezet. Ha a kép a hivatkozás egyetlen tartalma, az alt szövegének a hivatkozás célját kell leírnia."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-for-seo",
+      "title": "Alt szöveg és SEO: mi segít valóban a képkeresésben",
+      "description": "Hogyan használják a keresőmotorok az alt szöveget, hogyan építhetők be kulcsszavak túlzsúfolás nélkül, és miért éppen az emberek számára írt alt szöveg az, ami a képkeresésben is jól teljesít.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "A Google az alt szöveg és a képet körülvevő oldal alapján értelmezi, mit ábrázol egy kép. A pontos, konkrét alt szöveg segíti a képek rangsorolását a képkeresésben, és az oldalnak is használhat. A kulcsszólisták nem segítenek, a képernyőolvasót használóknak pedig rontják az oldal használhatóságát.",
+      "sections": [
+        {
+          "heading": "Hogyan használják a keresőmotorok az alt szöveget",
+          "blocks": [
+            {
+              "p": "A Google képekre vonatkozó irányelvei szerint a kereső az alt szöveget a gépi látással és az oldal tartalmával együtt használja egy kép értelmezéséhez. Az alt szöveg az egyik legerősebb, egyetlen képhez kötődő szöveges jelzés. Ez leginkább akkor számít, ha maga a kép az, amire az emberek keresnek: termékek, receptek, helyszínek, ábrák."
+            },
+            {
+              "p": "Az alt szöveg nem rövidítés az egész oldal rangsorolásához. Akkor segít, ha érthetőbbé teszi az oldalt, és olyan oldalon működik a legjobban, amelynek szövege már ugyanarról a témáról szól."
+            }
+          ]
+        },
+        {
+          "heading": "Kulcsszavak túlzsúfolás nélkül",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/seo-keywords-alt-text.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Két alt szöveg egy csokoládétorta fotójához. Hibásként jelölve egy kulcsszólista: „vegán torta, csokitorta, legjobb vegán csokitorta recept, egyszerű torta”. Helyesként jelölve: „Egy szelet vegán csokitorta étcsokoládés ganache-sal és friss málnával”, a „vegán csokitorta” kifejezés kiemelve.",
+                "caption": "A kulcsszó természetesen illeszkedik, mert azt írja le, ami a fotón látható."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "Receptoldal vegán csokitortához",
+                  "bad": "vegán torta, csokitorta, legjobb vegán csokitorta recept, egyszerű torta",
+                  "good": "Egy szelet vegán csokitorta étcsokoládés ganache-sal és friss málnával"
+                },
+                {
+                  "context": "Terepfutó cipő termékoldala",
+                  "bad": "cipő",
+                  "good": "Narancssárga terepfutó cipő mély gumibütykökkel, oldalnézetből"
+                },
+                {
+                  "context": "Blogbejegyzés Stockholm óvárosáról",
+                  "bad": "Stockholm utazás Stockholm szállodák Gamla Stan",
+                  "good": "Keskeny, macskaköves utca Stockholm óvárosában, a Gamla Stanban, okkersárga épületekkel szegélyezve"
+                }
+              ]
+            },
+            {
+              "p": "A jobb változatok azokat a szavakat használják, amelyeket a keresők beírnának („vegán csokitorta”, „terepfutó cipő”, „Gamla Stan”), mert ezek valóban leírják a képet. Ez a próba: **egy kulcsszó csak akkor való az alt szövegbe, ha igaz a képre.**"
+            }
+          ]
+        },
+        {
+          "heading": "A kép-SEO többi része",
+          "blocks": [
+            {
+              "ul": [
+                "**Beszédes fájlnevek:** `orange-trail-running-shoe.webp`, nem pedig `IMG_4021.webp`.",
+                "**A képeket helyezze releváns szöveg közelébe:** a kép melletti címsorokat és képaláírásokat is felhasználják a kép értelmezéséhez.",
+                "**Tartalmi képekhez használjon valódi `<img>` elemeket.** A CSS-háttérképeket a keresők nem indexelik képként.",
+                "**Modern formátumokat szolgáljon ki észszerű méretben** (WebP vagy AVIF), és adja meg a szélességet és a magasságot, hogy az oldal ne ugráljon betöltés közben.",
+                "**A fontos képeket vegye fel az oldaltérképbe**, vagy gondoskodjon róla, hogy feltérképezhető oldalakról elérhetők legyenek."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Kulcsszavak hozzáadása az AltVisionnel",
+          "blocks": [
+            {
+              "p": "Az AltVisionben az alt szöveg generálása előtt megadhatja saját SEO-kulcsszavait. A program csak ott építi be őket a leírásba, ahol illenek a képhez, így olyan alt szöveget kap, amely a képernyőolvasót használók számára természetesen hangzik, és mégis tartalmazza az Ön számára fontos kifejezéseket. A követett szabályokat a [Hogyan írjunk jó alt szöveget](/en/guides/how-to-write-good-alt-text/) című útmutatóban olvashatja."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Segít-e az alt szöveg a SEO-ban?",
+          "a": "Igen, főként a képkeresésben. A Google az alt szöveget a környező oldaltartalommal együtt használja a képek értelmezéséhez. Leginkább azokon az oldalakon segít, ahol az emberek magukra a képekre keresnek, például termékeknél és recepteknél."
+        },
+        {
+          "q": "Milyen hosszú legyen az alt szöveg a SEO szempontjából?",
+          "a": "Olyan hosszú, amilyen a kép pontos leírásához kell – ez általában egy legfeljebb nagyjából 125 karakteres mondat. A hosszabb szöveget a kereső nem jutalmazza, és fárasztó végighallgatni."
+        },
+        {
+          "q": "Büntetik-e a kulcsszavakkal teletömött alt szöveget?",
+          "a": "A Google spamre vonatkozó irányelvei között szerepel a kulcsszóhalmozás, a képekre vonatkozó irányelvei pedig kifejezetten óvnak attól, hogy az alt attribútumokat kulcsszavakkal töltsük meg. Jó esetben figyelmen kívül hagyják, rossz esetben ront az oldal megítélésén – a képernyőolvasót használóknak pedig mindig árt."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-product-images",
+      "title": "Alt szöveg termékfotókhoz webáruházakban",
+      "description": "Hogyan írjunk alt szöveget webáruházi és WooCommerce-termékfotókhoz: mit tartalmazzon, hogyan kezeljük a galériákat és a változatokat, és hogyan fedjük le a teljes katalógust.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "A termékfotók alt szövege azt mondja el annak a vásárlónak, aki nem látja a képet, amit a fotóból megtudna: mi a termék, és milyen részleteket mutat a kép, például színt, anyagot, nézőpontot vagy a terméket használat közben. A galéria minden fotójánál azt kell elmondani, miben más az adott felvétel.",
+      "sections": [
+        {
+          "heading": "Mit tartalmazzon",
+          "blocks": [
+            {
+              "ol": [
+                "**A termék típusát és nevét,** röviden: „Lenvászon ing”, nem pedig a teljes katalógusbeli megnevezést cikkszámmal.",
+                "**Azt, amit ez a fotó mutat,** a többi viszont nem: hátulnézet, közeli kép a varrásról, modellen viselve, laptop mellett a méret érzékeltetésére.",
+                "**A vásárló számára fontos, látható jellemzőket:** szín, minta, anyag, felületkezelés.",
+                "**A terméken lévő szöveget,** ha számít, például egy rányomott szlogent vagy egy címkét."
+              ]
+            },
+            {
+              "p": "Hagyja ki az árat, a „vásárolja meg most” típusú felhívásokat és mindent, ami nem látszik a fotón. Ezek az oldal szövegébe valók."
+            }
+          ]
+        },
+        {
+          "heading": "Galériák és változatok",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/product-gallery-alt-text.svg",
+                "width": 800,
+                "height": 370,
+                "alt": "Négy galériafotó egy tölgyfa étkezőasztalról, mindegyik saját alt szöveggel: elölnézet, „Tömör tölgyfa étkezőasztal, elölnézet, hat személyes”; közeli kép, „Olajozott tölgyfa asztallap a természetes erezettel”; méret, „Asztal egy laptoppal a tetején, a méret érzékeltetésére”; használat közben, „Vacsorához megterített asztal, mellette négy ember ül”.",
+                "caption": "A galéria minden fotója azt írja le, amit az adott felvétel hozzátesz."
+              }
+            },
+            {
+              "examples": [
+                {
+                  "context": "1. galériafotó a 4-ből, elölnézet",
+                  "bad": "Tölgyfa étkezőasztal",
+                  "good": "Tömör tölgyfa étkezőasztal elvékonyodó lábakkal, elölnézet, hat személyes"
+                },
+                {
+                  "context": "2. galériafotó a 4-ből, közeli kép",
+                  "bad": "Tölgyfa étkezőasztal",
+                  "good": "Közeli kép az olajozott tölgyfa asztallapról, amelyen látszik a természetes erezet"
+                },
+                {
+                  "context": "Színváltozat-mintakocka",
+                  "bad": "Színminta",
+                  "good": "Zsályazöld"
+                },
+                {
+                  "context": "Életmódfotó",
+                  "bad": "Boldog család",
+                  "good": "Vacsorához megterített tölgyfa étkezőasztal egy világos konyhában, mellette négy ember ül"
+                }
+              ]
+            },
+            {
+              "p": "Az, hogy a galéria minden képe ugyanazt az alt szöveget kapja, az egyik leggyakoribb hiba a termékoldalakon. A képernyőolvasót használó ember négyszer hallja ugyanazt a mondatot, és semmi újat nem tud meg."
+            }
+          ]
+        },
+        {
+          "heading": "A teljes katalógus lefedése",
+          "blocks": [
+            {
+              "p": "A webáruházakban gyakran több ezer kép van, sokat közülük a beszállítók töltöttek fel, egyáltalán nem adva meg alt szöveget. Ebben a sorrendben haladjon:"
+            },
+            {
+              "ol": [
+                "A legkelendőbb termékek fő termékképei.",
+                "A többi fő termékkép.",
+                "A galériaképek, kezdve azokkal a nézőpontokkal, amelyek olyan részleteket mutatnak, amelyeket a termékleírás nem említ.",
+                "Kategóriabannerek és marketingképek."
+              ]
+            },
+            {
+              "p": "WooCommerce-ben a termékfotók a WordPress médiatárának szokványos képei, így az [AltVision WordPress-bővítmény](/en/guides/how-to-add-alt-text-in-wordpress/) megtalálja azokat, amelyekről hiányzik az alt szöveg, és leírásvázlatot készít hozzájuk. Minden kép körül beolvassa a kontextust, így egy termékfotó a termékhez illő alt szöveget kap. A prémium verzió tömeges feldolgozást is kínál nagy médiatárakhoz. Közzététel előtt nézze át a vázlatokat."
+            }
+          ]
+        },
+        {
+          "heading": "Miért fontos ez egy webáruháznak",
+          "blocks": [
+            {
+              "p": "Az [európai akadálymentesítési irányelv](/en/guides/european-accessibility-act-images/) értelmében az akadálymentes termékoldalak ma már sok uniós webáruház számára jogi követelménynek számítanak. A termékfotók leíró alt szövegei ráadásul segítik, hogy a fotók megjelenjenek a képkeresésben, ahol a vásárlók gyakran elkezdik a keresgélést."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Szerepeljen-e a márka és a modell a termékfotó alt szövegében?",
+          "a": "Akkor írja bele őket, ha segítenek azonosítani, mi látható a fotón, de fogalmazzon röviden. A termék teljes megnevezése már szerepel az oldalon, így az alt szövegnek nem kell az egészet megismételnie."
+        },
+        {
+          "q": "Kell-e alt szöveg a bélyegképekhez?",
+          "a": "Ha egy bélyegkép olyan hivatkozás vagy gomb, amely egy nagyobb képet nyit meg, az alt szövegének azt kell megmondania, melyik fotót nyitja meg, például: „Hátulnézet”. Ha ugyanaz a kép alt szöveggel ellátva mellette is megjelenik, a bélyegképnél elég csak a különbséget leírni."
+        },
+        {
+          "q": "Használhatom a termék nevét minden kép alt szövegeként?",
+          "a": "Jobb, mint a semmi, de így a galéria minden képe ugyanúgy hangzik. Egészítse ki azzal, amit az adott fotó a többitől eltérően mutat."
+        }
+      ],
+      "category": "wordpress-stores-seo"
+    },
+    {
+      "slug": "alt-text-for-charts-and-graphs",
+      "title": "Alt szöveg diagramokhoz, grafikonokhoz és infografikákhoz",
+      "description": "Hogyan írjuk le a diagramokat, grafikonokat, ábrákat és infografikákat a képernyőolvasót használók számára: rövid alt szöveg a fő mondanivalóhoz, kiegészítve egy hosszabb leírással vagy adattáblázattal.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Egy diagram alt szövegének a fő mondanivalót kell közölnie, nem minden egyes számot felolvasnia. Mondja meg, milyen típusú a diagram, mit mér, és mit mutat. A teljes adatsort pedig tegye olyan helyre, ahol mindenki elérheti, például egy táblázatba vagy egy bekezdésbe a diagram mellett.",
+      "sections": [
+        {
+          "heading": "Két réteg: rövid alt és hosszú leírás",
+          "blocks": [
+            {
+              "p": "Az összetett képekhez két dologra van szükség:"
+            },
+            {
+              "ol": [
+                "**Rövid alt szövegre,** amely egy-két mondatban közli a fő mondanivalót.",
+                "**A teljes részletekre** magán az oldalon, adattáblázat, lista vagy bekezdés formájában. Ez a látó olvasóknak is segít, akik a pontos számokra kíváncsiak."
+              ]
+            },
+            {
+              "p": "Ha a kettő messze van egymástól, kapcsolja össze őket. Az `aria-describedby` attribútummal a kép a hosszú leírásra mutathat, de az oldalon látható szöveg mindenkinek működik, ezért inkább azt válassza."
+            },
+            {
+              "figure": {
+                "src": "/illustrations/chart-alt-text-layers.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Egy oszlopdiagram a 3. negyedéves regisztrációkról, mellette a két szöveges réteg. Rövid alt szöveg: „Oszlopdiagram: a regisztrációk száma a 3. negyedévben minden hónapban nőtt, a júliusi 1200-ról szeptemberre 2050-re”. Az adatok az oldalon, táblázatban: július 1200, augusztus 1600, szeptember 2050.",
+                "caption": "A rövid alt szöveg a fő mondanivalót adja meg, az oldalon lévő táblázat pedig a számokat."
+              }
+            }
+          ]
+        },
+        {
+          "heading": "Példák diagramtípusok szerint",
+          "blocks": [
+            {
+              "examples": [
+                {
+                  "context": "Vonaldiagram egy éves jelentésben",
+                  "bad": "Az árbevétel vonaldiagramja",
+                  "good": "Vonaldiagram: az árbevétel 2021 és 2025 között minden évben nőtt, 1,2 millió euróról 3,4 millió euróra, a legnagyobb ugrással 2024-ben"
+                },
+                {
+                  "context": "Kördiagram egy felmérés válaszairól",
+                  "bad": "Az eredményeket bemutató kördiagram",
+                  "good": "Kördiagram: a válaszadók 62%-a naponta használ képernyőolvasót, 23%-a hetente, 15%-a ritkán"
+                },
+                {
+                  "context": "Folyamatábra",
+                  "bad": "Ábra",
+                  "good": "A közzétételi folyamat ábrája: vázlat, átnézés, akadálymentességi ellenőrzés, majd közzététel. A lépések részletes leírása alább olvasható."
+                },
+                {
+                  "context": "Infografika sok statisztikával",
+                  "bad": "Infografika az akadálymentességről",
+                  "good": "Infografika: a webes akadálymentesség legfontosabb tényei. A szöveges változat a kép után következik."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Ellenőrzőlista bármilyen diagramhoz",
+          "blocks": [
+            {
+              "ul": [
+                "Mondja meg, milyen típusú a diagram, ha a típus segít: vonal-, oszlop-, kördiagram, térkép.",
+                "Nevezze meg, mit mér, és milyen időszakra vonatkozik.",
+                "Fogalmazza meg azt a következtetést, amelyet a diagram alátámaszt.",
+                "Említse meg azokat a kiugró értékeket vagy fordulópontokat, amelyekre a szöveg hivatkozik.",
+                "Ne hagyatkozzon kizárólag a színekre, sem a diagramban, sem a leírásban. „A piros vonal” semmit sem jelent annak, aki nem látja."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Diagramok képként és valódi HTML-ként",
+          "blocks": [
+            {
+              "p": "A HTML-lel vagy SVG-vel készült diagramot, amelynek szövege a jelölőkódban van, a képernyőolvasók közvetlenül fel tudják olvasni. Egy diagramról készült képernyőképet viszont nem, így ott az alt szövegnek és a mellette lévő leírásnak kell minden munkát elvégeznie. A táblázatkezelőkből és diavetítésekből exportált diagramok szinte mindig képernyőképek."
+            },
+            {
+              "p": "Az AltVision a képet a körülötte lévő szöveggel együtt olvassa be, így olyan rövid diagramleírás-vázlatot tud készíteni, amely illeszkedik a cikk mondanivalójához. Az általa megadott számokat vesse össze a forrásadatokkal. Az általános szabályokat a [Hogyan írjunk jó alt szöveget](/en/guides/how-to-write-good-alt-text/) című útmutatóban olvashatja."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Milyen hosszú lehet egy diagram alt szövege?",
+          "a": "Magát az alt szöveget korlátozza egy-két mondatra, a fő mondanivalóval. A részleteket táblázatként vagy bekezdésként tegye az oldalra, ne egy nagyon hosszú alt attribútumba, amelyet nem lehet átfutni vagy kimásolni."
+        },
+        {
+          "q": "Mi a helyzet a longdesc attribútummal?",
+          "a": "A longdesc attribútum elavult a HTML-ben, és a támogatottsága gyenge. Használjon helyette az oldalon látható szöveget, egy szöveges változatra mutató hivatkozást vagy az aria-describedby attribútumot."
+        },
+        {
+          "q": "A diagramokra is vonatkozik a WCAG 1.1.1?",
+          "a": "Igen. A diagram nem szöveges tartalom, ezért olyan szöveges alternatíva kell hozzá, amely ugyanazt a célt szolgálja. Diagramoknál ez általában egy rövid összefoglalót és az adatokat jelenti."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "alt-text-vs-caption-vs-title",
+      "title": "Alt szöveg, képaláírás és title attribútum: mi a különbség?",
+      "description": "Mi a különbség az alt szöveg, a képaláírás és a title attribútum között, ki látja az egyes elemeket, és melyiket érdemes használni az akadálymentesség és a SEO érdekében.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Az alt szöveg helyettesíti a képet azok számára, akik nem látják. A képaláírás mindenki számára látható szöveg, amely kiegészíti a képet. A title attribútum egy egérrel előhívható buboréksúgó, amelyet a legtöbben soha nem látnak. Minden jelentéssel bíró képhez írjon alt szöveget, adjon hozzá képaláírást, ha mindenkinek szüksége van a kontextusra, és ne hagyatkozzon a title attribútumra.",
+      "sections": [
+        {
+          "heading": "Egymás mellett",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/alt-caption-title.svg",
+                "width": 800,
+                "height": 450,
+                "alt": "Egy fotó alatta képaláírással és egy egérrel előhívható buboréksúgóval. Címkék magyarázzák mindegyiket: az alt szöveget a képernyőolvasók olvassák fel, és a képet helyettesíti; a képaláírás mindenki számára látható; a title buboréksúgó csak akkor jelenik meg, ha az egérmutatót a kép fölé viszik, érintőképernyőn és billentyűzettel nem.",
+                "caption": "Az alt szöveg, a képaláírás és a title attribútum más-más emberekhez jut el."
+              }
+            },
+            {
+              "ul": [
+                "**Alt szöveg (`alt`)** – a képernyőolvasók felolvassák, akkor is megjelenik, ha a kép nem töltődik be, és a keresőmotorok is felhasználják. Célja: elmondani, mit ábrázol vagy mit csinál a kép.",
+                "**Képaláírás (`<figcaption>`)** – mindenki számára látható, és a képernyőolvasók is felolvassák. Célja: további kontextus, a forrás megjelölése vagy megjegyzés a képhez.",
+                "**Title attribútum (`title`)** – buboréksúgó, amely akkor jelenik meg, ha az egérmutatót a kép fölé viszik. Érintőképernyőn és billentyűzetes használatnál nem jelenik meg, a képernyőolvasók pedig következetlenül olvassák fel. Célja: ritkán ez a megfelelő eszköz."
+              ]
+            },
+            {
+              "code": "<figure>\n  <img src=\"bridge.jpg\"\n       alt=\"Futók kelnek át a Västerbron hídon a Stockholmi Maratonon\">\n  <figcaption>Idén mintegy 20 000 futó vett részt. Fotó: A. Larsson</figcaption>\n</figure>"
+            }
+          ]
+        },
+        {
+          "heading": "Ne ismételje meg kétszer ugyanazt",
+          "blocks": [
+            {
+              "p": "Ha az alt szöveg és a képaláírás ugyanazt mondja, a képernyőolvasót használók kétszer hallják. Mindkettő végezze a saját dolgát: az alt szöveg leírja a képet, a képaláírás pedig azt teszi hozzá, amit a kép nem tud megmutatni, például egy nevet, dátumot, forrást, vagy azt, hogy miért fontos."
+            },
+            {
+              "p": "Ha a képaláírás teljesen leírja a képet, használhatja az `alt=\"\"` értéket, hogy a képernyőolvasót használók ne hallják kétszer ugyanazt a leírást: az információt a képaláírás már megadja nekik. Ha a képen olyasmi is látható, amit a képaláírás nem említ – például hogy néz ki egy személy, vagy mit mutat egy diagram –, azt írja le az alt szövegben."
+            }
+          ]
+        },
+        {
+          "heading": "WordPressben",
+          "blocks": [
+            {
+              "p": "A médiatárban külön mező van az **Alternatív szöveg**, a **Képaláírás**, a **Cím** és a **Leírás** számára. Csak az Alternatív szöveg mezőből lesz `alt` attribútum. A Cím mezőt főleg az adminfelületen belül használják, és nem helyettesíti az alt szöveget. A Képaláírás akkor jelenik meg a kép alatt, ha a sablon vagy a blokk megjeleníti."
+            },
+            {
+              "p": "Minden jelentéssel bíró képnél töltse ki az Alternatív szöveg mezőt – az AltVision is ebbe a mezőbe ír. Lásd: [Hogyan adjunk alt szöveget a képekhez WordPressben](/en/guides/how-to-add-alt-text-in-wordpress/)."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ugyanaz a kép címe, mint az alt szöveg?",
+          "a": "Nem. A title attribútum egy buboréksúgó, a WordPress Cím mezője pedig belső címke. Egyik sem helyettesíti az alt szöveget, a képernyőolvasók és a keresőmotorok pedig az alt szövegre támaszkodnak."
+        },
+        {
+          "q": "Helyettesíti-e a képaláírás az alt szöveget?",
+          "a": "Csak akkor, ha a képaláírás teljesen leírja a képet. Ilyenkor az üres alt elkerüli az ismétlést. Ha a kép többet mutat, mint amit a képaláírás mond, akkor ehhez továbbra is alt szöveg kell, amely nem ismételheti meg a képaláírást."
+        },
+        {
+          "q": "Mi számít a SEO szempontjából: az alt, a képaláírás vagy a title?",
+          "a": "Az alt szöveg a legfontosabb jelzés a képekre vonatkozóan, de a kép közelében lévő képaláírás is segít a keresőmotoroknak megérteni a képet. A title attribútumnak alig vagy egyáltalán nincs hatása."
+        }
+      ],
+      "category": "writing"
+    },
+    {
+      "slug": "european-accessibility-act-images",
+      "title": "Az európai akadálymentesítési irányelv és a képek alt szövege",
+      "description": "Mit jelent az európai akadálymentesítési irányelv (European Accessibility Act, EAA) a webhelyeken és webáruházakban megjelenő képekre nézve: kikre vonatkozik, milyen WCAG-szabvány áll mögötte, és hogyan tehetők rendbe az alt szövegek.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "summary": "Az európai akadálymentesítési irányelv 2025. június 28. óta alkalmazandó. Az EU-ban értékesített számos fogyasztói szolgáltatásra kiterjed, köztük az elektronikus kereskedelemre is. Az EN 301 549 harmonizált szabványnak megfelelő webhelyekről vélelmezni kell, hogy megfelelnek az irányelv webes követelményeinek. Ez a szabvány a WCAG AA szintjére épül, így a képeknek megfelelő szöveges alternatívával kell rendelkezniük. A szolgáltatást nyújtó mikrovállalkozások mentesülnek.",
+      "sections": [
+        {
+          "heading": "Kikre vonatkozik az EAA",
+          "blocks": [
+            {
+              "p": "Az EAA (az (EU) 2019/882 irányelv) akadálymentességi követelményeket állapít meg az EU-ban a fogyasztóknak értékesített termékekre és szolgáltatásokra. Az általa lefedett szolgáltatások közé tartoznak:"
+            },
+            {
+              "ul": [
+                "az elektronikus kereskedelem: webáruházak, valamint a fogyasztóknak történő értékesítésre használt webhelyek és alkalmazások",
+                "a fogyasztói banki szolgáltatások",
+                "az e-könyvek és az olvasásukra használt szoftverek",
+                "az elektronikus hírközlés, valamint a személyszállítási szolgáltatások egyes elemei, például a webhelyek, az alkalmazások és a jegyértékesítés"
+              ]
+            },
+            {
+              "p": "Az EU-n kívüli vállalkozásokra is vonatkozik, ha ezeket a szolgáltatásokat uniós fogyasztóknak értékesítik. A szolgáltatást nyújtó mikrovállalkozások – vagyis a 10 főnél kevesebb munkavállalót foglalkoztató, legfeljebb 2 millió euró éves árbevétellel vagy mérlegfőösszeggel rendelkező vállalkozások – mentesülnek a szolgáltatásokra vonatkozó követelmények alól. Minden uniós tagállam átültette az irányelvet a saját jogába, és maga dönt a végrehajtásról és a szankciókról."
+            }
+          ]
+        },
+        {
+          "heading": "Mit jelent ez a képekre nézve",
+          "blocks": [
+            {
+              "p": "Maga az EAA általános megfogalmazású: az információnak észlelhetőnek kell lennie, és a nem szöveges tartalomhoz szöveges alternatívát kell biztosítani. A 15. cikk szerint az Európai Unió Hivatalos Lapjában hivatkozott harmonizált szabványnak megfelelő termékekről és szolgáltatásokról vélelmezni kell, hogy megfelelnek az irányelvnek, azon követelmények tekintetében, amelyekre a szabvány kiterjed. Webhelyek esetében ez a szabvány az EN 301 549. A hivatkozott V3.2.1-es kiadás a WCAG 2.1 AA szintjét alkalmazza. Egy új kiadás, a V4.1.1, 2026 szeptemberében jelent meg, és a WCAG 2.2 AA szintjére tér át. Amint a Hivatalos Lapban hivatkoznak rá, felváltja a V3.2.1-es kiadást, ezért új fejlesztéseknél a WCAG 2.2 AA a biztonságosabb cél. A szabvány a megfelelés igazolásának szokásos módja, de nem az egyetlen. Képek esetében mindkét változatban a legfontosabb követelmény a [WCAG 1.1.1-es sikerességi kritériuma](/en/guides/wcag-alt-text-requirements/):"
+            },
+            {
+              "ul": [
+                "Az informatív képeknek, köztük a termékfotóknak, olyan alt szövegre van szükségük, amely ugyanazt az információt közvetíti.",
+                "A hivatkozásokban és gombokban lévő képeknek olyan alt szöveg kell, amely a műveletet írja le.",
+                "A [dekoratív képeknek](/en/guides/decorative-images-empty-alt-text/) üres alt attribútum kell, hogy a képernyőolvasók átugorják őket.",
+                "A [diagramoknak és infografikáknak](/en/guides/alt-text-for-charts-and-graphs/) rövid alternatíva kell, valamint az adatok szöveges formában."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Gyakorlati terv",
+          "blocks": [
+            {
+              "figure": {
+                "src": "/illustrations/eaa-plan.svg",
+                "width": 800,
+                "height": 410,
+                "alt": "Öt lépés sorrendben ahhoz, hogy a képek megfeleljenek a 2025. június 28. óta alkalmazandó európai akadálymentesítési irányelvnek: hiányosságok felderítése a kulcsfontosságú oldalakon; a sablonok, például a logók, ikonok és gombok javítása; a tartalom, például a termékek és cikkek javítása; az új hiányosságok megelőzése feltöltéskori alt szöveggel; akadálymentességi nyilatkozat közzététele, amely leírja, hogyan lehet jelezni a problémákat.",
+                "caption": "Gyakorlati munkasorrend a képek EAA-megfeleléséhez."
+              }
+            },
+            {
+              "ol": [
+                "**Derítse fel a hiányosságokat.** Ellenőrizze a kulcsfontosságú oldalakat: a kezdőlapot, a kategóriaoldalakat, a termékoldalakat és a pénztárt. Az [AltVision böngészőbővítmény](/en/guides/find-missing-alt-text/) bármely oldalon kiemeli a hiányzó alt szövegű képeket.",
+                "**Javítsa a sablonokat.** A sablonban lévő logók, ikonok és gombok minden oldalon megjelennek, így ha egyszer kijavítja őket, mindenhol javítva lesznek.",
+                "**Javítsa a tartalmat.** Haladjon végig a termék- és cikkképeken, a leglátogatottabbakkal kezdve. Lásd: [Alt szöveg termékfotókhoz](/en/guides/alt-text-for-product-images/).",
+                "**Előzze meg az új hiányosságokat.** Tegye az alt szöveget a közzétételi folyamat részévé, hogy az új feltöltések ne kerülhessenek ki nélküle.",
+                "**Tegyen közzé akadálymentességi nyilatkozatot,** amely elmagyarázza, hogyan felel meg a szolgáltatása a követelményeknek, és hogyan jelezhetik a felhasználók a problémákat."
+              ]
+            },
+            {
+              "p": "Az alt szöveg csak egy része az akadálymentességnek. A színkontraszt, a billentyűzetes elérhetőség, az űrlapok és a videók feliratozása is számít. Az AltVision bővítmény a színkontrasztot is ellenőrzi a WCAG alapján, és szimulálja a színtévesztést és a gyengénlátást."
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Mikor lépett hatályba az európai akadálymentesítési irányelv?",
+          "a": "Követelményei 2025. június 28. óta alkalmazandók. Egyes, már piacon lévő szolgáltatásokra átmeneti időszak vonatkozik, de az új webhelyeknek és alkalmazásoknak már most meg kell felelniük."
+        },
+        {
+          "q": "Vonatkozik-e az EAA az én webhelyemre?",
+          "a": "Akkor vonatkozik rá, ha az irányelv hatálya alá tartozó szolgáltatásokat, például elektronikus kereskedelmi szolgáltatást nyújt uniós fogyasztóknak, és nem mikrovállalkozás (10 főnél kevesebb munkavállaló, és legfeljebb 2 millió euró éves árbevétel vagy éves mérlegfőösszeg). Nézze meg a saját országa átültető jogszabályát, és ha bizonytalan, kérjen jogi tanácsot."
+        },
+        {
+          "q": "Milyen WCAG-szintet ír elő az EAA?",
+          "a": "Maga az EAA nem nevez meg WCAG-verziót. Az EN 301 549 harmonizált szabványnak való megfelelés megfelelőségi vélelmet keletkeztet. Az eddig hivatkozott V3.2.1-es kiadás a WCAG 2.1 AA szintjét alkalmazza. Az új, V4.1.1-es kiadás (2026. szeptember) a WCAG 2.2 AA szintjét alkalmazza, és akkor lép érvénybe, amikor az Európai Unió Hivatalos Lapjában hivatkoznak rá. Tűzze ki célul a WCAG 2.2 AA szintet."
+        }
+      ],
+      "category": "standards-testing"
+    }
+  ]
+}
